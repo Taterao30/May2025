@@ -1,0 +1,42 @@
+1)How do you find the second-highest salary?
+
+SELECT MAX(Salary) AS SecondHighest
+FROM Employees
+WHERE Salary < (
+    SELECT MAX(Salary)
+    FROM Employees
+);
+
+================================================================
+2)How do you find the Nth highest salary?
+
+SELECT DISTINCT Salary
+FROM (
+    SELECT Salary,
+           DENSE_RANK() OVER (
+               ORDER BY Salary DESC
+           ) AS SalaryRank
+    FROM Employees
+) E
+WHERE SalaryRank = 3;
+
+================================================================
+
+3)How do you find the highest salary in each department?
+
+SELECT DeptID, MAX(Salary) AS HighestSalary
+FROM Employees
+WHERE DeptID IS NOT NULL
+GROUP BY DeptID;
+
+================================================================
+4)How do you find employees earning more than their manager?
+
+SELECT E.EmpName,
+       E.Salary AS EmployeeSalary,
+       M.EmpName AS ManagerName,
+       M.Salary AS ManagerSalary
+FROM Employees E
+INNER JOIN Employees M
+ON E.ManagerID = M.EmpID
+WHERE E.Salary > M.Salary;

@@ -1,0 +1,43 @@
+import { test, expect } from '@playwright/test';
+
+test('Capture all table data', async ({ page }) => {
+  await page.goto(
+    'https://naveenautomationlabs.com/opencart/ui/webtable-pagination.html'
+  );
+
+  const rows = page.locator('xpath=//table[@id="dataTable"]/tbody/tr');
+  const nextButton = page.getByRole('button', { name: '›', exact: true });
+  const allData = [];
+
+  await expect(rows.first()).toBeVisible();
+
+  while (true) {
+    const rowCount = await rows.count();
+
+    // Read every row on the current page.
+    for (let i = 0; i < rowCount; i++) {
+      const cells = await rows.nth(i).locator('xpath=./td').allInnerTexts();
+
+      allData.push({
+        username: cells[1],
+        email: cells[2],
+        company: cells[3],
+        city: cells[4],
+        status: cells[5],
+      });
+    }
+
+    // After reading the last page, Next will be disabled.
+    if (await nextButton.isDisabled()) {
+      break;
+    }
+
+    // Click Next and wait for the first row to change.
+    const firstRowText = await rows.first().innerText();
+    await nextButton.click();
+    await expect(rows.first()).not.toHaveText(firstRowText);
+  }
+
+  console.table(allData);
+  expect(allData).toHaveLength(100);
+});

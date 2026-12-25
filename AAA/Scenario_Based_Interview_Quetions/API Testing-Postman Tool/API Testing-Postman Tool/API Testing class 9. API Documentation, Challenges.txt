@@ -1,0 +1,232 @@
+What is API documentations?
+	- In my current Organization we use Swagger UI API documentations.
+	- API documentations different things are present
+			1) endpoint
+						- in API documentation, different endpoints are available to interact with APIs.
+						- Each Endpoint is associated with HTTP Request as Like GET, POST, PUT, PATCH and DELETE Request.
+
+			2) Parameter
+						- Some API it accept the different types of Parameters as like Path Parameter, Query Parameter, Form Parameter etc..
+						- Developer clearly mention parameter name and which types of key-value is accepted by the Parameter.
+
+			3) Request and Response Payload format
+						- Developer clearly mention which types key-value pairs we have to send in Request Payload and what is expected Response Payload will 								get from server.
+						- As well as developer clearly mention request and response Payload format as like application/json, application/xml etc..
+						
+
+			4) Authentication and Authorization
+						- in API documentation, developer mention which types of Authentication types we have to use and how to authenticate the service to 								access protected APIs.
+
+			5) Response / status code and Error Handling code are present
+						- in API documentation, developer mention what is status code we will get after hitting request successfully as well as if send invalid 								information what is negative Status code we will get.
+
+			6) Usage Example
+						- in API documentation, developer mention practice usages with Examples and they mention dummy Examples.
+
+			7) Interactive documentation
+						- Interactive documentation in Same API documentation we can hit the HTTP Request.
+
+			8) Versioning and changelogs
+						- in API documentations, version or release details are present.
+						- changelogs is nothing but the it track the updates.
+
+
+			9) Schema 
+						- Schema it is used to validate response structure.
+						- By Schema we can verify datatypes
+						- By Schema, we verify compulsory key name should be present in response Payload.
+				
+====================================================================================
+API Contract Documents Words Files
+
+Example
+			Method			POST
+			Endpoint		/api/employees
+			Header			Content-Type	: application/json
+			Authentication	JWT Authentication
+			Request Payload
+							{
+								"name" : "string",
+								"city" : "string",
+								"emai"  : "string"
+							}
+
+	
+			Response 
+			Code and Line	201 Created
+	
+			Response Payload
+							{
+								"id" : Integer
+								"name" : "string",
+								"city" : "string",
+								"emai"  : "string"
+							}
+====================================================================================
+		Invalid Payload				400 Bad Request
+		invalid credentials			401 Unauthorized
+		Role						403 Forbidden
+		Wrong Endpoint				404 Not Found
+		Invalid Method				405 Method Not Allowed
+		Duplicate entity 				409 Conflict
+		Wrong Header				415 Unsupported Media type
+		Wrong Business Logic		422 Unprocessable Entity
+		Multiple request				429 Too Many Request
+
+		
+====================================================================================
+====================================================================================
+What are the different challenges we face at time of testing APIs?  
+	there are different challenges we face
+
+	1) incomplete API documentations
+					- If API Developer / Backend Developer, have not maintain up to date API documentations,	
+					-  we can not assure endpoint details to test API using Positive and Negative Ways.
+					- To Test any API initial point API documentations
+
+	2) dynamic Data Handling
+					-  API it generate dynamic information in response Payload and we to use same information in another Request.
+					- So we extract this values from Response and we use it in another Request.
+					- Sometime some fields it accept dynamic or unique values so before sending the request we have to generate the dynamic test data.
+					- We use Faker library to generate dynamic test data.
+	3) Authentication and Authorization
+					- Handling the Authentication and Authorization mechanism
+					- Mechanism is nothing if access token get expiry we have re-generate the by authenticating the Services.
+					- if access is token is expired use refresh token to re-generate access token, and if access token and refresh token is expiry then re-authenticate 						the services and regenerate access token and refresh token.
+					-Test API with unauthorized and forbidden users.
+
+	4) Environment Management
+					- We have to test Same API collections in different environment as like QA Environment, UAT Environment, Staging Environment etc..
+					- if We are testing API in UAT environment and if you have used QA Environment URL then API will return negative Response.
+					- We have different username, password, bearer token, access token are present in Different Environment
+					- Test Data should be different in other Environment
+
+	5)  API Dependency
+					- One API is depends on another APIs
+					- if upstream API is not working then it break the execution flows.
+					- Once we authenticate the services and it return access token, and we use to same access token in create user, update user, retrieve user and 						delete user, in this scenario if create user API is not working as per expected wise, and update user, retrieve user and delete user is depends on 						create APIS, in this condition it break the execution flow.
+					
+	6) Schema Validation
+					- We have to verify Response schema should be same for all API versions
+					- in Schema Validation we verify
+											- Mandatory field name
+											- Datatype for each and every field
+											- JSON Array fields
+	
+	
+	7) Rate limiting
+				- Some API it allowed the limited Request within the specified times
+				- Within the 1 min we can hit max 50 Request on same API/endpoint
+
+	
+	8) Error Handling Testing
+				- Test each and Every points with Negative Scenarios
+	e.g.
+		Invalid Payload				400 Bad Request
+		invalid credentials			401 Unauthorized
+		Role						403 Forbidden
+		Wrong Endpoint				404 Not Found
+		Invalid Method				405 Method Not Allowed
+		Duplicate entity 				409 Conflict
+		Wrong Header				415 Unsupported Media type
+		Wrong Business Logic		422 Unprocessable Entity
+		Multiple request				429 Too Many Request
+
+	
+	8) Performance Issue
+			- API should return response in 2 seconds.
+			- If server is unstable then API takes more time to send response.
+
+	9) Version compatibility
+			- API should support old clients and new client
+			- New Version APIs should not break the existing API functionalities
+			
+
+	10) Mock APIs
+			- instead of testing application functionalities on real time APIs we create mock APIs, and we generate dummy response (network interception)
+
+	
+etc...
+
+==============================================================================================================
+What is Mock API?
+
+	- In Mock API it create Simulate behaviour of the Real time API.
+	- Simulate means Make something that looks like real but it not real
+	- in Mock API, we generally never write backend code and we never connect with real time databases.
+	- Mock API are used to test the application functionality without real time APIs.
+	- By using Mock API it increase speed up development and testing life cycle.
+	- Mock API are used to test application by using positive and negative Scenarios.
+	 - we create mock API using 				
+							1) Mockito tool
+							2) WireMock tool
+							3) Postman tool
+	
+	- In my current i have used to Mockito tool.
+
+==============================================================================================================
+What is latency in API
+	- Latency is nothing amount of time taken to send request and receive response,
+	- Latency is nothing amount of time, it takes for single request to complete the life cycle
+	- Response time is nothing but latency
+	- Latency we measure in milliseconds.
+
+==============================================================================================================
+Diff between HTTP and HTTPs?
+
+	- HTTP stands for Hypertext Transfer Protocol.
+	- HTTPs stands for Hypertext Transfer Protocol Secure
+
+	- in HTTP, URL starts with http:// 
+	- in HTTPs, URL starts with https:// 
+
+	-Default port for HTTP Protocol is 80.
+	- Default port for HTTPs Protocol is 443
+
+	- HTTP does not required any certifications
+	- HTTPS required SSL certifications.
+
+	- HTTP is faster
+	- HTTPs is slower
+==============================================================================================================
+What are the different types of API types?
+	
+	1) REST API
+			-  REST API it uses HTTP Methods as like GET, PUT, PATCH, POST, DELETE etc.
+			- in REST API we use JSON format.
+
+	2) SOAP API
+			- SOAP API it uses XML format.
+			- SOAP is more secure than REST APIS and strictly we have to follow protocol.
+		
+
+	3) GraphQL API
+			- GraphQL API it used single endpoints for all operations.
+			- Client send Request with only compulsory field.
+
+	4) WebSocket API
+			- WebSocket APIs used in real time communications as like What up chatting, Facebook chatting etc..
+
+	5) gRPC API
+			- High Performance APIs.	
+			- GRPC API used in live streaming, server streaming etc..
+
+
+==============================================================================================================
+What are the different API types are based as per Accessibility?
+		
+	1) public API				
+				- anybody can access this APIs
+
+	2) private API
+				- used in internal organization projects
+
+	3) partner API
+				- shared API within the different projects.
+		
+	4) Composite API
+				- Combine Multiples API in one Request.
+
+	
+==============================================================================================================
+

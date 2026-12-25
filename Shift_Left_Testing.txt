@@ -1,0 +1,7 @@
+Shift Left Testing
+Shift-left testing means starting testing early in the software development process, instead of waiting until development is complete.
+
+QA starts reviewing requirements, identifying risks, and preparing test scenarios before coding begins. QA also works with developers during development to find defects early.
+
+Example: Before a developer builds a login page, QA asks: “What should happen after five incorrect login attempts?” This helps identify missing requirements before coding starts.
+Advantages of Shift Left Testing

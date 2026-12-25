@@ -1,0 +1,285 @@
+20th June Onwards Your Batch will start 2 times a day
+				1) 7AM to 9AM
+				2) 7PM to 9PM						Playwright Using JavaScript Language to achieve Web Based, API Automation and DB Automation.
+=================================================================================================================
+
+API Testing
+=======================================================================================
+- create medicare database in MySQL DB.
+- Start Spring Boot Server / Project.
+- open Swagger URL in browser http://localhost:9197/swagger-ui/index.html
+=======================================================================================
+Medicare API which is Similar Like Amazon Application
+
+1) Sign Up and Sign in API
+		/signup
+					Base URI  :		http://localhost:9197
+					End Point:		 /auth/signup
+					Request Payload
+								{
+									  "firstName": "string",
+									  "lastName": "string",
+									  "email": "string",
+									  "password": "string",
+									  "role": "CUSTOMER",		
+									  "mobileNumber": "string"
+								}
+				
+
+		signin
+					Base URI  :		http://localhost:9197
+					End Point:		 /auth/signin
+					Request Payload
+							{
+								  "email": "string",
+								  "password": "string"
+							}
+
+					It will generate Admin/Customer access token
+
+=======================================================================================
+By using Admin access token, we can access 
+						- Add Category, 
+						- delete Category, 
+						- Get Category, 
+
+						- add Product, 
+						- Delete product, 
+						- Update product, 
+						- Get Products, 
+						- Add Product Images
+
+						- GET Order 
+						- Update Order
+						- Cancel Order
+						- Delete Order 
+					etc..
+
+By using Customer Access token, we can access Category GET Request, 
+						- GET Category
+						- View Product			
+						- Add Product in cart
+						- Get cart Product
+						- Delete cart products
+						- GET Cart Item details
+						- Delete Cart items
+=======================================================================================
+4** status code Series							VVVVVVVVIIIMMMPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+
+
+400 status code
+	- 400 status code is nothing but Bad Request
+	- if we mention invalid / wrong request payload or body then we get 400 status code.
+
+
+401 status code
+	- 401 status code is nothing but unauthorized
+	- if we mention invalid credentials / expiry token / wrong bearer token then we will get 401 status code.
+
+
+403 status 
+	- 403 status code is nothing but forbidden
+	- Just an example, we have 2 roles are present as like admin and customer role,
+	- by using customer role credentials or customer role access token we are trying to access Admin role API then we will get 403 status code.
+
+	e.g.
+		if we enter valid customer role credentials / access / bearer token but if we don't have access of admin role API then we will get 403 status code.
+
+-----------------------------------------------------------------------------------------------------------------------
+	Diff between 401 and 403 status code?				VVVVVVVVIIIMMMPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+					or
+	Diff between Authentication and authorization?		VVVVVVVVIIIMMMPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+-----------------------------------------------------------------------------------------------------------------------
+404 status code
+	- 404 status code is nothing but Not Found
+	- if we enter wrong endpoint or invalid endpoint then we will get 404 status code.
+			or
+	- if we mention correct id value in URL but if id records is not present in server then we will get 404 status code.
+
+
+405 status code
+	- 405 status code is nothing but Method not Allowed
+	- if development team they have Request Type as POST Request and we selected other Request type then we will get 405 status code.
+	
+
+409 status code
+	- 409 status code is nothing but Conflict
+	- if trying to add/register users by mentioning duplicate email id / username then we will get 409 status code.
+	- if any request payload field accept unique values and we have mentioned duplicate values then  we will get 409 status code.
+
+415 status code
+	- 415 status code is nothing but Unsupported Media type
+	- if API accept request payload in JSON format and we are trying to use other Format (xml format, plain text format etc.) then we will get 415 status code
+	- if have not mentioned content type header / wrong content type values then we will get 415 status code
+	- If we are trying to upload files if we have not request content type header then we will then we will get 415 status code
+
+===========================================================================================================
+
+
+/signup
+		- Register new Admin user  as well as customer user.
+		- Request Payload
+
+			{
+				    "firstName": "Deepali",
+				    "lastName": "Kadam",
+				    "email": "deepali@gmail.com",
+				    "password": "Deepali@133",
+				    "role": "ADMIN",
+				    "mobileNumber": "9090112233"
+			}		
+
+		- capture email and password from Request payload
+
+					capture whole request payload and convert to JSON format
+				
+							const requestPayload =  JSON.parse(pm.request.body.raw);
+
+					- capture email and password values
+
+							const email = requestPayload.email;
+			
+							const pass = requestPayload.password;
+
+					- store email and password globally
+
+							pm.globals.set("EMAIL", email);
+
+							pm.globals.set("PASSWORD", pass);
+
+=====================================================================
+/signin
+
+		- capture whole response payload		
+		
+						const responsePayload = pm.response.json();
+
+
+		- capture token from response payload
+
+						const token = responsePayload.token;
+
+		- store token globally 
+
+						pm.globals.set("ADMIN_TOKEN", token);
+
+
+=====================================================================
+/category 
+	
+		1) add category
+
+		2) get all category
+
+		3) delete category
+
+
+
+
+
+
+=====================================================================
+How to write test cases in postman tool?
+
+1) Test Cases for status code
+
+		syntax:
+				pm.test("Test Case Name", function(){
+					pm.response.to.have.status(201);
+				});
+
+		e.g.
+				pm.test("Verify Status Code", function(){
+					pm.response.to.have.status(201);
+				});
+		-------------------------------------------------------
+				pm.test("Verify status code", function(){
+					pm.expect(pm.response.code).to.be.eql(201);
+				});
+
+
+
+2) Test Cases for status Line
+
+				pm.test("Verify Status Line", function(){
+					pm.response.to.have.status("Created");
+				});
+
+		-------------------------------------------------------
+				pm.test("Verify status code", function(){
+					pm.expect(pm.response.status).to.be.eql("Created");
+				});
+
+====================================================================
+3) Test cases for response time
+
+			pm.test("Verify Response time", function(){
+					pm.expect(pm.response.responseTime).to.be.below(5000);
+				});
+====================================================================
+4) Verify datatypes 
+			
+			const responsePayload = pm.response.json();
+
+	
+			pm.test("Verify Name Value is String", function(){
+					pm.expect(responsePayload.name).to.be.a("string");
+			});
+
+			pm.test("Verify id Value is number", function(){
+					pm.expect(responsePayload.id).to.be.a("number");
+			});
+
+
+			pm.test("Verify Category Name Value is String", function(){
+					pm.expect(responsePayload.categoryId.categoryName).to.be.a("string");
+			});
+
+		
+
+
+=============================================================================================
+How to upload file or images in postman / Rest Assured / playwright?							VVVVIIIMMMPPPPP
+		
+		- We use POST Request,
+		- Click on Body tab
+		- Click in form-data
+		- add key name
+		- Select the file option
+		- Select file or Images from System (Laptop)					- once we add the files it add header name key-value pair as Content-Type = multipart/form-data
+		- click on Send button
+====================================================================
+Which types of header we use to upload the files?		
+
+	- we use Content-Type and multipart/form-data header
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

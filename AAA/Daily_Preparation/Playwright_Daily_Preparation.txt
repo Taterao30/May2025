@@ -1,0 +1,148 @@
+1. What is mocking in Playwright?
+
+Mocking is a technique used to simulate an API response instead of depending on the actual backend server.
+
+In Playwright, we can intercept a network request and provide our own customized response using page.route() and route.fulfill().
+
+For example, in a payment application, I use page.route() to intercept the payment API and route.fulfill() to simulate successful transactions, failed transactions, insufficient balance and server errors.
+
+I use route.abort() to simulate network failures and route.fetch() when I need to modify the actual API response.
+
+In our automation framework, we can maintain reusable mocking utilities and separate JSON files for different test scenarios.
+
+However, I do not completely depend on mocking. I also execute actual API integration and end-to-end tests to ensure that the frontend, backend and third-party services are working correctly together.
+
+#.How do you mock a successful payment API response?
+
+import { test, expect } from '@playwright/test';
+
+test('Validate successful payment using mocking', async ({ page }) => {
+
+    // Intercept the payment API request
+    await page.route('**/api/payment', async route => {
+
+        // Return a customized response
+        await route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+                transactionId: 'TXN12345',
+                status: 'SUCCESS',
+                message: 'Payment successful'
+            })
+        });
+    });
+
+    // Navigate to the application
+    await page.goto('https://example.com/checkout');
+
+    // Click on the payment button
+    await page.getByRole('button', { name: 'Pay Now' }).click();
+
+    // Validate the success message
+    await expect(page.getByText('Payment successful')).toBeVisible();
+
+});
+
+
+PlaywrightFramework/
+│
+├── tests/
+│   ├── payment.spec.ts
+│   └── login.spec.ts
+│
+├── pages/
+│   ├── PaymentPage.ts
+│   └── LoginPage.ts
+│
+├── mocks/
+│   ├── PaymentMock.ts
+│   └── LoginMock.ts
+│
+├── testdata/
+│   ├── payment-success.json
+│   └── payment-failure.json
+│
+├── fixtures/
+│   └── testFixtures.ts
+│
+├── playwright.config.ts
+└── package.json
+
+===============================================================================
+2)What is tracing in Playwright?
+
+Tracing is a debugging feature in Playwright that records test execution activities and helps identify the root cause of test failures.
+
+Using Playwright Trace Viewer, we can review what happened during test execution without necessarily rerunning the failed test.
+
+How to use tracing practically in Playwright?
+
+Configure tracing in playwright.config.ts
+
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+
+    retries: 1,
+
+    reporter: 'html',
+
+    use: {
+        trace: 'retain-on-failure',
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure'
+    }
+
+});
+
+Whenever a test fails, Playwright automatically retains the trace file, screenshot and video based on this configuration.
+
+
+Execute the test
+
+npx playwright test Login.spec.ts
+
+To explicitly enable tracing from the command line:
+
+npx playwright test Login.spec.ts --trace on
+
+: Open the HTML report
+
+npx playwright show-report
+
+Configuration	Behaviour
+off	Tracing disabled.
+on	Record and retain traces for all tests.
+retain-on-failure	Retain traces for failed test attempts.
+on-first-retry	Record the first retry attempt.
+on-all-retries	Record all retry attempts.
+retain-on-first-failure	Retain the initial attempt's trace if it fails.
+
+
+===============================================================================
+2)How to execute specific test in miltiple time
+
+npx playwright test -g "Verify login functionality" --repeat-each=10
+- -g — Filters tests by test title.
+- --repeat-each=10 — Executes each matching test 10 time
+
+===============================================================================
+3)Retry all failed tests inside a describe block
+
+test.describe('Login functionality', () => {
+
+    test.describe.configure({ retries: 2 });
+
+    test('Verify valid login', async ({ page }) => {
+        // Test steps
+    });
+
+    test('Verify invalid login', async ({ page }) => {
+        // Test steps
+    });
+
+});
+
+
+

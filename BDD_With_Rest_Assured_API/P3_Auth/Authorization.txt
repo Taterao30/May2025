@@ -1,0 +1,29 @@
+1)Basic Auth:
+
+Basic Auth sends a username and password, and .preemptive() sends them with the first request.
+
+given()
+    .baseUri("https://api.example.com")
+    .auth()
+    .preemptive()
+    .basic("qa_user", "example_password")
+.when()
+    .get("/employees")
+.then()
+    .statusCode(200);
+
+===================================================================================================
+2)Diagest
+
+Digest Auth uses the server’s challenge to hash your credentials, then sends the calculated digest with the request.
+
+given()
+    .baseUri("https://api.example.com")
+    .auth()
+    .digest("qa_user", "example_password")
+.when()
+    .get("/employees")
+.then()
+    .statusCode(200);
+===================================================================================================
+===================================================================================================

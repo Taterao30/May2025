@@ -1,0 +1,130 @@
+1)What is the web assertion?
+
+A web assertion, also called a web-first assertion, checks whether a webpage or element matches the expected result.
+Playwright automatically waits and retries until the condition passes or the timeout is reached. The default assertion timeout is 5 seconds. Playwright
+
+import { expect } from '@playwright/test';
+
+// Check that the Login button is visible
+await expect(page.getByRole('button', { name: 'Login' }))
+  .toBeVisible();
+
+Assertion	What it checks
+toBeVisible()	Element is visible
+toBeEnabled()	Element is enabled
+toHaveText('Welcome')	Element has the expected text
+toHaveValue('Suraj')	Input has the expected value
+toHaveURL(/dashboard/)	Page has the expected URL
+
+Custom timeout:
+await expect(page.getByText('Welcome'))
+  .toBeVisible({ timeout: 10000 }); // Up to 10 seconds
+
+
+Here, Playwright checks repeatedly for up to 5 seconds. It passes immediately when the button becomes visible; otherwise, the assertion fails.
+
+What is the default timeout for web assertions?
+->5 second.
+
+If the element is not found within the time out we will get the exception as 
+
+await expect(page.getByText('Welcome')).toBeVisible();
+If the element does not become visible within the default 5 seconds, you will see an error similar to:
+Error: Timed out 5000ms waiting for expect(locator).toBeVisible()
+
+Expected: visible
+Received: hidden
+
+Operation	Error
+locator.click() or locator.fill()	TimeoutError after waiting for the element
+expect(locator).toBeVisible()	Assertion error after the assertion timeout
+
+// Element is missing
+await page.locator('#login').click({ timeout: 5000 });
+
+Error similar to:
+TimeoutError: locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#login')
+
+
+================================================================================================================
+
+2)WaitforURL:
+
+waitForURL() waits until the page URL matches the expected URL. We use it when an action navigates to another page.
+// Click Login.
+await page.getByRole('button', { name: 'Login' }).click();
+
+// Wait until the URL matches the dashboard page.
+await page.waitForURL('**/dashboard');
+
+Different ways to match the URL:
+
+// Exact URL
+await page.waitForURL('https://example.com/dashboard');
+
+// Wildcard: ** matches any characters, including /
+await page.waitForURL('**/dashboard');
+
+// Regular expression
+await page.waitForURL(/dashboard/);
+
+// Custom timeout: maximum 10 seconds
+await page.waitForURL('**/dashboard', {
+  timeout: 10_000,
+});
+
+If the URL does not match within the specified operation timeout, it throws a TimeoutError.
+To validate the URL, you can use an auto-retrying assertion:
+
+await expect(page).toHaveURL(/dashboard/);
+
+In Playwright Test, page.waitForURL() has no separate timeout by default (0), but the test timeout—30 seconds by default—still limits it.
+
+================================================================================================================
+3)WaitForEvent
+
+waitForEvent() waits for an event, such as a download, popup, or new page.
+
+In Playwright Test, its default timeout is 0 (no separate limit), but the test timeout—30 seconds by default—still applies.
+Customize it like this:
+
+// Start listening before clicking.
+const downloadPromise = page.waitForEvent('download', {
+  timeout: 10_000, // Maximum 10 seconds
+});
+
+await page.getByRole('button', { name: 'Download' }).click();
+
+const download = await downloadPromise;
+
+If the event does not occur within the specified 10 seconds, it throws a TimeoutError.
+================================================================================================================
+
+4)What is fixedWait? when to use it?
+
+await page.waitForTimeout(3000); // Pauses for 3 seconds
+
+When to use: Mainly for debugging, when you temporarily want to observe what happens on the page.
+
+Avoid it in regular automated tests:
+- If the page is ready in 1 second, the remaining 2 seconds are wasted.
+- If the page takes 5 seconds, a 3-second wait is insufficient.
+Prefer waiting for a condition:
+
+await expect(page.getByText('Success')).toBeVisible();
+This continues immediately when Success becomes visible.
+
+================================================================================================================
+5)WaitForSelector:
+
+page.waitForSelector() waits for an element matching a CSS selector or XPath to reach a specific state.
+
+// Wait up to 10 seconds for the element to become visible.
+await page.waitForSelector('#success-message', {
+  state: 'visible',
+  timeout: 10_000,
+});
+
+

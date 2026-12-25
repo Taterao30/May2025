@@ -1,0 +1,57 @@
+Top 50 REST Assured interview questions for QA and SDET
+I combined repeated questions from public LinkedIn interview experiences and REST Assured prep lists. The questions cover Java coding, API validation, and framework scenarios for experienced automation testers. LinkedIn
+REST Assured basics and request building
+1. What is REST Assured, and why would you use it to automate API tests in Java?
+2. How do you set up REST Assured in a Maven project with TestNG?
+3. What does each part of given().when().then() do?
+4. What is the difference between baseURI and basePath, and where would you configure them?
+5. Write a GET test that verifies the status code and a field in the response body.
+6. Write a POST test to create a resource using a JSON payload and verify that it was created.
+7. How do POST, PUT, and PATCH differ? When would you use each?
+8. How would you test that a PUT or DELETE operation is idempotent, even if repeated requests return different status codes?
+9. What is the difference between pathParam() and queryParam()? Show an example of each.
+10. How do you send custom headers, cookies, and form parameters in a request?
+11. What is the difference between the Content-Type and Accept headers, and how would you troubleshoot a 415 Unsupported Media Type response? LinkedIn
+Payloads, assertions, and response validation
+12. What is serialization, and how do you send a Java POJO as a JSON request body?
+13. What is deserialization, and how do you use Jackson or Gson to convert a JSON response into a Java object?
+14. How would you deserialize a JSON array into a List of typed Java objects?
+15. When would you build a request body using a POJO, a Map, or a JSON template file?
+16. What is the difference between then() and extract()? How do you assert a response and then reuse part of it?
+17. How would you use JsonPath to extract a nested value or find an object in an array by its ID?
+18. How do you use Hamcrest matchers to verify an exact value, an array size, or whether an array contains an expected value?
+19. How do you validate response headers and cookies in REST Assured?
+20. How do you validate response time against an agreed threshold?
+21. How would you validate a dynamic response field, such as a generated ID or timestamp?
+22. How do you validate a response against a JSON Schema, and how does schema validation differ from API contract testing?
+23. How do you validate an XML response using XmlPath and check it against an XSD? LinkedIn
+Authentication, reusable specifications, and logging
+24. What is the difference between RequestSpecification and ResponseSpecification? Write a reusable example of each.
+25. How would you use a common request specification and override a header or authentication setting for one test?
+26. How do you implement Basic Authentication, and what is the difference between preemptive and challenge-based authentication?
+27. How do you pass an API key or Bearer token in REST Assured?
+28. How would you obtain an OAuth 2.0 access token using the client credentials flow and reuse it across tests?
+29. How would you handle token expiry during a test run and verify the API’s behavior when a token is expired?
+30. What are REST Assured filters, and how would you use one to capture request and response details while masking sensitive headers?
+31. How do you log request and response details only when validation fails? LinkedIn
+End-to-end flows and practical scenarios
+32. How do you chain API calls by extracting a resource ID from a POST response and passing it to subsequent GET, PUT, and DELETE requests?
+33. How would you verify that a deleted resource is no longer accessible and clean up test data even if a test fails?
+34. How would you use the same endpoint to verify the difference between 401 Unauthorized and 403 Forbidden?
+35. How would you test invalid input, missing required fields, and nonexistent resource IDs? What would you verify in each error response?
+36. How would you test pagination and verify that records are neither missing nor duplicated across pages?
+37. How do you upload a file using multipart/form-data in REST Assured?
+38. How do you download a file through an API and verify its filename, content type, and contents?
+39. How would you configure connection and read timeouts and investigate intermittent 503 responses or timeouts?
+40. When is it safe to retry a failed API request, and how would you prevent duplicate resource creation?
+41. How would you test an asynchronous API that returns 202 Accepted and completes the operation later? LinkedIn
+Framework design and CI/CD
+42. How would you structure a scalable REST Assured framework with API clients, test classes, configuration, models, and test data?
+43. How would you use a TestNG @DataProvider with JSON, CSV, or Excel to cover positive and negative cases?
+44. How would you switch between QA and UAT at runtime without hardcoding URLs, credentials, or environment-specific values?
+45. How would you run REST Assured tests in parallel without sharing mutable state or causing test data collisions?
+46. How would you use WireMock or a similar tool to stub an external dependency and simulate a timeout or a 503 response?
+47. How would you verify that an API-created record matches the corresponding database record?
+48. How would you automate a flow that creates test data through an API, verifies it in the UI, and cleans it up through the API?
+49. How would you run REST Assured tests through Maven and Jenkins, select smoke or regression tests, and publish the results?
+50. A REST Assured test passes locally but fails in Jenkins. How would you determine whether the issue is in the test code, configuration, test data, or API? LinkedIn

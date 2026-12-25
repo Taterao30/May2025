@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restful Booker Framework Walkthrough</title>
+<style>
+:root{--navy:#142539;--deep:#0b1a2a;--ink:#182940;--muted:#485c72;--blue:#214ac9;--line:#d9e2ef;--paper:#f2f6fb;--mint:#baf4de;--green:#135742}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}button{font:inherit;cursor:pointer}a{color:#1744bb}button:focus-visible,a:focus-visible{outline:3px solid #ad651b;outline-offset:3px}
+.hero{background:linear-gradient(115deg,var(--deep),#1e365c 77%,#15594d);color:#fff;padding:35px 24px 31px}.wrap{max-width:1210px;margin:auto}.hero h1{font-size:clamp(32px,6vw,53px);line-height:1.05;letter-spacing:-.055em;margin:4px 0 13px}.hero p{color:#e1ecf7;max-width:720px;margin:0}.hero a{color:var(--mint);display:inline-block;margin-top:12px}
+main{padding:22px 20px 36px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar button,.inline,.navfoot button{background:white;border:1px solid #b9c9df;color:var(--ink);border-radius:8px;padding:7px 12px;font-weight:620}.toolbar .play,.navfoot .forward{background:var(--blue);color:white;border-color:var(--blue)}button:disabled{opacity:.55;cursor:default}.counter{margin-left:auto;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}.meter{width:100%;height:4px;border:0;appearance:none;display:block;margin-bottom:15px;background:#dbe4f0}.meter::-webkit-progress-bar{background:#dbe4f0}.meter::-webkit-progress-value{background:#188064}.meter::-moz-progress-bar{background:#188064}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:17px;align-items:start}.panel,aside{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 20px #172d4c07}aside{padding:11px;position:sticky;top:12px}aside h2{font-size:14px;margin:3px 8px 9px}.tabs{display:grid;gap:3px}.tab{display:flex;align-items:center;gap:9px;text-align:left;background:white;border:1px solid transparent;border-radius:7px;padding:6px 7px;color:#263c51;font-size:14px;line-height:1.35}.tab:hover{background:#edf3fb}.tab[aria-selected=true]{background:#e7eeff;border-color:#bccdfa;color:#183b9d;font-weight:700}.tab span{font:11px ui-monospace,monospace;color:#4a627d;min-width:16px}
+.panel{min-width:0;padding:clamp(16px,3vw,28px)}.crumb{font:13px/1.35 ui-monospace,monospace;color:var(--green);overflow-wrap:anywhere;display:inline-block;padding:5px 8px;border-radius:6px;background:#e7f5ef;margin:0}.panel h2{font-size:clamp(25px,4vw,37px);line-height:1.13;letter-spacing:-.038em;margin:12px 0 8px}.intro{margin:0 0 16px;color:var(--muted)}.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.strip div{border-top:3px solid #4768dd;background:#f2f6ff;padding:10px;border-radius:6px;min-width:0;overflow-wrap:anywhere}.strip div:last-child{border-color:#2b8068;background:#eaf7f1}.strip h3{font-size:14px;margin:0 0 5px}.strip p{margin:0;font-size:14px}.movement{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0 10px}.movement span{font-size:12px;text-align:center;background:#eff3fa;color:#3a5067;padding:5px 2px;border-radius:5px}.movement .on{background:#d6f6e7;color:#0e5842;font-weight:700}.animate{animation:appear .32s ease-out}@keyframes appear{from{opacity:.28;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.animate{animation:none}}
+pre{margin:12px 0;background:#122339;border:1px solid #263e59;color:#e0f9f1;padding:12px 14px;border-radius:9px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace}dl{margin:12px 0;padding:0}dl div{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}dt{font-weight:700;overflow-wrap:anywhere}dd{margin:0;overflow-wrap:anywhere}.hop{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}.hop a{margin:8px 0 0}.hops-title{font-size:16px;margin:16px 0 7px}.navfoot{display:flex;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--line)}.tree{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:#f8faff}.tree h3{font-size:16px;margin:0 0 5px}.tree ul{padding-left:18px;margin:4px 0;list-style:none;border-left:1px solid #bdcce0}.tree li{margin:4px 0}.tree button{background:none;color:#2146ab;border:0;padding:2px;text-decoration:underline;text-align:left}.tree code{font-size:13px;overflow-wrap:anywhere}.report{margin:12px 0;padding:10px;border:1px solid #95c9b6;border-radius:9px;background:#f1fbf6}.report summary{cursor:pointer;font-weight:700}.report table{width:100%;border-collapse:collapse;font-size:14px}.report th,.report td{padding:6px 4px;text-align:left;border-bottom:1px solid #cce6dc}.report caption{text-align:left;font-size:13px;color:#365c4f;margin:8px 0}.note{font-size:13px;color:var(--muted);margin-top:12px}.source{font-size:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){.layout{display:block}aside{position:static;margin-bottom:12px}.tabs{display:flex;overflow:auto;padding-bottom:4px}.tab{flex:0 0 auto}.strip{grid-template-columns:1fr}.counter{margin-left:0}main{padding-inline:10px}.hero{padding-inline:15px}} 
+.hero .hero-practice{color:white;margin-left:20px}
+.practice{margin-top:30px;scroll-margin-top:14px;border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden}
+.practice-intro{padding:22px 24px;background:#e8effc;border-bottom:1px solid var(--line)}
+.practice-intro h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.035em;margin:0 0 7px;line-height:1.12}
+.practice-intro p{margin:0 0 12px;max-width:720px;color:#253e59}
+.zip-button{background:var(--blue);color:white;font-weight:650;text-decoration:none;border-radius:7px;padding:7px 12px;display:inline-block}
+.practice-grid{display:grid;grid-template-columns:240px minmax(0,1fr)}
+.practice-tabs{background:#f5f8fd;padding:12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+.practice-tabs .tab{background:transparent;overflow-wrap:anywhere}
+.practice-file{padding:20px;min-width:0;scroll-margin-top:12px}
+.practice-file h3{font-size:23px;letter-spacing:-.025em;margin:0 0 5px}
+.practice-file p{margin:6px 0 12px}
+.code-tools{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#162a42;color:white;padding:8px 10px;border-radius:7px 7px 0 0}
+.code-tools code{font-size:12px;overflow-wrap:anywhere}
+.code-tools button{flex-shrink:0}
+.practice-file .full-code{margin:0;border-radius:0 0 7px 7px;max-height:475px;line-height:1.5;tab-size:4}
+.practice-nav{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 0}
+.practice-file .next-file{color:white;background:var(--blue);border-color:var(--blue)}
+.steps-to-run li{margin-bottom:7px}
+@media(max-width:760px){.hero .hero-practice{display:block;margin-left:0}.practice-grid{display:block}.practice-tabs{flex-direction:row;overflow:auto;border-right:none;border-bottom:1px solid var(--line)}.practice-file{padding:13px}.practice-intro{padding:15px}}
+
+</style></head>
+<body><header class="hero"><div class="wrap"><h1>Restful Booker framework</h1><p>Follow a booking from its Cucumber feature file through Java, the REST Assured request and the Maven HTML report.</p><a href="https://github.com/shibaharnv/restful-booker-api-cucumber-automation-framework" target="_blank" rel="noopener">Open the GitHub repository ↗</a><a href="#practice" class="hero-practice">Build the complete project ↓</a></div></header>
+<main class="wrap"><div class="toolbar" aria-label="Walkthrough controls"><button class="play" id="play" type="button">▶ Play walkthrough</button><button id="restart" type="button">Restart</button><span class="counter" id="counter"></span></div><progress class="meter" id="progress" aria-label="Current step"></progress>
+<div class="layout"><aside><h2 id="chapter-title">Framework steps</h2><div id="tabs" class="tabs" role="tablist" aria-labelledby="chapter-title"></div></aside><section class="panel" id="panel" role="tabpanel" tabindex="0"></section></div><p class="note">Teaching walkthrough with illustrative HTTP values. The page reads bundled lessons and sends no requests to the API.</p><section class="practice" id="practice" aria-labelledby="practice-heading">
+  <div class="practice-intro">
+    <h2 id="practice-heading">Build the complete Maven project</h2>
+    <p>This practice project follows the repository’s Cucumber and POJO design. It starts a local booking API, creates a booking, retrieves it by ID, and generates a Cucumber HTML report. Each tab contains one complete file.</p>
+    <a class="zip-button" href="data:application/zip;base64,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AAAAAACAAaoLAAByZXN0ZnVsLWJvb2tlci1wcmFjdGljZS9zcmMvdGVzdC9qYXZhL2Jvb2tlci9tb2RlbC9Cb29raW5nUmVxdWVzdC5qYXZhUEsBAhQDFAAAAAgAaa6NXf5Xu4ucAAAAnQEAAEQAAAAAAAAAAAAAAIABRQ0AAHJlc3RmdWwtYm9va2VyLXByYWN0aWNlL3NyYy90ZXN0L2phdmEvYm9va2VyL21vZGVsL0Jvb2tpbmdEYXRlcy5qYXZhUEsBAhQDFAAAAAgAaa6NXZ3qYJ3IAAAAzwEAAEUAAAAAAAAAAAAAAIABQw4AAHJlc3RmdWwtYm9va2VyLXByYWN0aWNlL3NyYy90ZXN0L2phdmEvYm9va2VyL2NsaWVudC9SZXF1ZXN0U3BlY3MuamF2YVBLAQIUAxQAAAAIAGmujV0uZbi6LAEAAEUDAABGAAAAAAAAAAAAAACAAW4PAAByZXN0ZnVsLWJvb2tlci1wcmFjdGljZS9zcmMvdGVzdC9qYXZhL2Jvb2tlci9jbGllbnQvQm9va2luZ0NsaWVudC5qYXZhUEsBAhQDFAAAAAgAaa6NXSsh4bD2AwAAbwwAAEUAAAAAAAAAAAAAAIAB/hAAAHJlc3RmdWwtYm9va2VyLXByYWN0aWNlL3NyYy90ZXN0L2phdmEvYm9va2VyL21vY2svTG9jYWxCb29rZXJBcGkuamF2YVBLAQIUAxQAAAAIAGmujV1PlewkoAAAALwBAABNAAAAAAAAAAAAAACAAVcVAAByZXN0ZnVsLWJvb2tlci1wcmFjdGljZS9zcmMvdGVzdC9qYXZhL2Jvb2tlci9tb2RlbC9DcmVhdGVCb29raW5nUmVzcG9uc2UuamF2YVBLBQYAAAAACwALANIEAABiFgAAAAA=" download="restful-booker-practice.zip">Download project ZIP</a>
+  </div>
+  <div class="practice-grid">
+    <div class="practice-tabs" role="tablist" aria-label="Complete project files" id="practice-tabs"></div>
+    <section class="practice-file" id="practice-file" role="tabpanel" tabindex="-1"></section>
+  </div>
+  <p id="copy-status" class="sr" role="status"></p>
+</section>
+<noscript>Enable JavaScript to switch between the walkthrough steps.</noscript></main>
+<script id="lesson-data" type="application/json">[{"id": "map", "tab": "Framework tree", "file": "Repository root", "source": "", "title": "Start at the project root", "intro": "This Maven project tests a booking API. You write the scenario in Gherkin, Cucumber finds Java methods for its steps, and REST Assured sends HTTP requests. The booking models describe the JSON payload.", "call": "In IntelliJ, open the root pom.xml as a project.", "why": "The root POM tells the IDE which libraries, Java settings and test plugins to load.", "result": "The project view shows src/main/java, src/test/java and target.", "pairs": [["src/main/java/pojo", "Booking models and smaller PATCH models"], ["src/test/java", "Runner, feature, step definitions, utilities and logs"], ["target", "Generated test-results JSON, HTML and Surefire results"]], "next": [["pom", "Open the Maven configuration"]]}, {"id": "pom", "tab": "Maven setup", "file": "pom.xml", "source": "pom.xml#L13-L79", "title": "Maven prepares the test and report phases", "intro": "Maven loads JUnit 4, Cucumber, REST Assured and JSON mapping dependencies. The POM declares Java 8 source and target levels. Surefire runs tests during test, and Masterthought creates the HTML report during verify.", "call": "mvn clean verify → Surefire → TestRunner → Masterthought", "why": "One Maven command can run the scenario and then format the results as a local report.", "result": "When verify runs, Masterthought reads JSON already produced by the test phase.", "next": [["runner", "Follow Surefire into TestRunner"], ["html", "Inspect the report plugin"]]}, {"id": "runner", "tab": "Test runner", "file": "TestRunner.java", "source": "src/test/java/cucumber/Options/TestRunner.java#L14-L32", "title": "The JUnit runner starts Cucumber", "intro": "@RunWith(Cucumber.class) selects the Cucumber JUnit runner. @CucumberOptions points to src/test/java/features, searches stepDefinitions for Java step bindings and hooks, and defaults to the @Regression tag.", "call": "TestRunner.setUp() is a JUnit @BeforeClass method. The Cucumber runner then processes the selected scenarios.", "why": "The runner connects the feature files and step methods and specifies where the JSON results will be written.", "result": "Cucumber can find bookerApiValidation.feature and its matching Java glue.", "pairs": [["Features", "src/test/java/features"], ["Glue", "stepDefinitions"], ["JSON formatter", "target/jsonReports/cucumber-report.json"]], "next": [["feature", "Open the Create Booking scenario"], ["json", "See the configured JSON output"], ["email", "Follow tearDown()"]]}, {"id": "feature", "tab": "Gherkin scenario", "file": "bookerApiValidation.feature", "source": "src/test/java/features/bookerApiValidation.feature#L1-L19", "title": "The Examples row supplies the input", "intro": "The Create a new booking Scenario Outline is tagged @CreateBooking and @Regression. Its Examples row supplies the names, check-in, check-out, CreateBooking and POST. Each Examples row becomes its own scenario run.", "call": "Cucumber substitutes the placeholders and matches each completed step to its Java annotation.", "why": "You can add another test data row without creating another Java method.", "result": "The sample produces one create-booking run with fnvalue1, lnvalue1, 2018-01-01 and 2018-01-02.", "pairs": [["Given", "Build the request and payload"], ["When", "Dispatch CreateBooking and POST"], ["Then and And", "Verify HTTP 200 and save bookingid"]], "next": [["steps", "Open the matching @Given method"], ["post", "Open the matching @When method"], ["response", "Open the matching assertions"]]}, {"id": "steps", "tab": "Step binding", "file": "StepDefinition.java", "source": "src/test/java/stepDefinitions/StepDefinition.java#L25-L44", "title": "The Given method assembles the request", "intro": "Cucumber passes four strings to frame_the_create_booking_payload_with(...). StepDefinition extends Utils, so it can call requestSpecificationMethod(). It also owns a TestDataBuild instance named data.", "call": "frame_the_create_booking_payload_with(...) first gets the request specification, then passes data.createBookingPayload(...) to body(...).", "why": "Shared HTTP settings and booking test data can be changed in their own classes.", "result": "The prepared request is stored in reqObj for the When step.", "code": "Request specification + booking POJO → reqObj", "next": [["utils", "Follow requestSpecificationMethod()"], ["data", "Follow createBookingPayload()"]]}, {"id": "utils", "tab": "Request settings", "file": "Utils.java and global.properties", "source": "src/test/java/resources/Utils.java#L18-L34", "title": "Utils creates the reusable request specification", "intro": "requestSpecificationMethod() builds a RequestSpecification on first use and caches it in static req. getGlobalValue(\"baseUrl\") reads the host from global.properties under the project working directory.", "call": "RequestSpecBuilder sets the base URI, content type application/json and the request and response logging filters.", "why": "The HTTP setup lives in one place, and the filters record the request and response for debugging.", "result": "The specification is reused by the booking steps. The filters write to src/test/java/logs/logs.txt.", "next": [["data", "Continue to the booking data builder"], ["auth", "See how Utils gets an auth token"]]}, {"id": "data", "tab": "Test data builder", "file": "TestDataBuild.java", "source": "src/test/java/resources/TestDataBuild.java#L8-L24", "title": "TestDataBuild fills the booking objects", "intro": "createBookingPayload(...) creates a CreatBookingPojo and a CreateBookingDates object. The scenario supplies the names and dates. The builder adds totalprice 100, depositpaid true and additionalneeds Breakfast.", "call": "The builder calls the model setters, attaches the dates with setBookingdates(...) and returns the completed booking object.", "why": "Scenarios can supply the values they test while the builder supplies common defaults.", "result": "The method returns a typed Java object ready for REST Assured.", "next": [["models", "Open the POJO classes"], ["post", "Follow the request into REST Assured"]]}, {"id": "models", "tab": "Booking POJOs", "file": "CreatBookingPojo.java and CreateBookingDates.java", "source": "src/main/java/pojo/CreatBookingPojo.java#L3-L61", "title": "The two POJOs mirror the JSON structure", "intro": "A POJO is a plain Java object. CreatBookingPojo holds the top-level booking fields. Its bookingdates field holds a CreateBookingDates object with checkin and checkout. The project spells the top-level class CreatBookingPojo.", "call": "The builder calls setters to populate the objects. REST Assured uses object mapping to serialize the request body as JSON.", "why": "The Java fields make the payload shape clear, including the nested dates object.", "result": "The completed request has a nested bookingdates property and typed price and deposit values.", "code": "{\"firstname\":\"fnvalue1\",\"lastname\":\"lnvalue1\",\n \"totalprice\":100,\"depositpaid\":true,\n \"additionalneeds\":\"Breakfast\",\n \"bookingdates\":{\"checkin\":\"2018-01-01\",\"checkout\":\"2018-01-02\"}}", "next": [["post", "Send the booking POST"]]}, {"id": "post", "tab": "Send the POST", "file": "StepDefinition.java", "source": "src/test/java/stepDefinitions/StepDefinition.java#L318-L332", "title": "The When step sends POST /booking", "intro": "The Create Booking feature’s When sentence maps to the_user_calls_with(bookingApi, httpMethod). When the values are CreateBooking and POST, that branch uses reqObj to send POST /booking.", "call": "the_user_calls_with(...) applies a ResponseSpecBuilder expectation of HTTP 200 and JSON, then extracts and stores the response.", "why": "The response specification checks the HTTP contract as soon as the request returns.", "result": "The next steps can read the saved response. For this endpoint the repo expects HTTP 200.", "code": "POST /booking\nRequest body    Booking POJO serialized as JSON\nExpected reply  HTTP 200 and application/json", "next": [["response", "Follow the saved response"], ["hook", "Compare the hook’s POST helper"]]}, {"id": "response", "tab": "Verify and save ID", "file": "StepDefinition.java", "source": "src/test/java/stepDefinitions/StepDefinition.java#L54-L65", "title": "The Then and And steps check and keep data", "intro": "validate_if_the_api_call_got_success_with_status_code(...) checks HTTP 200 again. store_the_from_the_response_body(...) converts the response to a string, reads bookingid using JsonPath and saves it as static bookingID.", "call": "response.getStatusCode() → assertion. JsonPath → bookingid → StepDefinition.bookingID.", "why": "The status verifies the create operation. The ID lets other scenarios address the booking in /booking/{id}.", "result": "The framework has a saved booking ID. A later read, update or delete can use it.", "code": "Illustrative response excerpt\n{ \"bookingid\": 4242, \"booking\": { \"firstname\": \"fnvalue1\" } }", "next": [["hook", "See how dependent scenarios get an ID"], ["json", "Follow the result to the formatter"]]}, {"id": "hook", "tab": "Hook for later tests", "file": "Hooks.java", "source": "src/test/java/stepDefinitions/Hooks.java#L17-L33", "title": "The tagged hook can create a prerequisite booking", "intro": "beforeScenario() runs for configured tags such as @PartialUpdate, @DeleteBooking and @GetBookingDetailWithID. It creates a booking only when the static bookingID is null. The Create Booking scenario itself has no matching tag for this hook.", "call": "Hooks.beforeScenario() calls the Given builder, user_calls_with_http_request(...), the status check and then the ID-capture step.", "why": "A dependent scenario can obtain an ID even when the create scenario has not run in that process.", "result": "The hook’s POST helper and the feature’s the_user_calls_with(...) are two distinct entry points. The shared static ID can carry state between scenarios.", "next": [["auth", "Follow the protected PATCH setup"], ["post", "Return to the feature’s POST dispatch"]]}, {"id": "auth", "tab": "Cookie and PATCH", "file": "StepDefinition.java and Utils.java", "source": "src/test/java/stepDefinitions/StepDefinition.java#L118-L145", "title": "Protected updates get a token and send a cookie", "intro": "For the names PATCH, setting_up_the_request_specification_for_partial_update_booking() calls Utils.tokenGeneration(). That method posts credentials from global.properties to /auth and extracts token from the JSON reply.", "call": "The step attaches Cookie: token=\u003ctoken>. A later step calls partialUpdateNamesPayload(...) and sends PATCH /booking/{bookingID}.", "why": "The cookie supplies the authentication required by this path. The small PATCH POJO carries only firstname and lastname.", "result": "The names PATCH checks HTTP 200 and compares both returned names with the scenario data.", "code": "POST /auth → token\nPATCH /booking/{id}\nCookie: token=\u003ctoken>", "next": [["utils", "Return to Utils and configuration"], ["json", "Follow the completed test results"]]}, {"id": "json", "tab": "Cucumber JSON", "file": "TestRunner.java → cucumber-report.json", "source": "src/test/java/cucumber/Options/TestRunner.java#L14-L15", "title": "Cucumber writes the machine-readable results", "intro": "Cucumber records the feature, scenario steps and statuses. The JSON formatter configured in TestRunner.java writes target/jsonReports/cucumber-report.json. This repository also contains an example copy of the generated file.", "call": "Cucumber formatter → target/jsonReports/cucumber-report.json", "why": "The report plugin needs structured results to show features, scenarios, steps and failures in a browser.", "result": "Maven verify can now read the JSON. The HTTP logs serve a different purpose from the test report.", "next": [["html", "Follow Maven verify into HTML"], ["email", "See the separate email path"]]}, {"id": "html", "tab": "HTML report", "file": "pom.xml → overview-features.html", "source": "pom.xml#L44-L76", "title": "Masterthought turns JSON into the local HTML report", "intro": "During Maven verify, maven-cucumber-reporting scans target/jsonReports for JSON files and builds the dashboard under target/cucumber-html-reports. Open overview-features.html and click the feature name to see the scenarios and steps.", "call": "verify → maven-cucumber-reporting:generate → target/cucumber-html-reports/overview-features.html", "why": "The HTML dashboard is easier to read than raw JSON and lets you drill down to failing steps.", "result": "Check the report for failures because this POM configures Surefire to ignore test failures and the report plugin to skip the build-result check.", "code": "target/cucumber-html-reports/overview-features.html\ntarget/surefire-reports/cucumber.Options.TestRunner.txt\nsrc/test/java/logs/logs.txt", "next": [["email", "Compare local HTML and email"], ["map", "Return to the framework tree"]]}, {"id": "email", "tab": "Email and local run", "file": "TestRunner.java and Email.java", "source": "src/main/java/utilities/Email.java#L19-L46", "title": "The email path sends a published link from the Maven log", "intro": "JUnit @AfterClass tearDown() reads RecipientList and directly calls Email.emailTrigger(...). Email.readTextfile() looks in mavenlogs.txt for a published Cucumber report link. Maven’s later verify phase builds the local HTML report independently.", "call": "tearDown() → emailTrigger(...) → readTextfile() → JavaMail send", "why": "Email distributes a link. The local report can be generated without this notification path.", "result": "For a local-only practice run, comment out Email.emailTrigger(recipient) in your local TestRunner and set publish = false there and set cucumber.publish.enabled=false in the checked-in properties files if loaded before running the command below. The checked-in JUnit tearDown calls email directly, so an enableEmail flag alone will not bypass it.", "code": "mvn clean verify \"-Dcucumber.filter.tags=@CreateBooking\"\n\nOpen target/cucumber-html-reports/overview-features.html", "next": [["html", "Open the HTML report instructions"], ["map", "Restart the walkthrough"]]}]</script>
+<script>
+'use strict';
+const lessons=JSON.parse(document.getElementById('lesson-data').textContent);
+const root='https://github.com/shibaharnv/restful-booker-api-cucumber-automation-framework';
+const commit='2a0025905dfadff3e93fd0248c723dab61cb9213';
+const sectionNames=['Setup','Scenario','Request','Response','Reports'];
+const sections=[0,0,0,1,1,2,2,2,2,3,3,3,4,4,4];
+const tree=[
+ ['pom.xml','pom'],['src/main/java',null,[
+  ['pojo',null,[['CreatBookingPojo.java','models'],['CreateBookingDates.java','models'],['PartialUpdateNames.java, PartialUpdatePrices.java, PartialUpdateBookingDates.java, PartialUpdateAdditionalNeeds.java','auth']]],
+  ['utilities/Email.java','email']]],
+ ['src/test/java',null,[
+  ['cucumber/Options/TestRunner.java','runner'],['features/bookerApiValidation.feature','feature'],
+  ['stepDefinitions',null,[['StepDefinition.java','steps'],['Hooks.java','hook']]],
+  ['resources',null,[['TestDataBuild.java','data'],['Utils.java and global.properties','utils'],['cucumber.properties and junit-platform.properties','runner']]],
+  ['logs/logs.txt','utils']]],
+ ['target',null,[['jsonReports/cucumber-report.json','json'],['cucumber-html-reports/overview-features.html','html'],['surefire-reports','html']]],
+ ['mavenlogs.txt','email'],['README.md','map']
+];
+const tablist=document.getElementById('tabs'), panel=document.getElementById('panel');
+const play=document.getElementById('play'), restart=document.getElementById('restart');
+let index=0, timer=null;
+function element(tag,value,cls){
+ const e=document.createElement(tag);
+ if(value!==undefined) e.textContent=value;
+ if(cls) e.className=cls;
+ return e;
+}
+function jump(id){
+ const target=lessons.findIndex(lesson=>lesson.id===id);
+ if(target>=0){stop();show(target,{focus:true});}
+}
+function button(label,action,cls){
+ const b=element('button',label,cls); b.type='button'; b.addEventListener('click',action); return b;
+}
+function treeList(nodes){
+ const list=element('ul');
+ for(const [label,id,children] of nodes){
+  const li=element('li');
+  const code=element('code',label);
+  if(id){
+   const link=button('',()=>jump(id)); link.append(code); li.append(link);
+  }else li.append(code);
+  if(children) li.append(treeList(children));
+  list.append(li);
+ }
+ return list;
+}
+function appendReport(target){
+ const details=element('details',undefined,'report');
+ details.append(element('summary','Open a sample report view'));
+ const table=element('table');
+ table.append(element('caption','Illustration of the Create a new booking scenario'));
+ const header=element('tr');
+ for(const label of ['Step','Result']){
+  const cell=element('th',label); cell.scope='col'; header.append(cell);
+ }
+ const head=element('thead'); head.append(header); table.append(head);
+ const body=element('tbody');
+ for(const label of ['Build booking request','Send POST /booking','Check HTTP 200','Store booking ID']){
+  const row=element('tr'); row.append(element('td',label),element('td','Passed')); body.append(row);
+ }
+ table.append(body); details.append(table); target.append(details);
+}
+function renderContent(lesson){
+ const content=element('div',undefined,'animate');
+ content.append(element('p',lesson.file,'crumb'),element('h2',lesson.title),element('p',lesson.intro,'intro'));
+ const stages=element('div',undefined,'movement'); stages.setAttribute('aria-label','Execution stage');
+ sectionNames.forEach((name,i)=>{
+  const chip=element('span',name,i===sections[index]?'on':'');
+  if(i===sections[index]) chip.setAttribute('aria-current','step');
+  stages.append(chip);
+ });
+ content.append(stages);
+ const strip=element('div',undefined,'strip');
+ for(const [label,value] of [['What calls it',lesson.call],['Why it runs',lesson.why],['What comes out',lesson.result]]){
+  const cell=element('div'); cell.append(element('h3',label),element('p',value)); strip.append(cell);
+ }
+ content.append(strip);
+ if(lesson.id==='map'){
+  const fileTree=element('div',undefined,'tree');
+  fileTree.append(element('h3','Browse the project tree'),treeList(tree)); content.append(fileTree);
+ }
+ if(lesson.pairs){
+  const list=element('dl');
+  for(const [term,meaning] of lesson.pairs){
+   const item=element('div'); item.append(element('dt',term),element('dd',meaning)); list.append(item);
+  }
+  content.append(list);
+ }
+ if(lesson.code){
+  const pre=element('pre'); pre.tabIndex=0; pre.append(element('code',lesson.code)); content.append(pre);
+ }
+ if(lesson.id==='html') appendReport(content);
+ content.append(element('h3','Follow the calls','hops-title'));
+ const hops=element('div',undefined,'hop');
+ for(const [id,label] of lesson.next) hops.append(button(label,()=>jump(id),'inline'));
+ content.append(hops);
+ if(lesson.source){
+  const ref=element('a','View this file on GitHub ↗','source'); ref.href=root+'/blob/'+commit+'/'+lesson.source; ref.target='_blank'; ref.rel='noopener';
+  const p=element('p'); p.append(ref); content.append(p);
+ }
+ const nav=element('div',undefined,'navfoot');
+ const previous=button('← Previous step',()=>{stop();show(index-1,{focus:true});});
+ previous.disabled=index===0;
+ const next=button(index===lessons.length-1?'Back to start ↻':'Next step →',()=>{stop();show((index+1)%lessons.length,{focus:true});},'forward');
+ nav.append(previous,next); content.append(nav);
+ return content;
+}
+function show(i,{focus=false,tabFocus=false}={}){
+ if(i<0||i>=lessons.length) return;
+ index=i;
+ const lesson=lessons[i];
+ document.getElementById('counter').textContent='Step '+(i+1)+' of '+lessons.length;
+ const progress=document.getElementById('progress'); progress.max=lessons.length; progress.value=i+1;
+ [...tablist.children].forEach((tab,j)=>{tab.setAttribute('aria-selected',String(j===i));tab.tabIndex=j===i?0:-1;});
+ panel.setAttribute('aria-labelledby','tab-'+lesson.id);
+ panel.replaceChildren(renderContent(lesson));
+ if(tabFocus){
+   const tab=tablist.children[i]; tab.focus({preventScroll:true}); tab.scrollIntoView({block:'nearest',inline:'nearest'});
+ }else if(focus){
+   panel.focus({preventScroll:true}); panel.scrollIntoView({block:'start',behavior:'instant'});
+ }
+}
+function stop(){
+ if(timer!==null){clearInterval(timer);timer=null;}
+ play.textContent='▶ Play walkthrough'; play.setAttribute('aria-pressed','false');
+}
+function toggle(){
+ if(timer!==null){stop();return;}
+ if(index===lessons.length-1) show(0);
+ play.textContent='Pause walkthrough'; play.setAttribute('aria-pressed','true');
+ timer=setInterval(()=>{
+  show(index+1);
+  if(index===lessons.length-1) stop();
+ },6500);
+}
+lessons.forEach((lesson,i)=>{
+ const b=button('',()=>{stop();show(i,{tabFocus:true});},'tab');
+ b.id='tab-'+lesson.id; b.setAttribute('role','tab'); b.setAttribute('aria-controls','panel');
+ b.append(element('span',String(i+1).padStart(2,'0')),document.createTextNode(lesson.tab)); tablist.append(b);
+});
+tablist.addEventListener('keydown',event=>{
+ const directions={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1};
+ const count=lessons.length;
+ let next;
+ if(event.key in directions) next=(index+directions[event.key]+count)%count;
+ else if(event.key==='Home') next=0;
+ else if(event.key==='End') next=count-1;
+ else return;
+ event.preventDefault();stop();show(next,{tabFocus:true});
+});
+play.addEventListener('click',toggle);
+restart.addEventListener('click',()=>{stop();show(0,{focus:true});});
+stop();show(0);
+</script><script id="practice-data" type="application/json">[{"id": "pom", "path": "pom.xml", "title": "Configure Maven", "how": "Import this file in IntelliJ. Maven loads JUnit, Cucumber, REST Assured and Jackson. Surefire discovers BookingApiTest during test. During verify, the Masterthought plugin converts the runner’s JSON file to HTML.", "methods": [["Surefire test phase", "runner"], ["Masterthought verify phase", "report"]], "source": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\u003cproject xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    \u003cmodelVersion>4.0.0\u003c/modelVersion>\n    \u003cgroupId>booker.practice\u003c/groupId>\n    \u003cartifactId>restful-booker-practice\u003c/artifactId>\n    \u003cversion>1.0.0\u003c/version>\n\n    \u003cproperties>\n        \u003cproject.build.sourceEncoding>UTF-8\u003c/project.build.sourceEncoding>\n        \u003cmaven.compiler.release>17\u003c/maven.compiler.release>\n        \u003ccucumber.version>7.22.2\u003c/cucumber.version>\n    \u003c/properties>\n\n    \u003cdependencies>\n        \u003cdependency>\n            \u003cgroupId>io.cucumber\u003c/groupId>\n            \u003cartifactId>cucumber-java\u003c/artifactId>\n            \u003cversion>${cucumber.version}\u003c/version>\n            \u003cscope>test\u003c/scope>\n        \u003c/dependency>\n        \u003cdependency>\n            \u003cgroupId>io.cucumber\u003c/groupId>\n            \u003cartifactId>cucumber-junit\u003c/artifactId>\n            \u003cversion>${cucumber.version}\u003c/version>\n            \u003cscope>test\u003c/scope>\n        \u003c/dependency>\n        \u003cdependency>\n            \u003cgroupId>junit\u003c/groupId>\n            \u003cartifactId>junit\u003c/artifactId>\n            \u003cversion>4.13.2\u003c/version>\n            \u003cscope>test\u003c/scope>\n        \u003c/dependency>\n        \u003cdependency>\n            \u003cgroupId>io.rest-assured\u003c/groupId>\n            \u003cartifactId>rest-assured\u003c/artifactId>\n            \u003cversion>5.5.6\u003c/version>\n            \u003cscope>test\u003c/scope>\n        \u003c/dependency>\n        \u003cdependency>\n            \u003cgroupId>com.fasterxml.jackson.core\u003c/groupId>\n            \u003cartifactId>jackson-databind\u003c/artifactId>\n            \u003cversion>2.20.1\u003c/version>\n            \u003cscope>test\u003c/scope>\n        \u003c/dependency>\n    \u003c/dependencies>\n\n    \u003cbuild>\n        \u003cplugins>\n            \u003cplugin>\n                \u003cgroupId>org.apache.maven.plugins\u003c/groupId>\n                \u003cartifactId>maven-compiler-plugin\u003c/artifactId>\n                \u003cversion>3.14.1\u003c/version>\n            \u003c/plugin>\n            \u003cplugin>\n                \u003cgroupId>org.apache.maven.plugins\u003c/groupId>\n                \u003cartifactId>maven-surefire-plugin\u003c/artifactId>\n                \u003cversion>3.5.4\u003c/version>\n            \u003c/plugin>\n            \u003cplugin>\n                \u003cgroupId>net.masterthought\u003c/groupId>\n                \u003cartifactId>maven-cucumber-reporting\u003c/artifactId>\n                \u003cversion>5.8.1\u003c/version>\n                \u003cexecutions>\n                    \u003cexecution>\n                        \u003cid>cucumber-html-report\u003c/id>\n                        \u003cphase>verify\u003c/phase>\n                        \u003cgoals>\n                            \u003cgoal>generate\u003c/goal>\n                        \u003c/goals>\n                        \u003cconfiguration>\n                            \u003cprojectName>Restful Booker practice\u003c/projectName>\n                            \u003cinputDirectory>target/jsonReports\u003c/inputDirectory>\n                            \u003coutputDirectory>target\u003c/outputDirectory>\n                            \u003cjsonFiles>\n                                \u003cparam>**/*.json\u003c/param>\n                            \u003c/jsonFiles>\n                        \u003c/configuration>\n                    \u003c/execution>\n                \u003c/executions>\n            \u003c/plugin>\n        \u003c/plugins>\n    \u003c/build>\n\u003c/project>\n"}, {"id": "runner", "path": "src/test/java/booker/runner/BookingApiTest.java", "title": "Start the test runner", "how": "JUnit finds this class through Surefire and hands control to Cucumber. startApi() runs before the scenario and stopApi() shuts down the server afterward. The runner tells Cucumber where to find the feature and steps and where to write its JSON.", "methods": [["startApi() → LocalBookerApi.start()", "server"], ["@CucumberOptions → booking.feature", "feature"], ["glue → BookingSteps", "steps"], ["JSON formatter → report", "report"]], "source": "package booker.runner;\n\nimport booker.mock.LocalBookerApi;\nimport io.cucumber.junit.Cucumber;\nimport io.cucumber.junit.CucumberOptions;\nimport org.junit.AfterClass;\nimport org.junit.BeforeClass;\nimport org.junit.runner.RunWith;\n\nimport java.io.IOException;\n\n@RunWith(Cucumber.class)\n@CucumberOptions(\n        features = \"classpath:features/booking.feature\",\n        glue = \"booker.steps\",\n        plugin = {\"pretty\", \"json:target/jsonReports/cucumber-report.json\"},\n        monochrome = true\n)\npublic class BookingApiTest {\n\n    @BeforeClass\n    public static void startApi() throws IOException {\n        LocalBookerApi.start();\n    }\n\n    @AfterClass\n    public static void stopApi() {\n        LocalBookerApi.stop();\n    }\n}\n"}, {"id": "feature", "path": "src/test/resources/features/booking.feature", "title": "Write the end-to-end scenario", "how": "Given fills a request from the table. The first When sends POST. After verifying the response, the second When uses the same booking ID to GET the saved booking. The final step checks all submitted fields again.", "methods": [["Given → BookingSteps.prepareBooking()", "steps"], ["When → BookingSteps.createBooking() and retrieveBooking()", "steps"], ["Then → BookingSteps assertions", "steps"]], "source": "Feature: Create and retrieve a booking\n\n  @CreateBooking\n  Scenario: Create a booking and verify it can be retrieved\n    Given I have these booking details\n      | firstname       | Amit       |\n      | lastname        | Sharma     |\n      | totalprice      | 100        |\n      | depositpaid     | true       |\n      | checkin         | 2027-01-15 |\n      | checkout        | 2027-01-16 |\n      | additionalneeds | Breakfast  |\n    When I create the booking\n    Then the response status is 200\n    And the response contains a booking ID and the submitted details\n    When I retrieve the booking by its ID\n    Then the response status is 200\n    And the retrieved booking matches the submitted details\n"}, {"id": "steps", "path": "src/test/java/booker/steps/BookingSteps.java", "title": "Bind Gherkin to Java methods", "how": "Cucumber matches each Gherkin sentence to an annotation in this class. It keeps the request POJO, latest response and booking ID as fields for the current scenario. verifyCreatedBooking() reads the wrapper response, and verifyRetrievedBooking() reads the booking object returned directly by GET.", "methods": [["prepareBooking() → createBookingPayload()", "builder"], ["createBooking() and retrieveBooking() → BookingClient", "client"], ["verifyCreatedBooking() → CreateBookingResponse", "response"], ["verifyRetrievedBooking() → BookingRequest", "request"]], "source": "package booker.steps;\n\nimport booker.client.BookingClient;\nimport booker.data.TestDataBuild;\nimport booker.mock.LocalBookerApi;\nimport booker.model.BookingRequest;\nimport booker.model.CreateBookingResponse;\nimport io.cucumber.datatable.DataTable;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\nimport io.restassured.http.ContentType;\nimport io.restassured.response.Response;\n\nimport static org.junit.Assert.assertEquals;\nimport static org.junit.Assert.assertNotNull;\nimport static org.junit.Assert.assertTrue;\n\npublic class BookingSteps {\n\n    private final BookingClient client = new BookingClient(LocalBookerApi.baseUrl());\n    private final TestDataBuild testData = new TestDataBuild();\n\n    private BookingRequest submittedBooking;\n    private Response response;\n    private int bookingId;\n\n    @Given(\"I have these booking details\")\n    public void prepareBooking(DataTable table) {\n        submittedBooking = testData.createBookingPayload(\n                table.asMap(String.class, String.class)\n        );\n    }\n\n    @When(\"I create the booking\")\n    public void createBooking() {\n        response = client.create(submittedBooking);\n    }\n\n    @Then(\"the response status is {int}\")\n    public void verifyStatus(int expectedStatus) {\n        response.then().log().ifValidationFails()\n                .statusCode(expectedStatus)\n                .contentType(ContentType.JSON);\n    }\n\n    @Then(\"the response contains a booking ID and the submitted details\")\n    public void verifyCreatedBooking() {\n        CreateBookingResponse created = response.as(CreateBookingResponse.class);\n        bookingId = created.getBookingid();\n        assertTrue(\"Expected a positive booking ID\", bookingId > 0);\n        assertBookingMatches(created.getBooking());\n    }\n\n    @When(\"I retrieve the booking by its ID\")\n    public void retrieveBooking() {\n        response = client.getById(bookingId);\n    }\n\n    @Then(\"the retrieved booking matches the submitted details\")\n    public void verifyRetrievedBooking() {\n        assertBookingMatches(response.as(BookingRequest.class));\n    }\n\n    private void assertBookingMatches(BookingRequest actual) {\n        assertNotNull(\"Expected booking details\", actual);\n        assertNotNull(\"Expected booking dates\", actual.getBookingdates());\n        assertEquals(submittedBooking.getFirstname(), actual.getFirstname());\n        assertEquals(submittedBooking.getLastname(), actual.getLastname());\n        assertEquals(submittedBooking.getTotalprice(), actual.getTotalprice());\n        assertEquals(submittedBooking.isDepositpaid(), actual.isDepositpaid());\n        assertEquals(submittedBooking.getAdditionalneeds(), actual.getAdditionalneeds());\n        assertEquals(submittedBooking.getBookingdates().getCheckin(),\n                actual.getBookingdates().getCheckin());\n        assertEquals(submittedBooking.getBookingdates().getCheckout(),\n                actual.getBookingdates().getCheckout());\n    }\n}\n"}, {"id": "builder", "path": "src/test/java/booker/data/TestDataBuild.java", "title": "Build the booking payload", "how": "The Given step passes a Map from the Cucumber DataTable to createBookingPayload(). The builder converts the price to int and deposit paid to boolean, builds the nested dates object, and returns a BookingRequest.", "methods": [["new BookingRequest()", "request"], ["new BookingDates()", "dates"], ["Return the built request to BookingSteps", "steps"]], "source": "package booker.data;\n\nimport booker.model.BookingDates;\nimport booker.model.BookingRequest;\n\nimport java.util.Map;\n\npublic class TestDataBuild {\n\n    public BookingRequest createBookingPayload(Map\u003cString, String> details) {\n        BookingDates dates = new BookingDates();\n        dates.setCheckin(details.get(\"checkin\"));\n        dates.setCheckout(details.get(\"checkout\"));\n\n        BookingRequest booking = new BookingRequest();\n        booking.setFirstname(details.get(\"firstname\"));\n        booking.setLastname(details.get(\"lastname\"));\n        booking.setTotalprice(Integer.parseInt(details.get(\"totalprice\")));\n        booking.setDepositpaid(Boolean.parseBoolean(details.get(\"depositpaid\")));\n        booking.setBookingdates(dates);\n        booking.setAdditionalneeds(details.get(\"additionalneeds\"));\n        return booking;\n    }\n}\n"}, {"id": "request", "path": "src/test/java/booker/model/BookingRequest.java", "title": "Create the booking POJO", "how": "The builder populates this object with setters. Jackson serializes it when REST Assured calls body(booking). It can also deserialize the booking returned by GET into this same class.", "methods": [["bookingdates → BookingDates", "dates"], ["BookingClient.create() → body(booking)", "client"], ["CreateBookingResponse → nested booking field", "response"]], "source": "package booker.model;\n\npublic class BookingRequest {\n\n    private String firstname;\n    private String lastname;\n    private int totalprice;\n    private boolean depositpaid;\n    private BookingDates bookingdates;\n    private String additionalneeds;\n\n    public String getFirstname() {\n        return firstname;\n    }\n\n    public void setFirstname(String firstname) {\n        this.firstname = firstname;\n    }\n\n    public String getLastname() {\n        return lastname;\n    }\n\n    public void setLastname(String lastname) {\n        this.lastname = lastname;\n    }\n\n    public int getTotalprice() {\n        return totalprice;\n    }\n\n    public void setTotalprice(int totalprice) {\n        this.totalprice = totalprice;\n    }\n\n    public boolean isDepositpaid() {\n        return depositpaid;\n    }\n\n    public void setDepositpaid(boolean depositpaid) {\n        this.depositpaid = depositpaid;\n    }\n\n    public BookingDates getBookingdates() {\n        return bookingdates;\n    }\n\n    public void setBookingdates(BookingDates bookingdates) {\n        this.bookingdates = bookingdates;\n    }\n\n    public String getAdditionalneeds() {\n        return additionalneeds;\n    }\n\n    public void setAdditionalneeds(String additionalneeds) {\n        this.additionalneeds = additionalneeds;\n    }\n}\n"}, {"id": "dates", "path": "src/test/java/booker/model/BookingDates.java", "title": "Create the nested dates POJO", "how": "The date model holds checkin and checkout. TestDataBuild sets both fields, then attaches the object to BookingRequest. In JSON these keys appear inside bookingdates.", "methods": [["Builder fills the two fields", "builder"], ["BookingRequest contains this POJO", "request"]], "source": "package booker.model;\n\npublic class BookingDates {\n\n    private String checkin;\n    private String checkout;\n\n    public String getCheckin() {\n        return checkin;\n    }\n\n    public void setCheckin(String checkin) {\n        this.checkin = checkin;\n    }\n\n    public String getCheckout() {\n        return checkout;\n    }\n\n    public void setCheckout(String checkout) {\n        this.checkout = checkout;\n    }\n}\n"}, {"id": "spec", "path": "src/test/java/booker/client/RequestSpecs.java", "title": "Share HTTP request settings", "how": "The BookingClient constructor calls json(baseUrl). The method sets the scheme, host and port through the base URL, plus the Content-Type and Accept headers. Both API calls reuse the resulting specification.", "methods": [["BookingClient constructor calls json()", "client"], ["LocalBookerApi.baseUrl() supplies the host and port", "server"]], "source": "package booker.client;\n\nimport io.restassured.builder.RequestSpecBuilder;\nimport io.restassured.http.ContentType;\nimport io.restassured.specification.RequestSpecification;\n\npublic class RequestSpecs {\n\n    public RequestSpecification json(String baseUrl) {\n        return new RequestSpecBuilder()\n                .setBaseUri(baseUrl)\n                .setContentType(ContentType.JSON)\n                .setAccept(ContentType.JSON)\n                .build();\n    }\n}\n"}, {"id": "client", "path": "src/test/java/booker/client/BookingClient.java", "title": "Send POST and GET with REST Assured", "how": "create(booking) passes the Java object to body() and sends POST /booking. getById(bookingId) fills the {id} path parameter and sends GET. Both methods return a Response to the step definitions.", "methods": [["Constructor → RequestSpecs.json()", "spec"], ["POST and GET → LocalBookerApi", "server"], ["Response → BookingSteps assertions", "steps"]], "source": "package booker.client;\n\nimport booker.model.BookingRequest;\nimport io.restassured.response.Response;\nimport io.restassured.specification.RequestSpecification;\n\nimport static io.restassured.RestAssured.given;\n\npublic class BookingClient {\n\n    private final RequestSpecification specification;\n\n    public BookingClient(String baseUrl) {\n        this.specification = new RequestSpecs().json(baseUrl);\n    }\n\n    public Response create(BookingRequest booking) {\n        return given()\n                .spec(specification)\n                .body(booking)\n                .when()\n                .post(\"/booking\");\n    }\n\n    public Response getById(int bookingId) {\n        return given()\n                .spec(specification)\n                .pathParam(\"id\", bookingId)\n                .when()\n                .get(\"/booking/{id}\");\n    }\n}\n"}, {"id": "server", "path": "src/test/java/booker/mock/LocalBookerApi.java", "title": "Run the local booking API", "how": "JUnit starts this practice server on a free localhost port. POST stores the received JSON under a generated ID and returns it with the booking. GET reads the stored booking for that ID. It runs inside the Maven test process.", "methods": [["start() and stop() → JUnit lifecycle", "runner"], ["handleBooking() receives BookingClient requests", "client"], ["POST returns the shape used by CreateBookingResponse", "response"]], "source": "package booker.mock;\n\nimport com.fasterxml.jackson.core.JsonProcessingException;\nimport com.fasterxml.jackson.databind.JsonNode;\nimport com.fasterxml.jackson.databind.ObjectMapper;\nimport com.sun.net.httpserver.HttpExchange;\nimport com.sun.net.httpserver.HttpServer;\n\nimport java.io.IOException;\nimport java.net.InetSocketAddress;\nimport java.util.Map;\nimport java.util.concurrent.ConcurrentHashMap;\nimport java.util.concurrent.atomic.AtomicInteger;\n\npublic class LocalBookerApi {\n\n    private static final ObjectMapper JSON = new ObjectMapper();\n    private static final Map\u003cString, JsonNode> BOOKINGS = new ConcurrentHashMap\u003c>();\n    private static final AtomicInteger NEXT_ID = new AtomicInteger(1);\n\n    private static HttpServer server;\n\n    public static void start() throws IOException {\n        HttpServer localServer = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        localServer.createContext(\"/booking\", LocalBookerApi::handleBooking);\n        localServer.start();\n        server = localServer;\n    }\n\n    public static String baseUrl() {\n        return \"http://127.0.0.1:\" + server.getAddress().getPort();\n    }\n\n    public static void stop() {\n        if (server != null) {\n            server.stop(0);\n        }\n    }\n\n    private static void handleBooking(HttpExchange request) throws IOException {\n        try (request) {\n            String path = request.getRequestURI().getPath();\n            String method = request.getRequestMethod();\n\n            if (\"POST\".equals(method) && \"/booking\".equals(path)) {\n                createBooking(request);\n                return;\n            }\n\n            if (\"GET\".equals(method) && path.matches(\"/booking/[0-9]+\")) {\n                String id = path.substring(\"/booking/\".length());\n                JsonNode booking = BOOKINGS.get(id);\n                if (booking == null) {\n                    reply(request, 404, Map.of(\"message\", \"Booking not found\"));\n                    return;\n                }\n                reply(request, 200, booking);\n                return;\n            }\n\n            reply(request, 404, Map.of(\"message\", \"Route not found\"));\n        }\n    }\n\n    private static void createBooking(HttpExchange request) throws IOException {\n        JsonNode booking;\n        try {\n            booking = JSON.readTree(request.getRequestBody());\n        } catch (JsonProcessingException exception) {\n            reply(request, 400, Map.of(\"message\", \"Invalid JSON\"));\n            return;\n        }\n\n        if (booking == null || !booking.isObject()) {\n            reply(request, 400, Map.of(\"message\", \"Expected a booking object\"));\n            return;\n        }\n\n        int id = NEXT_ID.getAndIncrement();\n        BOOKINGS.put(Integer.toString(id), booking);\n        reply(request, 200, Map.of(\"bookingid\", id, \"booking\", booking));\n    }\n\n    private static void reply(HttpExchange request, int status, Object payload) throws IOException {\n        byte[] body = JSON.writeValueAsBytes(payload);\n        request.getResponseHeaders().set(\"Content-Type\", \"application/json\");\n        request.sendResponseHeaders(status, body.length);\n        request.getResponseBody().write(body);\n    }\n}\n"}, {"id": "response", "path": "src/test/java/booker/model/CreateBookingResponse.java", "title": "Read the POST response POJO", "how": "verifyCreatedBooking() calls response.as(CreateBookingResponse.class). Jackson maps bookingid and the nested booking into this model. The next When step uses the ID to fetch the same booking.", "methods": [["BookingSteps reads bookingid and checks booking", "steps"], ["The booking field is a BookingRequest", "request"]], "source": "package booker.model;\n\npublic class CreateBookingResponse {\n\n    private int bookingid;\n    private BookingRequest booking;\n\n    public int getBookingid() {\n        return bookingid;\n    }\n\n    public void setBookingid(int bookingid) {\n        this.bookingid = bookingid;\n    }\n\n    public BookingRequest getBooking() {\n        return booking;\n    }\n\n    public void setBooking(BookingRequest booking) {\n        this.booking = booking;\n    }\n}\n"}]</script>
+<script>
+'use strict';
+const practiceFiles=JSON.parse(document.getElementById('practice-data').textContent);
+const verifiedPracticeSteps=[{"line": "Given I have these booking details", "status": "passed"}, {"line": "When I create the booking", "status": "passed"}, {"line": "Then the response status is 200", "status": "passed"}, {"line": "And the response contains a booking ID and the submitted details", "status": "passed"}, {"line": "When I retrieve the booking by its ID", "status": "passed"}, {"line": "Then the response status is 200", "status": "passed"}, {"line": "And the retrieved booking matches the submitted details", "status": "passed"}];
+const practiceTabs=document.getElementById('practice-tabs');
+const practicePanel=document.getElementById('practice-file');
+const copyStatus=document.getElementById('copy-status');
+const practiceFlow=[...practiceFiles.map(file=>file.id),'report'];
+const practiceForLesson={
+ map:'pom',pom:'pom',runner:'runner',feature:'feature',steps:'steps',utils:'spec',
+ data:'builder',models:'request',post:'client',response:'response',hook:'server',
+ json:'report',html:'report',email:'report'
+};
+let activeFile='pom';
+
+async function copyText(value, trigger){
+ let copied=false;
+ try {
+  if(navigator.clipboard){
+   await navigator.clipboard.writeText(value);
+   copied=true;
+  }
+ } catch {}
+ if(!copied){
+  const field=document.createElement('textarea');
+  field.value=value;
+  field.setAttribute('aria-label','Source code to copy');
+  field.style.cssText='position:fixed;left:-9999px;top:0';
+  document.body.append(field);
+  field.select();
+  try {copied=document.execCommand('copy');} catch {}
+  field.remove();
+ }
+ trigger.focus({preventScroll:true});
+ trigger.textContent=copied?'Copied':'Select and copy';
+ copyStatus.textContent=copied?'Source copied to clipboard.':'Copy is unavailable here. Select the source and press Control+C.';
+}
+
+function showPractice(id,{scroll=false,focusTab=false}={}){
+ const file=practiceFiles.find(item=>item.id===id);
+ if(!file&&id!=='report') return;
+ activeFile=id;
+ Array.from(practiceTabs.children).forEach(tab=>{
+  const selected=tab.id==='practice-tab-'+id;
+  tab.setAttribute('aria-selected',String(selected));
+  tab.tabIndex=selected?0:-1;
+ });
+ practicePanel.setAttribute('aria-labelledby','practice-tab-'+id);
+ practicePanel.replaceChildren();
+ if(file){
+  practicePanel.append(element('h3',file.title),element('p',file.how));
+  const toolbar=element('div',undefined,'code-tools');
+  const copy=button('Copy code',event=>copyText(file.source,event.currentTarget),'inline');
+  toolbar.append(element('code',file.path),copy);
+  const pre=element('pre',undefined,'full-code');
+  pre.tabIndex=0;
+  pre.setAttribute('aria-label','Complete source for '+file.path);
+  pre.append(element('code',file.source));
+  practicePanel.append(toolbar,pre,element('h4','Follow this call','hops-title'));
+  const calls=element('div',undefined,'hop');
+  file.methods.forEach(([label,target])=>calls.append(button(label,()=>showPractice(target,{scroll:true}),'inline')));
+  practicePanel.append(calls);
+ }else{
+  practicePanel.append(element('h3','Run the scenario and open the report'));
+  const steps=element('ol',undefined,'steps-to-run');
+  for(const item of [
+   'Extract the ZIP. Open the restful-booker-practice folder in IntelliJ using its pom.xml. Use JDK 17 or newer.',
+   'Open a terminal in the project root, the folder containing pom.xml. Run the Maven command below.',
+   'Check that the Cucumber output shows one passed scenario and seven passed steps. This is the expected result of the bundled practice run.',
+   'Open target/cucumber-html-reports/overview-features.html in a browser. In the Features tab, click Create and retrieve a booking to inspect the scenario and its steps.'
+  ]) steps.append(element('li',item));
+  practicePanel.append(steps);
+  const command='mvn clean verify';
+  const code=element('pre'); code.append(element('code',command));
+  practicePanel.append(code,button('Copy Maven command',event=>copyText(command,event.currentTarget),'inline'));
+  practicePanel.append(
+   element('h4','What Maven writes','hops-title'),
+   element('p','Cucumber writes target/jsonReports/cucumber-report.json during test. Masterthought reads that file during verify and generates the local HTML report. Surefire also writes test results to target/surefire-reports.'),
+   element('p','The runner starts and stops the local API as part of the test. The first Maven run needs access to download dependencies.')
+  );
+  if(verifiedPracticeSteps.length){
+   const output=element('details',undefined,'report');
+   output.append(element('summary','See the verified local run'));
+   const table=element('table');
+   table.append(element('caption','Results from the bundled Cucumber scenario'));
+   const head=element('thead');
+   const header=element('tr');
+   for(const name of ['Step','Status']){
+    const heading=element('th',name);heading.scope='col';header.append(heading);
+   }
+   head.append(header);table.append(head);
+   const body=element('tbody');
+   for(const result of verifiedPracticeSteps){
+    const row=element('tr');row.append(element('td',result.line),element('td',result.status));body.append(row);
+   }
+   table.append(body);output.append(table);practicePanel.append(output);
+  }
+ }
+ const next=practiceFlow.indexOf(id)+1;
+ const actions=element('div',undefined,'practice-nav');
+ if(next>1) actions.append(button('← Previous file',()=>showPractice(practiceFlow[next-2],{scroll:true}),'inline'));
+ if(next<practiceFlow.length){
+  actions.append(button(next===practiceFlow.length-1?'Run and open report →':'Next file →',()=>showPractice(practiceFlow[next],{scroll:true}),'inline next-file'));
+ }
+ practicePanel.append(actions);
+ if(focusTab){
+  const tab=document.getElementById('practice-tab-'+id);
+  tab.focus({preventScroll:true});
+  tab.scrollIntoView({block:'nearest',inline:'nearest'});
+ }else if(scroll){
+  practicePanel.focus({preventScroll:true});
+  practicePanel.scrollIntoView({block:'start',behavior:'instant'});
+ }
+}
+for(const file of [...practiceFiles,{id:'report',path:'Run and open report'}]){
+ const label=file.path.split('/').at(-1);
+ const tab=button(label,()=>showPractice(file.id,{focusTab:true}),'tab');
+ tab.id='practice-tab-'+file.id;
+ tab.setAttribute('role','tab');
+ tab.setAttribute('aria-controls','practice-file');
+ practiceTabs.append(tab);
+}
+practiceTabs.addEventListener('keydown',event=>{
+ const keys={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1};
+ let i=practiceFlow.indexOf(activeFile), max=practiceFlow.length;
+ if(event.key in keys) i=(i+keys[event.key]+max)%max;
+ else if(event.key==='Home') i=0;
+ else if(event.key==='End') i=max-1;
+ else return;
+ event.preventDefault();
+ showPractice(practiceFlow[i],{focusTab:true});
+});
+
+const renderLesson=renderContent;
+renderContent=lesson=>{
+ const content=renderLesson(lesson);
+ const linked=practiceForLesson[lesson.id];
+ if(linked){
+  const target=practiceFiles.find(file=>file.id===linked);
+  const label=target?'Open complete practice file · '+target.path.split('/').at(-1):'Run the complete practice scenario';
+  const controls=content.querySelector('.hop');
+  controls.append(button(label,()=>{stop();showPractice(linked,{scroll:true});},'inline'));
+ }
+ return content;
+};
+showPractice('pom');
+show(0);
+
+</script></body></html>

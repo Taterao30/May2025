@@ -1,0 +1,731 @@
+1)Have you created an automation framework from scratch?
+
+Yes, I have designed and developed a hybrid automation framework from scratch using Playwright with TypeScript, following the Page Object Model design pattern.
+
+My primary objective was to make the framework scalable, reusable, and maintainable.
+- To achieve scalability, I implemented modular architecture, parallel execution and environment-based configuration.
+- To achieve reusability, I implemented page objects, custom fixtures, common utility methods and API wrappers.
+- To achieve maintainability, I centralized locators, separated test data from test scripts and followed coding standards.
+Additionally, I integrated reporting, screenshots, trace viewer and Jenkins CI/CD to support continuous testing and efficient failure analysis.
+
+Easy way to remember:
+- Scalable — Easy to grow.
+- Reusable — Easy to reuse.
+- Maintainable — Easy to change.
+
+2)How do you handle challenging manual testing scenarios in an Agile environment
+
+============================================================
+           CHALLENGING MANUAL TESTING SCENARIOS
+                 AGILE | QA | SDET INTERVIEW
+============================================================
+
+In an Agile environment, I handle challenging manual testing
+scenarios by following a risk-based testing approach, effective
+communication, continuous collaboration and proper defect
+management.
+
+------------------------------------------------------------
+1. COMMON CHALLENGING SCENARIOS AND HOW TO HANDLE THEM
+------------------------------------------------------------
+
+01. Ambiguous requirements
+    Discuss with BA, Product Owner and developers to clarify
+    acceptance criteria.
+
+02. Frequently changing requirements
+    Perform impact analysis and update affected test cases.
+
+03. Limited testing time
+    Prioritize critical business scenarios using risk-based
+    testing.
+
+04. Critical defect before release
+    Report immediately, conduct defect triage and communicate
+    business impact.
+
+05. Test environment unavailable
+    Coordinate with DevOps and utilize available alternative
+    environments.
+
+06. Test data unavailable
+    Prepare synthetic test data or coordinate with the
+    relevant team.
+
+07. Incomplete functionality
+    Test available modules, mock dependencies where feasible
+    and track blocked scenarios.
+
+08. Intermittent defects
+    Collect logs, screenshots, test data and execution
+    details to reproduce the issue.
+
+09. Multiple stories within a sprint
+    Prioritize based on business value, dependencies and
+    complexity.
+
+10. Production defect
+    Perform root cause analysis and identify missing test
+    coverage.
+
+11. Developer disagrees with a defect
+    Provide reproducible steps, evidence and acceptance
+    criteria. Involve the Product Owner if required.
+
+12. Insufficient regression time
+    Execute impact-based regression and critical smoke
+    test cases.
+
+------------------------------------------------------------
+2. CRITICAL DEFECT IDENTIFIED BEFORE PRODUCTION RELEASE
+------------------------------------------------------------
+
+Situation:
+One hour before production deployment, I identify that an
+insurance claim is being processed twice, resulting in a
+duplicate payment.
+
+Steps I follow:
+
+1. Reproduce the defect to confirm the issue.
+2. Collect evidence such as screenshots, API responses,
+   logs and database records.
+3. Assess severity and business impact.
+4. Raise a critical defect in Jira.
+5. Immediately inform stakeholders, including the QA Lead,
+   developer, Product Owner and release manager.
+6. Conduct defect triage to discuss a fix, workaround or
+   release postponement.
+7. Recommend a No-Go decision if the critical business risk
+   remains unresolved.
+8. Retest the defect once it is fixed.
+9. Perform impact-based regression testing.
+10. Communicate the final testing status to stakeholders.
+
+The final release decision is made by the authorized
+stakeholders based on the identified risks.
+
+------------------------------------------------------------
+3. LIMITED TIME FOR TESTING
+------------------------------------------------------------
+
+Situation:
+Suppose we have 200 test cases, but insufficient time to
+execute all of them.
+
+P0 - Critical
+Test coverage : Payment, claim processing, login
+Action        : Execute first
+
+P1 - High
+Test coverage : Impacted business functionalities
+Action        : Execute next
+
+P2 - Medium
+Test coverage : Secondary functionalities
+Action        : Execute if time permits
+
+P3 - Low
+Test coverage : Minor UI and cosmetic validations
+Action        : Defer with stakeholder agreement
+
+I clearly communicate the executed test cases, pending test
+cases, open defects and residual risks before release.
+
+------------------------------------------------------------
+4. AMBIGUOUS BUSINESS REQUIREMENTS
+------------------------------------------------------------
+
+If the requirements are unclear, I do not make assumptions
+independently.
+
+I follow these steps:
+
+1. Review the user story and acceptance criteria.
+2. Identify missing information.
+3. Discuss with the BA or Product Owner.
+4. Provide practical business scenarios for clarification.
+5. Document the agreed requirements in Jira.
+6. Update test cases and acceptance criteria as required.
+
+------------------------------------------------------------
+5. ACTIVITIES I PERFORM THROUGHOUT THE AGILE SPRINT
+------------------------------------------------------------
+
+Backlog Refinement
+- Identify gaps, risks and testability issues.
+
+Sprint Planning
+- Estimate testing effort and identify dependencies.
+
+Daily Stand-up
+- Communicate progress, blockers and risks.
+
+Defect Triage
+- Discuss defect severity, priority and business impact.
+
+Sprint Review
+- Demonstrate validated functionality and communicate
+  quality status.
+
+Sprint Retrospective
+- Identify challenges and improvement opportunities.
+
+------------------------------------------------------------
+6. INTERVIEW-READY ANSWER
+------------------------------------------------------------
+
+In an Agile environment, I handle challenging manual testing
+scenarios by following a risk-based testing approach and
+maintaining continuous communication with cross-functional
+teams.
+
+If requirements are ambiguous, I collaborate with the BA
+and Product Owner to clarify acceptance criteria. If testing
+time is limited, I prioritize critical business
+functionalities and perform impact-based regression testing.
+
+If I identify a critical defect before production release,
+I collect evidence, assess the business impact, raise the
+defect in Jira and immediately communicate it to stakeholders
+for a defect triage discussion.
+
+I also participate actively in Agile ceremonies, communicate
+blockers during daily stand-ups and provide transparent
+test execution reports.
+
+My primary objective is to deliver quality software within
+the sprint timeline without compromising critical business
+functionality.
+
+============================================================
+                         END OF NOTES
+============================================================
+
+AUTOMATION SCRIPT WORKS IN LOWER ENVIRONMENT BUT FAILS IN PRODUCTION
+==================================================================
+
+INTERVIEW QUESTION
+------------------
+An automation script works in QA or UAT but fails in production.
+What will you check and how will you resolve it as a QA Lead?
+
+INTERVIEW ANSWER
+----------------
+As a QA Lead, I first determine whether the failure is an application
+defect, automation script issue, environment configuration issue or
+test data issue.
+
+I follow a systematic troubleshooting and root cause analysis approach
+rather than immediately modifying the automation script.
+
+1. WHAT TO CHECK AND HOW TO RESOLVE
+----------------------------------
+
+1. Environment URL
+   Issue: Incorrect production URL.
+   Resolution: Verify environment configuration.
+
+2. Application version
+   Issue: Different builds deployed in QA, UAT and production.
+   Resolution: Verify application build and deployment versions.
+
+3. Locators
+   Issue: Differences in UI elements or DOM.
+   Resolution: Inspect elements and update unstable locators.
+
+4. Authentication
+   Issue: SSO, MFA or expired token.
+   Resolution: Verify approved authentication mechanisms.
+
+5. Authorization
+   Issue: Insufficient user permissions.
+   Resolution: Validate roles and approved access permissions.
+
+6. Test data
+   Issue: Test data unavailable in production.
+   Resolution: Use approved production-safe test data.
+
+7. Response time
+   Issue: Application takes longer to respond.
+   Resolution: Use appropriate condition-based waits and investigate
+   performance rather than blindly increasing timeouts.
+
+8. API endpoints
+   Issue: Incorrect endpoint configuration.
+   Resolution: Verify production API configuration.
+
+9. Network
+   Issue: Firewall, proxy or IP restrictions.
+   Resolution: Coordinate with DevOps or infrastructure teams.
+
+10. Browser version
+    Issue: Browser compatibility issues.
+    Resolution: Verify browser and automation tool compatibility.
+
+11. Feature flags
+    Issue: Functionality disabled in production.
+    Resolution: Verify production feature flag configurations.
+
+12. Database
+    Issue: Different data or schema.
+    Resolution: Validate database configuration through authorized access.
+
+13. Security restrictions
+    Issue: CAPTCHA, WAF or bot protection.
+    Resolution: Coordinate with the security team.
+
+14. Third-party services
+    Issue: External service failure.
+    Resolution: Check integration health and service availability.
+
+15. Environment variables
+    Issue: Incorrect or missing configuration.
+    Resolution: Verify environment variables and secrets securely.
+
+2. STEPS I FOLLOW AS A QA LEAD
+-----------------------------
+1. Failure analysis
+   Analyze execution reports, screenshots, logs and Playwright traces.
+
+2. Manual validation
+   Verify the same functionality manually using an approved production
+   account and production-safe test steps.
+
+3. Environment comparison
+   Compare QA, UAT and production configurations.
+
+4. Root cause analysis
+   Identify whether the issue is related to automation, application,
+   infrastructure or test data.
+
+5. Impact analysis
+   Determine the affected functionality, customers and business impact.
+
+6. Team collaboration
+   Coordinate with developers, DevOps, security and database teams.
+
+7. Issue resolution
+   Ensure the responsible team fixes the identified root cause.
+
+8. Retesting
+   Execute approved production-safe smoke tests.
+
+9. Communication
+   Share findings, business impact and resolution status with stakeholders.
+
+10. Preventive action
+    Improve configuration checks and automation framework reliability.
+
+3. HOW TO IDENTIFY THE ACTUAL ISSUE
+----------------------------------
+Automation fails in production
+          |
+          v
+Is the functionality working manually?
+
+YES:
+- Investigate automation locators, waits, browser, credentials, test data
+  and execution environment.
+
+NO:
+- Investigate application, deployment, configuration, API, database
+  and infrastructure issues.
+
+Manual validation is an initial diagnostic step, not conclusive proof
+of the root cause.
+
+4. REAL-TIME EXAMPLE - INSURANCE DOMAIN
+--------------------------------------
+Suppose a policy renewal automation script works in QA and UAT but fails
+in production with a 403 Forbidden API response.
+
+Example root cause:
+The production automation account does not have the required
+authorization to access the policy renewal API.
+
+Resolution:
+1. Analyze the API request and response.
+2. Verify authentication and authorization.
+3. Compare QA and production user roles.
+4. Coordinate with security and DevOps teams.
+5. Obtain the required approved permissions.
+6. Re-execute the production-safe automation script.
+7. Document the root cause and preventive actions.
+
+5. DEFECT OWNERSHIP
+-------------------
+Root cause                     Responsible team
+-------------------------------------------------------
+Incorrect automation script    QA Automation
+Application defect             Development
+Deployment issue               DevOps
+Network issue                  Infrastructure
+Authorization issue            Security / IAM
+Database issue                 DBA
+Incorrect test data            QA / Test Data Management
+
+6. IMPORTANT PRECAUTIONS IN PRODUCTION
+--------------------------------------
+- Execute only authorized, production-safe test cases.
+- Do not modify or delete real customer data.
+- Do not trigger real financial transactions without authorization.
+- Mask sensitive information in logs and reports.
+- Communicate production defects immediately.
+- Escalate business-critical issues for incident management and rollback
+  assessment when required.
+
+7. SHORT INTERVIEW ANSWER
+-------------------------
+As a QA Lead, I first perform failure analysis using automation reports,
+logs, screenshots and traces. I verify the functionality manually and
+compare lower-environment and production configurations, including
+application versions, test data, authentication, authorization, API
+endpoints and network restrictions.
+
+Based on the root cause, I coordinate with the respective teams, ensure
+the issue is resolved, perform production-safe smoke testing and
+communicate the results to stakeholders.
+
+Finally, I implement preventive measures to avoid similar failures in
+future releases.
+
+KEY POINTS FOR QUICK REVISION
+-----------------------------
+Failure Analysis
+ -> Manual Validation
+ -> Environment Comparison
+ -> Root Cause Analysis
+ -> Impact Analysis
+ -> Team Collaboration
+ -> Resolution
+ -> Retesting
+ -> Communication
+ -> Preventive Action
+
+============================================================
+           CHALLENGING MANUAL TESTING SCENARIOS
+                 AGILE | QA | SDET INTERVIEW
+============================================================
+
+In an Agile environment, I handle challenging manual testing
+scenarios by following a risk-based testing approach, effective
+communication, continuous collaboration and proper defect
+management.
+
+------------------------------------------------------------
+1. COMMON CHALLENGING SCENARIOS AND HOW TO HANDLE THEM
+------------------------------------------------------------
+
+01. Ambiguous requirements
+    Discuss with BA, Product Owner and developers to clarify
+    acceptance criteria.
+
+02. Frequently changing requirements
+    Perform impact analysis and update affected test cases.
+
+03. Limited testing time
+    Prioritize critical business scenarios using risk-based
+    testing.
+
+04. Critical defect before release
+    Report immediately, conduct defect triage and communicate
+    business impact.
+
+05. Test environment unavailable
+    Coordinate with DevOps and utilize available alternative
+    environments.
+
+06. Test data unavailable
+    Prepare synthetic test data or coordinate with the
+    relevant team.
+
+07. Incomplete functionality
+    Test available modules, mock dependencies where feasible
+    and track blocked scenarios.
+
+08. Intermittent defects
+    Collect logs, screenshots, test data and execution
+    details to reproduce the issue.
+
+09. Multiple stories within a sprint
+    Prioritize based on business value, dependencies and
+    complexity.
+
+10. Production defect
+    Perform root cause analysis and identify missing test
+    coverage.
+
+11. Developer disagrees with a defect
+    Provide reproducible steps, evidence and acceptance
+    criteria. Involve the Product Owner if required.
+
+12. Insufficient regression time
+    Execute impact-based regression and critical smoke
+    test cases.
+
+------------------------------------------------------------
+2. CRITICAL DEFECT IDENTIFIED BEFORE PRODUCTION RELEASE
+------------------------------------------------------------
+
+Situation:
+One hour before production deployment, I identify that an
+insurance claim is being processed twice, resulting in a
+duplicate payment.
+
+Steps I follow:
+
+1. Reproduce the defect to confirm the issue.
+2. Collect evidence such as screenshots, API responses,
+   logs and database records.
+3. Assess severity and business impact.
+4. Raise a critical defect in Jira.
+5. Immediately inform stakeholders, including the QA Lead,
+   developer, Product Owner and release manager.
+6. Conduct defect triage to discuss a fix, workaround or
+   release postponement.
+7. Recommend a No-Go decision if the critical business risk
+   remains unresolved.
+8. Retest the defect once it is fixed.
+9. Perform impact-based regression testing.
+10. Communicate the final testing status to stakeholders.
+
+The final release decision is made by the authorized
+stakeholders based on the identified risks.
+
+------------------------------------------------------------
+3. LIMITED TIME FOR TESTING
+------------------------------------------------------------
+
+Situation:
+Suppose we have 200 test cases, but insufficient time to
+execute all of them.
+
+P0 - Critical
+Test coverage : Payment, claim processing, login
+Action        : Execute first
+
+P1 - High
+Test coverage : Impacted business functionalities
+Action        : Execute next
+
+P2 - Medium
+Test coverage : Secondary functionalities
+Action        : Execute if time permits
+
+P3 - Low
+Test coverage : Minor UI and cosmetic validations
+Action        : Defer with stakeholder agreement
+
+I clearly communicate the executed test cases, pending test
+cases, open defects and residual risks before release.
+
+------------------------------------------------------------
+4. AMBIGUOUS BUSINESS REQUIREMENTS
+------------------------------------------------------------
+
+If the requirements are unclear, I do not make assumptions
+independently.
+
+I follow these steps:
+
+1. Review the user story and acceptance criteria.
+2. Identify missing information.
+3. Discuss with the BA or Product Owner.
+4. Provide practical business scenarios for clarification.
+5. Document the agreed requirements in Jira.
+6. Update test cases and acceptance criteria as required.
+
+------------------------------------------------------------
+5. ACTIVITIES I PERFORM THROUGHOUT THE AGILE SPRINT
+------------------------------------------------------------
+
+Backlog Refinement
+- Identify gaps, risks and testability issues.
+
+Sprint Planning
+- Estimate testing effort and identify dependencies.
+
+Daily Stand-up
+- Communicate progress, blockers and risks.
+
+Defect Triage
+- Discuss defect severity, priority and business impact.
+
+Sprint Review
+- Demonstrate validated functionality and communicate
+  quality status.
+
+Sprint Retrospective
+- Identify challenges and improvement opportunities.
+
+------------------------------------------------------------
+6. INTERVIEW-READY ANSWER
+------------------------------------------------------------
+
+In an Agile environment, I handle challenging manual testing
+scenarios by following a risk-based testing approach and
+maintaining continuous communication with cross-functional
+teams.
+
+If requirements are ambiguous, I collaborate with the BA
+and Product Owner to clarify acceptance criteria. If testing
+time is limited, I prioritize critical business
+functionalities and perform impact-based regression testing.
+
+If I identify a critical defect before production release,
+I collect evidence, assess the business impact, raise the
+defect in Jira and immediately communicate it to stakeholders
+for a defect triage discussion.
+
+I also participate actively in Agile ceremonies, communicate
+blockers during daily stand-ups and provide transparent
+test execution reports.
+
+My primary objective is to deliver quality software within
+the sprint timeline without compromising critical business
+functionality.
+
+============================================================
+                         END OF NOTES
+============================================================
+
+=============================================================
+ QA / SDET INTERVIEW PREPARATION
+ MAJOR DEFECT JUST BEFORE PRODUCTION RELEASE
+=============================================================
+
+QUESTION:
+What would you do if you discovered a major defect just before
+the production release?
+
+ANSWER:
+If I discover a major defect just before the production release,
+I follow a risk-based approach, immediate communication, defect
+triage and proper release management.
+
+STEPS I WOULD FOLLOW
+-------------------------------------------------------------
+
+1. DEFECT VALIDATION
+   Reproduce the defect and confirm that it is genuine.
+
+2. IMPACT ANALYSIS
+   Identify the affected functionalities, customers and
+   business impact.
+
+3. DEFECT REPORTING
+   Raise the defect in Jira with appropriate severity, priority,
+   screenshots, logs and reproduction steps.
+
+4. IMMEDIATE COMMUNICATION
+   Inform the QA Lead, Product Owner, developers and
+   Release Manager.
+
+5. DEFECT TRIAGE
+   Discuss the severity, business impact, possible workaround
+   and estimated fixing time.
+
+6. RELEASE RECOMMENDATION
+   Recommend postponing the release if the defect affects
+   critical business functionality.
+
+7. RETESTING
+   Once the defect is fixed, verify the affected functionality.
+
+8. REGRESSION TESTING
+   Execute impact-based regression testing to ensure the fix
+   has not introduced new defects.
+
+9. GO/NO-GO DECISION
+   Share testing results and remaining risks with stakeholders
+   for the final release decision.
+
+10. ROOT CAUSE ANALYSIS
+    Identify why the defect was missed earlier and take
+    preventive measures.
+
+=============================================================
+MAJOR CHALLENGE DURING A PRODUCTION RELEASE
+===========================================
+
+INTERVIEW QUESTION
+What was the major challenge you faced during a production release,
+and how did you handle it?
+
+SAMPLE INTERVIEW ANSWER - INSURANCE DOMAIN
+-----------------------------------------
+One of the major challenges I faced during a production release was
+identifying a critical defect in the policy renewal payment functionality
+during final regression testing.
+
+When a customer retried a payment after a network timeout, the system
+was processing duplicate payments for the same policy.
+
+Since this defect had a high financial and business impact, I followed
+a risk-based approach.
+
+STEPS I FOLLOWED
+----------------
+1. Defect validation
+   Reproduced the issue and confirmed it using UI, API and database
+   validation.
+
+2. Impact analysis
+   Identified the affected functionality and potential financial impact
+   on customers.
+
+3. Defect reporting
+   Raised a critical defect in Jira with screenshots, API responses,
+   logs and database evidence.
+
+4. Communication
+   Immediately informed the QA Lead, Product Owner, developers and
+   Release Manager.
+
+5. Defect triage
+   Discussed the severity, root cause, business impact and possible
+   solutions.
+
+6. Release recommendation
+   Recommended a No-Go decision until the critical defect was resolved.
+
+7. Retesting
+   Verified the fix implemented using an idempotency mechanism to
+   prevent duplicate payments.
+
+8. Regression testing
+   Validated successful payments, failed payments, network timeouts
+   and retry scenarios.
+
+9. Release sign-off
+   Provided QA sign-off after successfully completing the agreed
+   exit criteria.
+
+10. Production validation
+    Performed approved production smoke testing and monitored payment
+    functionality.
+
+RESULT
+------
+- Prevented potential financial losses and duplicate payments.
+- Ensured a stable production release.
+- Added automated regression test cases to prevent recurrence.
+- Improved customer experience and application reliability.
+
+KEY POINTS TO REMEMBER
+----------------------
+Defect validation -> Impact analysis -> Communication -> Defect triage
+-> No-Go recommendation -> Retesting -> Regression -> QA sign-off
+-> Production validation
+
+INTERVIEW TIP
+-------------
+As a Senior SDET, explain how you took ownership, collaborated with
+stakeholders and made a risk-based release recommendation. The final
+Go/No-Go decision is generally made by authorized release stakeholders.
+
+NOTE: This is a sample scenario. Adapt it to your actual project
+experience before using it in an interview.
+	
+

@@ -1,0 +1,881 @@
+============================================================
+JAVASCRIPT INTERVIEW PREPARATION NOTES
+QA / SDET / PLAYWRIGHT
+======================
+
+============================================================
+
+1. JAVASCRIPT BASIC INTERVIEW QUESTIONS
+   ============================================================
+
+2. What is JavaScript?
+
+3. Difference between var, let, and const?
+
+4. What are data types in JavaScript?
+
+5. Difference between == and ===?
+
+6. What is hoisting?
+
+   Hoisting means accessing a variable or function before
+   its declaration in the code.
+
+7. What is scope in JavaScript?
+
+8. Difference between Function Declaration and
+   Function Expression?
+
+   Function Declaration:
+   A function defined using the "function" keyword with
+   a function name.
+
+   Example:
+
+   function login() {
+   console.log("Login");
+   }
+
+   Function Expression:
+   A function assigned to a variable.
+
+   Example:
+
+   const login = function() {
+   console.log("Login");
+   };
+
+9. What are Arrow Functions?
+
+   Arrow functions are a shorter way to write functions.
+
+   Example:
+
+   const add = (a, b) => a + b;
+
+10. Difference between null and undefined?
+
+    null:
+    Represents an intentional absence of value.
+
+    undefined:
+    Represents a variable that has been declared but has
+    not been assigned a value.
+
+11. What is NaN?
+
+    NaN = Not a Number.
+
+    It represents an invalid numeric operation.
+
+    Example:
+
+    console.log("shree" * 2);
+
+12. What is Type Coercion?
+
+    Type coercion is JavaScript automatically converting
+    one data type into another when required.
+
+    Example:
+
+    console.log("shree" + 2);
+
+13. Difference between map(), filter(), and reduce()?
+
+14. Difference between forEach() and map()?
+
+15. What is the return type of split()?
+
+    Answer: Array
+
+16. What is the return type of join()?
+
+    Answer: String
+
+17. How to remove duplicates from an Array?
+
+    Using Set.
+
+    Example:
+
+    let arr = [1, 2, 2, 3, 3, 4];
+
+    let result = [...new Set(arr)];
+
+    console.log(result);
+
+18. How to convert Array to Set?
+
+    Example:
+
+    let arr = [1, 2, 3];
+
+    let set = new Set(arr);
+
+19. What is Template Literal?
+
+    Template literals are strings declared using backticks.
+
+    Example:
+
+    let name = "Suraj";
+
+    console.log(`Hello ${name}`);
+
+20. What is Destructuring?
+
+    Destructuring is extracting values from arrays or
+    objects in a clean way.
+
+    Example:
+
+    let arr = [10, 20];
+
+    let [a, b] = arr;
+
+21. Difference between Spread and Rest Operator?
+
+    SPREAD OPERATOR (...):
+
+    Used to expand elements of an array or object.
+
+    Example:
+
+    const arr1 = [1, 2, 3];
+
+    const arr2 = [...arr1, 4, 5];
+
+    console.log(arr2);
+
+    REST OPERATOR (...):
+
+    Used to collect multiple values into a single array.
+
+    Example:
+
+    function sum(...numbers) {
+    return numbers.reduce((acc, num) => acc + num, 0);
+    }
+
+    console.log(sum(1, 2, 3, 4));
+
+============================================================
+2. STRING & ARRAY QUESTIONS
+===========================
+
+1. Reverse a String in JavaScript.
+
+2. Find duplicate elements in an Array.
+
+3. Find maximum and minimum number from an Array.
+
+4. Sort Array in ascending and descending order.
+
+5. Remove special characters from String.
+
+6. Difference between slice() and splice().
+
+7. Difference between substring() and substr().
+
+8. How does split() work?
+
+9. How does join() work?
+
+10. What is chaining in Array methods?
+
+    Chaining means using multiple methods one after another.
+
+    Example:
+
+    arr.sort().reverse();
+
+============================================================
+3. FUNCTION QUESTIONS
+=====================
+
+1. What is Callback Function?
+
+   A callback is a function passed as an argument to
+   another function.
+
+2. What is Higher-Order Function?
+
+   A higher-order function is a function that takes
+   another function as an argument or returns a function.
+
+3. What is Closure?
+
+   A closure is a feature in JavaScript where an inner
+   function remembers and has access to variables from
+   its outer function even after the outer function has
+   finished execution.
+
+4. What is IIFE?
+
+   IIFE = Immediately Invoked Function Expression.
+
+   It is declared and executed immediately.
+
+   Example:
+
+   (function() {
+   console.log("IIFE executed");
+   })();
+
+5. What is Recursion?
+
+6. Difference between Normal Function and Arrow Function?
+
+7. What is "this" keyword?
+
+8. Difference between call(), apply(), and bind()?
+
+============================================================
+4. ASYNC JAVASCRIPT QUESTIONS
+=============================
+
+1. What is Synchronous and Asynchronous Programming?
+
+2. What is Callback Hell?
+
+   Callback hell happens when multiple nested callbacks
+   make code difficult to read and maintain.
+
+3. What is Promise?
+
+4. What are Promise States?
+
+5. Difference between Promise and async/await?
+
+6. What is Event Loop?
+
+   Event Loop is a mechanism that allows JavaScript to
+   handle asynchronous operations.
+
+7. What is Microtask Queue?
+
+8. Difference between setTimeout() and setInterval()?
+
+9. What is Fetch API?
+
+   Fetch API is used to make HTTP requests.
+
+10. How does async/await work internally?
+
+============================================================
+5. DOM QUESTIONS
+================
+
+1. What is DOM?
+
+2. Difference between getElementById() and querySelector()?
+
+3. What is Event Bubbling?
+
+4. What is Event Capturing?
+
+5. What is Event Delegation?
+
+6. Difference between innerHTML and textContent?
+
+7. How to add an Event Listener?
+
+============================================================
+6. ES6+ QUESTIONS
+=================
+
+1. What are ES6 Features?
+
+   Important ES6+ features:
+
+   * let and const
+   * Arrow Functions
+   * Destructuring
+   * Classes
+   * Import / Export
+   * Promises
+   * Map
+   * Set
+   * Optional Chaining
+   * Nullish Coalescing
+
+2. What is Optional Chaining?
+
+   Optional chaining is used to safely access nested
+   object properties without throwing an error when
+   a property is null or undefined.
+
+   Example:
+
+   console.log(user?.address?.city);
+
+3. What is Nullish Coalescing Operator (??)?
+
+   It returns the right-hand value when the left-hand
+   value is null or undefined.
+
+   Example:
+
+   let name = null;
+
+   console.log(name ?? "Default Name");
+
+4. What are Modules in JavaScript?
+
+   Modules allow us to split code into multiple files
+   and reuse the code.
+
+5. Difference between import and require()?
+
+6. What is Default Export and Named Export?
+
+7. What are Classes in JavaScript?
+
+   Classes are blueprints used to create objects.
+
+8. What is Inheritance?
+
+   Inheritance allows one class to use properties and
+   methods of another class.
+
+============================================================
+7. PLAYWRIGHT / AUTOMATION RELATED JAVASCRIPT QUESTIONS
+=======================================================
+
+1. Why is JavaScript used in Playwright?
+
+2. Difference between synchronous and asynchronous
+   Playwright actions?
+
+3. Why do we use await in Playwright?
+
+4. What happens if await is not used?
+
+   If await is not used, JavaScript does not wait for
+   the asynchronous operation to finish.
+
+   It continues executing the next lines immediately.
+
+5. How to handle API Response in JavaScript?
+
+6. How to read JSON Data?
+
+7. Difference between for...of and forEach() in
+   asynchronous execution?
+
+8. How to run Tests in Parallel?
+
+9. What is Module Export/Import in a Framework?
+
+10. How to use Environment Variables in JavaScript?
+
+    Environment variables can be stored in .env files.
+
+============================================================
+8. SCENARIO-BASED QUESTIONS
+===========================
+
+1. How will you optimize large test-data loops?
+
+2. How will you handle async failures?
+
+3. How do you retry failed API calls?
+
+4. How do you avoid Callback Hell?
+
+5. How do you design reusable Utility Functions?
+
+6. How will you store Test Data securely?
+
+7. How do you handle Dynamic Elements using JavaScript?
+
+============================================================
+9. ADVANCED JAVASCRIPT QUESTIONS
+================================
+
+1. What is Prototype?
+
+   Prototype is JavaScript's built-in mechanism that
+   allows objects to inherit properties and methods
+   from other objects.
+
+2. What is Prototypal Inheritance?
+
+3. Difference between Shallow Copy and Deep Copy?
+
+   Shallow Copy:
+   Copies the top-level structure but nested objects
+   can still share references.
+
+   Deep Copy:
+   Creates independent copies of nested data.
+
+4. What is Memory Leak?
+
+   A memory leak happens when unused memory is not
+   released, which can cause performance problems.
+
+   Example:
+
+   Unremoved Event Listeners
+
+5. What is Currying?
+
+   Currying means converting a function with multiple
+   arguments into multiple functions that take arguments
+   one at a time.
+
+6. What is Debouncing and Throttling?
+
+7. What is Garbage Collection?
+
+   JavaScript automatically removes unused memory.
+
+8. Difference between CommonJS and ES Modules?
+
+9. What is Strict Mode?
+
+10. Explain Execution Context.
+
+============================================================
+10. MOST ASKED QUESTIONS FOR QA / SDET AUTOMATION
+=================================================
+
+Focus more on these topics:
+
+1. Async / Await
+2. Promises
+3. Closures
+4. Array Methods
+5. API Handling
+6. JSON Handling
+7. ES6 Features
+8. Import / Export
+9. Event Loop
+10. Callback Functions
+11. this Keyword
+12. Playwright Async Behavior
+13. Error Handling - try/catch
+
+============================================================
+11. ARRAY METHODS
+=================
+
+## ADD / REMOVE
+
+push()
+Add element at the end.
+
+pop()
+Remove element from the end.
+
+unshift()
+Add element at the beginning.
+
+shift()
+Remove element from the beginning.
+
+## SEARCH
+
+indexOf()
+Returns first index of an element.
+
+lastIndexOf()
+Returns last index of an element.
+
+includes()
+Checks whether an element exists.
+Returns true/false.
+
+find()
+Returns first matching element.
+
+findIndex()
+Returns index of first matching element.
+
+## ITERATION
+
+forEach()
+Iterates over Array elements.
+
+map()
+Returns a new transformed Array.
+
+filter()
+Returns a filtered Array.
+
+reduce()
+Reduces Array into a single value.
+
+some()
+Checks whether any element matches the condition.
+
+every()
+Checks whether all elements match the condition.
+
+## MODIFICATION
+
+splice()
+Adds/removes elements.
+Modifies original Array.
+
+slice()
+Extracts a portion of Array.
+Does NOT modify original Array.
+
+fill()
+Fills Array with a static value.
+
+copyWithin()
+Copies part of an Array within the same Array.
+
+## SORT / REVERSE
+
+sort()
+Sorts the Array.
+
+reverse()
+Reverses the Array.
+
+## CONVERSION
+
+join()
+Converts Array into String.
+
+toString()
+Converts Array into String.
+
+Array.from()
+Creates Array from an iterable.
+
+Array.isArray()
+Checks whether a value is an Array.
+
+## FLATTEN
+
+flat()
+Flattens nested Arrays.
+
+flatMap()
+map() + flat()
+
+## ITERATORS
+
+keys()
+Returns Array indexes.
+
+values()
+Returns Array values.
+
+entries()
+Returns [index, value] pairs.
+
+## MODERN METHODS
+
+toSorted()
+Returns a sorted copy without modifying original.
+
+toReversed()
+Returns reversed copy without modifying original.
+
+toSpliced()
+Similar to splice(), but doesn't modify original.
+
+============================================================
+12. STRING METHODS
+==================
+
+## SEARCH
+
+indexOf()
+Returns first index of substring.
+
+lastIndexOf()
+Returns last index of substring.
+
+includes()
+Checks whether substring exists.
+
+search()
+Searches using Regular Expression.
+
+## EXTRACT
+
+slice()
+Extracts part of String.
+Supports negative indexes.
+
+substring()
+Extracts part of String.
+Does not support negative indexes.
+
+substr()
+Extracts using start position and length.
+Deprecated method.
+
+## MODIFY
+
+replace()
+Replaces a matching value.
+
+replaceAll()
+Replaces all occurrences.
+
+toUpperCase()
+Converts String to uppercase.
+
+toLowerCase()
+Converts String to lowercase.
+
+trim()
+Removes spaces from both ends.
+
+trimStart()
+Removes spaces from beginning.
+
+trimEnd()
+Removes spaces from end.
+
+## SPLIT / JOIN
+
+split()
+Converts String into Array.
+
+concat()
+Joins Strings together.
+
+## CHECK
+
+startsWith()
+Checks whether String starts with a value.
+
+endsWith()
+Checks whether String ends with a value.
+
+charAt()
+Returns character at an index.
+
+charCodeAt()
+Returns Unicode value of a character.
+
+## PATTERN
+
+match()
+Matches a Regular Expression.
+
+matchAll()
+Returns all Regular Expression matches.
+
+## OTHER
+
+repeat()
+Repeats String multiple times.
+
+padStart()
+Adds padding at the beginning.
+
+padEnd()
+Adds padding at the end.
+
+toString()
+Converts value to String.
+
+valueOf()
+Returns primitive String value.
+
+============================================================
+13. SET METHODS
+===============
+
+new Set()
+Creates a new Set.
+
+add()
+Adds a new element.
+
+delete()
+Removes an element.
+
+has()
+Checks whether value exists.
+Returns true/false.
+
+size
+Returns number of elements.
+
+clear()
+Removes all elements.
+
+forEach()
+Iterates through Set values.
+
+EXAMPLE:
+
+let set = new Set();
+
+set.add(10);
+set.add(20);
+set.add(30);
+
+console.log(set.has(20));
+
+console.log(set.size);
+
+============================================================
+14. MAP METHODS
+===============
+
+new Map()
+Creates a new Map.
+
+set(key, value)
+Adds or updates a key-value pair.
+
+get(key)
+Returns value associated with a key.
+
+has(key)
+Checks whether key exists.
+
+delete(key)
+Removes a key-value pair.
+
+clear()
+Removes all entries.
+
+size
+Returns number of key-value pairs.
+
+forEach(callback)
+Executes function for every entry.
+
+keys()
+Returns iterator containing keys.
+
+values()
+Returns iterator containing values.
+
+entries()
+Returns [key, value] pairs.
+
+Array.from(map)
+Converts Map into Array.
+
+[...map]
+Converts Map into Array using Spread Operator.
+
+EXAMPLE:
+
+let map = new Map();
+
+map.set("name", "Suraj");
+map.set("role", "SDET");
+map.set("experience", 6);
+
+console.log(map.get("name"));
+
+console.log(map.has("role"));
+
+console.log(map.size);
+
+============================================================
+QUICK INTERVIEW REVISION
+========================
+
+## JAVASCRIPT
+
+var / let / const
+== vs ===
+Hoisting
+Scope
+null vs undefined
+NaN
+Type Coercion
+Arrow Function
+Template Literal
+Destructuring
+Spread / Rest
+
+## FUNCTIONS
+
+Callback
+Higher-Order Function
+Closure
+IIFE
+Recursion
+this
+call / apply / bind
+
+## ASYNC JAVASCRIPT
+
+Synchronous vs Asynchronous
+Promise
+Promise States
+async / await
+Event Loop
+Microtask Queue
+setTimeout
+setInterval
+Fetch API
+
+## ARRAY
+
+push / pop
+shift / unshift
+includes
+find
+map
+filter
+reduce
+forEach
+slice
+splice
+sort
+reverse
+join
+
+## STRING
+
+includes
+slice
+substring
+replace
+replaceAll
+split
+trim
+toUpperCase
+toLowerCase
+
+## COLLECTIONS
+
+Set:
+add()
+delete()
+has()
+size
+
+Map:
+set()
+get()
+has()
+delete()
+keys()
+values()
+
+## PLAYWRIGHT + JAVASCRIPT
+
+await
+async
+Promises
+JSON
+API Response
+for...of
+Environment Variables
+Import / Export
+Parallel Execution
+Error Handling
+
+============================================================
+END OF JAVASCRIPT INTERVIEW NOTES
+=================================

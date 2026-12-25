@@ -1,0 +1,47 @@
+2)FotForURL:
+
+We use page.waitForURL() to wait until the browser reaches the expected URL before continuing the test. For example, after you click Login, the app may take a moment to redirect to the dashboard.
+
+**/dashboard matches a URL ending in /dashboard. The wait lets the test continue as soon as the navigation completes. The heading assertion checks that the dashboard is visible.
+
+
+Interview answer: “I use waitForURL() when an action triggers a redirect and the next step depends on reaching a specific page. For example, after login, I wait for the dashboard URL before interacting with the dashboard.”
+
+
+page.waitForURL() defaults to 0 ms, meaning the method has no timeout of its own unless you configure one. Playwright
+
+In Playwright Test, the entire test has a 30-second timeout by default. If the earlier steps took 10 seconds, the wait has at most 20 seconds before the test times out. Playwright
+
+To give this specific wait a 10-second limit:
+await page.waitForURL('**/dashboard', { timeout: 10_000 });
+
+============================================================================================
+3)waitForEvent: 
+
+waitForEvent() waits for a specific event, such as a new tab opening, a download starting, or a popup appearing. Playwright
+
+Default timeout: 0 ms, meaning the method has no timeout of its own by default. In Playwright Test, the overall test timeout still applies and defaults to 30 seconds.
+
+example:
+	
+const [newTab] = await Promise.all([
+context.waitForEvent('page', { timeout: 10_000 }),
+  page.getByRole('link', { name: 'Open Report' }).click()
+]);
+
+await expect(newTab.getByRole('heading', { name: 'Report' })).toBeVisible();
+
+Put waitForEvent() before the click so Playwright is already listening if the tab opens immediately. Here, 10_000 gives the event up to 10 seconds. Playwright
+
+Quick comparison: waitForURL() waits for an expected URL. waitForEvent('page') waits for a new tab or window to open in the browser context
+
+
+============================================================================================
+4)waitForLoadState('domcontentloaded'):
+“It waits until the browser has read the HTML and built the page
+--------------------------
+'domcontentloaded'	The browser reads the HTML and builds the page structure.
+
+'load'	The page and resources such as stylesheets and regular images finish loading. This is the default.
+
+'networkidle'	The browser has no active network connections for at least 500 milliseconds. Playwright discourages using this to check if a page is ready for testing.

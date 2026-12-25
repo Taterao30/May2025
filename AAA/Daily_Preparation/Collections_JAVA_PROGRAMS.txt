@@ -1,0 +1,35 @@
+Top 25 Java Collections Coding Interview Questions for 5+ Years of SDET Experience
+For an experienced SDET, focus on ArrayList, HashSet, HashMap, LinkedHashMap, TreeMap, Iterator, Comparator and Java 8 Stream API.
+1. List-based programs
+No.	Coding question	Input	Expected output
+1	Remove duplicates from ArrayList	[10,20,10,30]	[10,20,30]
+2	Find duplicate elements	[10,20,10,30,20]	[10,20]
+3	Reverse an ArrayList	[10,20,30]	[30,20,10]
+4	Sort ArrayList in ascending order	[30,10,20]	[10,20,30]
+5	Sort ArrayList in descending order	[10,30,20]	[30,20,10]
+6	Find common elements between two lists	[10,20,30], [20,30,40]	[20,30]
+7	Merge two lists without duplicates	[10,20], [20,30]	[10,20,30]
+8	Find the second largest distinct element	[10,40,30,20]	30
+9	Remove elements using Iterator	[10,20,30], remove 20	[10,30]
+2. Map-based programs
+No.	Coding question	Input	Expected output
+10	Count character occurrences	apple	a=1, p=2, l=1, e=1
+11	Count word occurrences	Java Selenium Java	Java=2, Selenium=1
+12	Count integer occurrences	[10,20,10]	10=2, 20=1
+13	Find first non-repeated character	swiss	w
+14	Find first repeated character	swiss	s
+15	Find duplicate characters	programming	r, g, m
+16	Sort HashMap by keys	B=20, A=10	A=10, B=20
+17	Sort HashMap by values	A=30, B=10, C=20	B=10, C=20, A=30
+18	Find the key having maximum value	A=10, B=50, C=30	B
+3. Set-based programs
+No.	Coding question
+19	Remove duplicates using HashSet
+20	Remove duplicates while maintaining insertion order using LinkedHashSet
+21	Remove duplicates and sort elements using TreeSet
+22	Find union, intersection and difference between two Sets
+4. Scenario-based SDET programs
+No.	Coding question	Automation use case
+23	Sort Employee objects using Comparable and Comparator	Sorting web table records
+24	Compare two lists irrespective of their order	UI vs API response validation
+25	Store and count test execution statuses using HashMap	Automation execution reporting

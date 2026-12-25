@@ -1,0 +1,8 @@
+const table = page.getByRole('table', { name: 'Employees' });
+
+const employeeRow = table.getByRole('row').filter({
+  has: page.getByRole('cell', { name: 'EMP-102', exact: true }),
+});
+
+await expect(employeeRow).toHaveCount(1);
+await expect(employeeRow.getByRole('cell').nth(3)).toHaveText('Active');

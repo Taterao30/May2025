@@ -1,0 +1,65 @@
+Feature: SauceDemo login
+
+  Scenario: Log in with valid credentials
+    Given the user is on the SauceDemo login page
+    When the user enters username "standard_user" and password "secret_sauce"
+    And the user clicks the Login button
+    Then the user should see the "Products" page
+
+===================================================================================
+
+package stepdefinitions;
+
+import io.cucumber.java.After;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+
+import java.time.Duration;
+
+public class LoginSteps {
+
+    private WebDriver driver;
+
+    @Given("the user is on the SauceDemo login page")
+    public void openLoginPage() {
+        driver = new ChromeDriver();
+        driver.get("https://www.saucedemo.com/");
+    }
+
+    @When("the user enters username {string} and password {string}")
+    public void enterCredentials(String username, String password) {
+        driver.findElement(By.id("user-name")).sendKeys(username);
+        driver.findElement(By.id("password")).sendKeys(password);
+    }
+
+    @When("the user clicks the Login button")
+    public void clickLoginButton() {
+        driver.findElement(By.id("login-button")).click();
+    }
+
+    @Then("the user should see the {string} page")
+    public void verifyProductsPage(String expectedTitle) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement title = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.className("title"))
+        );
+
+        Assert.assertEquals(title.getText().trim(), expectedTitle,
+                "Unexpected page title after login");
+    }
+
+    @After
+    public void closeBrowser() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

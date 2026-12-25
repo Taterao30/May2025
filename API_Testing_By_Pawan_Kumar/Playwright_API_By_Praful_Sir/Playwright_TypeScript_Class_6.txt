@@ -1,0 +1,366 @@
+﻿Start OAuth2 Authentication Server
+		project Name 		: UserApisWithOAuth2
+		create database		: employeedb
+		Swagger URL		: http://localhost:8080/swagger/index.html
+		
+Start Resources Server
+		Project name		: UserApisOAuth2ResourceServer
+		Swagger URL		:http://localhost:8081/swagger/index.html
+==============================================================================
+generate / create client id, client secret id using APIs using POST Request
+	
+
+verify generate / create client id, client secret id using APIs GET Request	
+
+---------------------------------------------------------------------------------------------------------
+create Role Using APIs POST Request
+
+
+Verify created Role Using APIs GET Request
+
+---------------------------------------------------------------------------------------------------------
+create permission using APIs using POST Request
+
+verify created permission using APIs using GET Request
+
+---------------------------------------------------------------------------------------------------------
+create user using APIs using POST Request
+
+Verify created user using APIs using GET Request
+
+==============================================================================================================
+Generate access token and refresh token using APIs					************************* We use this API directly instead Executing Above APIs
+
+		grant_type
+		client_id
+		client_secret
+		username
+		password
+		scope
+
+
+==============================================================================================================
+Access Protected Employees APIs
+
+		1) create employee
+
+
+		2) get employee as per id
+
+		3) get all employee
+
+		4) update employee 
+
+		5) delete employee
+
+
+
+
+
+
+import { test, request, type APIRequestContext } from '@playwright/test';
+import { faker } from '@faker-js/faker';
+
+let clientResponseId: number | string;
+let roleId: number | string;
+
+
+let clientId: string;
+let clientSecret: string;
+let username: string;
+let password: string;
+let accessToken: string;
+let refreshToken: string;
+let apiEmployeeContext: APIRequestContext;
+let empid: number | string;
+let userId: number | string;
+
+
+test("Generate client_id and client_secret and grant_type,access token and refresh token expiry time ", async ()=>{
+
+    const clientRequestPayload = 
+    {
+            "clientId": "employee-client949444",
+            "clientSecret": "employee-secret4444",
+            "clientName": "EmployeeAPIClient1",
+            "grantTypes": "password",
+            "scopes": "read write",
+            "accessTokenValidity": 3600,
+            "refreshTokenValidity": 82600
+    }
+
+    const context = await request.newContext();
+
+    const response = await context.post('http://localhost:8080/oauth2/clients', {data : clientRequestPayload});
+
+    console.log(response.status());
+
+    const responsePayload: { id: number | string; clientId: string; clientSecret: string } = await response.json();
+
+    console.log(responsePayload);
+
+    clientResponseId = responsePayload.id;
+
+    clientId = responsePayload.clientId
+
+    clientSecret = responsePayload.clientSecret;
+
+
+});
+
+test("Verify client_id and client_secret and grant_type,access token and refresh token expiry time is created or not ", async ()=>{
+
+        const context = await request.newContext();
+
+        const response = await context.get(`http://localhost:8080/oauth2/clients/${clientResponseId}`);
+
+        console.log(response.status());
+
+        const responsePayload: unknown = await response.json();
+
+        console.log(responsePayload);
+
+});
+
+
+test.skip("Create Role", async ()=>{
+
+    const roleRequestPayload = {
+        "roleName": "Admin",
+        "description": "admin role has all access"
+        } ;
+        
+    const context = await request.newContext();
+
+    const response = await context.post('http://localhost:8080/roles', {data : roleRequestPayload});
+
+    console.log(response.status());
+
+    const responsePayload: { id: number | string } = await response.json();
+
+    roleId = responsePayload.id;
+
+    console.log(responsePayload);
+
+});
+
+test("Get_all Roles", async ()=>{
+
+    const context = await request.newContext();
+
+    const response = await context.get(`http://localhost:8080/roles`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+});
+
+test.skip("create permission ", async () =>{
+
+    const permissionRequestPayload = 
+    {
+         "permissionName": "read write",
+         "description": "User can read and write test data"
+    };
+    
+    const context = await request.newContext();
+
+    const response = await context.post(`http://localhost:8080/permissions`, {data : permissionRequestPayload});
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+
+});
+
+
+test("get all permission ", async () =>{
+    
+    const context = await request.newContext();
+
+    const response = await context.get(`http://localhost:8080/permissions`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+});
+
+test("create user", async ()=>{
+    const userRequestPayload = 
+    {
+        "username": faker.internet.username(),
+        "password": faker.internet.password(),
+        "email": faker.internet.email(),
+        "firstName": faker.person.firstName(),
+        "lastName": faker.person.lastName(),
+        "roles": [
+            "ROLE_ADMIN"
+        ]
+    }
+
+    const context = await request.newContext();
+
+    const response = await context.post('http://localhost:8080/users', {data : userRequestPayload});
+
+    const responsePayload: { username: string; id: number | string } = await response.json();
+
+    username = responsePayload.username;
+
+    password = userRequestPayload.password;
+
+    console.log(responsePayload);
+
+    userId = responsePayload.id;
+
+});
+
+
+test.skip("Assign roles to users", async ()=>{
+
+    const context = await request.newContext();
+
+    const response = await context.post(`http://localhost:8080/users/${userId}/roles/1`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+
+});
+
+test.skip('Assign Permission to role', async ()=>{
+
+    const context = await request.newContext();
+
+    const response = await context.post(`http://localhost:8080/roles/1/permissions/1`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+});
+
+test("Enable client", async ()=>{
+
+     const context = await request.newContext();
+
+    const response = await  context.put(`http://localhost:8080/oauth2/clients/${clientResponseId}/enable`);
+
+    console.log(await response.json());
+});
+
+
+//OAuth2 concept
+
+test("@Employee Generate Access Token and Refresh token", async () =>{
+
+    const context = await request.newContext();
+
+    const response = await context.post('http://localhost:8080/oauth2/token', {
+
+        form :
+        {
+            grant_type  : 'password',
+            
+            client_id  : `${clientId}`,
+
+            client_secret : `${clientSecret}`,
+
+            username : `${username}`,
+
+            password : `${password}`,
+
+            scope : 'read write'
+        }
+
+    });
+
+    const responsePayload: { accessToken: string; refreshToken: string } = await response.json();
+
+    console.log(responsePayload);
+
+    accessToken = responsePayload.accessToken;
+
+    refreshToken = responsePayload.refreshToken;
+
+});
+
+
+
+
+test("@Employee Create employee", async ()=>{
+
+
+    apiEmployeeContext = await request.newContext(
+        {
+            extraHTTPHeaders : {
+                Authorization : `Bearer ${accessToken}`
+            }
+        });
+
+    const requestPayload = 
+    {
+        "name": faker.person.firstName(),
+        "email": faker.internet.email(),
+        "department": Date.now() + faker.commerce.department(),
+        "salary": faker.number.int({min : 120000, max : 90900000}),
+        "createdAt": "2026-07-03T14:21:39.331Z"
+    };
+
+    const response = await apiEmployeeContext.post(`http://localhost:8081/employees`, {data : requestPayload});
+
+    const responsePayload: { id: number | string } = await response.json();
+
+    empid = responsePayload.id;
+
+    console.log(responsePayload);
+
+
+
+});
+
+test("@Employee Get employee", async ()=>{
+
+    const response = await apiEmployeeContext.get(`http://localhost:8081/employees/${empid}`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+
+});
+
+test("Update employee", async ()=>{
+
+    const requestPayload = 
+    {
+        "name": faker.person.firstName(),
+        "email": faker.internet.email(),
+        "department": Date.now() + faker.commerce.department(),
+        "salary": faker.number.int({min : 120000, max : 90900000}),
+        "createdAt": "2026-07-03T14:21:39.331Z"
+    }
+
+    const response = await apiEmployeeContext.put(`http://localhost:8081/employees/${empid}`,{data : requestPayload });
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+
+});
+
+test("Delete employee", async ()=>{
+
+    const response = await apiEmployeeContext.delete(`http://localhost:8081/employees/${empid}`);
+
+    console.log(response.status());
+});
+
+
+
+
+

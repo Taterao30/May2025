@@ -1,0 +1,147 @@
+1. contact-api.feature
+
+Feature: Contact API
+
+  Scenario Outline: Create and retrieve a contact with valid details
+    Given I prepare a contact with username "<username>", city "<city>", and email "<email>"
+    When I send a POST request to create the contact
+    Then the create response should have status 201
+    And the create response should contain an ID and all submitted contact fields
+    When I retrieve the contact using the created ID
+    Then the get response should have status 200
+    And the get response should contain the same ID and all submitted contact fields
+
+    Examples:
+      | username | city   | email                |
+      | suraj    | Pune   | suraj.qa@example.com |
+      | priya    | Mumbai | priya.qa@example.com |
+
+  Scenario Outline: Reject a contact with <testCase>
+    Given I prepare a contact with username "<username>", city "<city>", and email "<email>"
+    When I send a POST request to create the contact
+    Then the create response should have status 400
+    And the create response should report error "<errorCode>" for field "<field>"
+
+    Examples:
+      | testCase          | username | city   | email               | field    | errorCode     |
+      | blank username    |          | Pune   | amit.qa@example.com | username | REQUIRED      |
+      | invalid username  | amit!    | Pune   | amit.qa@example.com | username | INVALID_FORMAT |
+      | blank city        | amit     |        | amit.qa@example.com | city     | REQUIRED      |
+      | invalid city      | amit     | 123    | amit.qa@example.com | city     | INVALID_FORMAT |
+      | blank email       | amit     | Pune   |                     | email    | REQUIRED      |
+      | invalid email     | amit     | Pune   | invalid-email       | email    | INVALID_FORMAT |
+
+
+2. ContactSteps.java
+
+package definitions;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+
+import java.util.Map;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasEntry;
+import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.notNullValue;
+
+public class ContactSteps {
+
+    private Map<String, String> requestBody;
+    private Response createResponse;
+    private Response getResponse;
+    private Object contactId;
+
+    @Given("I prepare a contact with username {string}, city {string}, and email {string}")
+    public void prepareContact(String username, String city, String email) {
+        requestBody = Map.of(
+                "username", username,
+                "city", city,
+                "email", email
+        );
+    }
+
+    @When("I send a POST request to create the contact")
+    public void createContact() {
+        createResponse = apiRequest()
+                .contentType(ContentType.JSON)
+                .body(requestBody)
+                .when()
+                .post("/contacts");
+    }
+
+    @Then("the create response should have status {int}")
+    public void validateCreateStatus(int expectedStatus) {
+        createResponse.then()
+                .log().ifValidationFails()
+                .statusCode(expectedStatus);
+    }
+
+    @Then("the create response should contain an ID and all submitted contact fields")
+    public void validateCreatedContact() {
+        createResponse.then()
+                .log().ifValidationFails()
+                .body("id", notNullValue());
+
+        validateContactFields(createResponse);
+        contactId = createResponse.jsonPath().get("id");
+    }
+
+    @When("I retrieve the contact using the created ID")
+    public void retrieveContact() {
+        getResponse = apiRequest()
+                .pathParam("id", contactId)
+                .when()
+                .get("/contacts/{id}");
+    }
+
+    @Then("the get response should have status {int}")
+    public void validateGetStatus(int expectedStatus) {
+        getResponse.then()
+                .log().ifValidationFails()
+                .statusCode(expectedStatus);
+    }
+
+    @Then("the get response should contain the same ID and all submitted contact fields")
+    public void validateRetrievedContact() {
+        getResponse.then()
+                .log().ifValidationFails()
+                .body("id", equalTo(contactId));
+
+        validateContactFields(getResponse);
+    }
+
+    @Then("the create response should report error {string} for field {string}")
+    public void validateFieldError(String errorCode, String field) {
+        createResponse.then()
+                .log().ifValidationFails()
+                .body("errors", hasItem(allOf(
+                        hasEntry("field", field),
+                        hasEntry("code", errorCode)
+                )));
+    }
+
+    private void validateContactFields(Response response) {
+        response.then()
+                .log().ifValidationFails()
+                .body("username", equalTo(requestBody.get("username")))
+                .body("city", equalTo(requestBody.get("city")))
+                .body("email", equalTo(requestBody.get("email")));
+    }
+
+    private RequestSpecification apiRequest() {
+        return given()
+                .baseUri(System.getProperty("api.baseUri", "http://localhost:8080"))
+                .accept(ContentType.JSON);
+    }
+}
+
+
+

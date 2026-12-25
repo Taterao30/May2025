@@ -1,0 +1,518 @@
+﻿install Playwright
+			npm init playwright@latest
+-----------------------------------------------------------------------------------------
+API Automation Using Playwright 
+-----------------------------------------------------------------------------------------
+
+1) GET Request With Basic Authentication
+		httpCredentials means we using basic authentication  by entering username and password
+
+		const basicAuthenticationCredentials = 
+			{
+				username : 'admin',
+				password : 'admin123'
+			};
+
+
+		const apiContext = await request.newContext({httpCredentials : basicAuthenticationCredentials});
+	
+		
+		
+	import { test, request, expect } from '@playwright/test';
+
+	import mysql, { type RowDataPacket } from 'mysql2/promise';
+	test("TC Name", async ()=>{
+
+		const basicAuthenticationCredentials = 
+			{
+				username : 'admin',
+				password : 'admin123'
+			};
+
+
+		const apiContext = await request.newContext({httpCredentials : basicAuthenticationCredentials});
+	
+		const startTime = Date.now();
+
+		const response = await apiContext.get("http://localhost:9196/api/employees/1");
+	
+		const a1 = response.status();
+
+		const a2 = response.statusText();
+		
+		const endTime = Date.now();
+
+		const responseTime = endTime - startTime;
+		
+		const responsePayload: { firstName: string } = await response.json();
+		
+		const firstNameResp = responsePayload.firstName;
+
+
+		// Response Payload First Name should be equal to Database First name value
+	
+		//Connect to Backend Database using Database Automation Code
+
+		//const connection = await mysql.createConnection("Host", "port", "username", "password", "databasName");
+
+			
+		const connection = await mysql.createConnection(
+					{
+						host : 'localhost',
+						port : 3306,
+						user : 'root',
+						password : 'root',
+						database : 'tcsemployeeManagement'
+					}
+					);
+
+
+		const [rows] = await connection.execute<RowDataPacket[]>("select * from employees where id = 1");
+
+		const firstNameDb = rows[0].firstName;
+
+		expect(firstNameResp).toBe(firstNameDb);
+
+		const allHeaders = response.headers();
+
+
+	});
+
+=======================================================================================================
+How to connect to backend database using Playwright javaScript language
+
+		step 1: install mysql module
+
+				npm install mysql2
+
+		step 2: import mysql module
+
+				import mysql, { type RowDataPacket, type ResultSetHeader } from 'mysql2/promise';
+
+
+		step 3: connect to Mysql Database using createConnection() method by passing host, port, user, password, database
+	
+				const connection = await mysql.createConnection({
+							host : 'localhost',
+							port : 3306,
+							user : 'root',
+							password : 'root',
+							database : 'tcsemployeeManagement'
+
+					});
+
+		step 4: execute SQL Query using execute() method by passing SQL Query
+
+			const [rows] = await connection.execute<RowDataPacket[]>("select / update / insert/ delete / drop / truncate / alert / join / dense rank  etc..");
+
+		step 5: capture first name column values
+
+				const fname = rows[0].firstName;
+
+				const lname = rows[0].lastName;
+
+
+====================================================================================================
+
+import { test, request, expect } from '@playwright/test';
+import mysql, { type RowDataPacket, type ResultSetHeader } from 'mysql2/promise';
+
+
+test("TC Name", async () =>{
+
+	const basicAuthentication = 
+				{
+					username : 'admin',
+					password : 'admin123'
+				};
+
+
+	const apiContext = await request.newContext({httpCredentials : basicAuthentication});
+
+
+
+	const response = await apiContext.get("http://localhost:9196/api/employees/1");
+	
+	const responsePayload: { firstName: string; lastName: string; address: string } = await response.json();
+
+	const fname = responsePayload.firstName;
+	console.log(fname);
+
+	const lname = responsePayload.lastName;
+	console.log(lname);
+
+	const address = responsePayload.address;
+	console.log(address);
+
+	// Connect to MySql Database 
+	
+	const connection = await mysql.createConnection(
+		{
+			host : 'localhost',
+			port : 3306,
+			user : 'root',
+			password : 'root',
+			database : 'tcsemployeeManagement'
+		}
+	);
+
+	//Execute Select Query	
+	const [rows] = await connection.execute<RowDataPacket[]>("select * from employee where id = 1");
+
+	//capture firstname from mysql db
+
+	const fnameDb = await rows[0].firstName;
+	console.log(fnameDb);
+
+	const lnameDb = await rows[0].lastName;
+	console.log(lnameDb);
+
+	const addressDb = await rows[0].address;
+	console.log(addressDb);
+
+	expect(fname).toBe(fnameDb);
+
+	expect(lname).toBe(lnameDb);
+
+	expect(address).toBe(addressDb);
+
+})
+
+==============================================================================================================
+
+import { test, request, expect } from '@playwright/test';
+import mysql, { type RowDataPacket, type ResultSetHeader } from 'mysql2/promise';
+
+
+test("Retrieve Employee Entity", async () =>{
+
+    
+    const basicAuthentication = 
+    {
+        username : 'admin',
+        password : 'admin123'
+    };
+    
+
+    const apiContext = await request.newContext({httpCredentials : basicAuthentication});
+
+    const response = await apiContext.get("http://localhost:9196/api/employees/1" );
+
+    const responsePayload: { firstName: string; lastName: string; address: string } = await response.json();
+    console.log(responsePayload);
+    
+    const fname = responsePayload.firstName;
+    const lname = responsePayload.lastName;
+    const address = responsePayload.address;
+
+    console.log(fname);
+    console.log(lname);
+    console.log(address);
+
+
+    // Connect to Database
+
+   const connection = await mysql.createConnection({
+        host : 'localhost',
+        port : 3306,
+        user : 'root',
+        password : 'root',
+        database : 'tcsemployeeManagement'
+    });
+
+    // Execute Select Query
+    const [rows] = await connection.execute<RowDataPacket[]>("select * from employee where id = 1");
+
+    const fnameDb = rows[0].first_name;
+
+    const lnameDb = rows[0].last_name;
+
+    const addressDb = rows[0].address;
+
+
+    console.log(fnameDb);
+    console.log(lnameDb);
+    console.log(addressDb);
+    
+    expect(fname).toBe(fnameDb);
+    expect(lname).toBe(lnameDb);
+    expect(address).toBe(addressDb);
+
+});
+
+==============================================================================================================
+2) POST Request
+
+	syntax;
+			const basicAuthentication  =
+				{
+					username : 'admin',
+					password : 'admin123'
+				};
+
+		const apiContext = await request.newContext({httpCredentials : basicAuthentication});
+
+		const requestPayload = 
+				{
+					 "firstName": "Sunil",    //faker.person.firstName();
+					  "lastName": "Kadam",
+					  "address": "Pune",
+					  "mobileNumber": "909011223",
+					  "country": "India",
+					  "email": "sunil@gmail.com"
+				};
+
+		const contentTypeHeader = 
+				{
+					content-type : 'application/json'
+				}
+	
+		const response = await apiContext.post("http://localhost:9196/api/employees", { data : requestPayload , headers : contentTypeHeader });
+
+		const responsePayload: { id: number | string; firstName: string; lastName: string; city: string; country: string } = await response.json();
+
+		const id = responsePayload.id;
+
+		const fname = responsePayload.firstName;
+		const lname = responsePayload.lastName;
+		const city = responsePayload.city;
+		const country = responsePayload.country;
+
+		const connection = await mysql.createConnection({
+			host : 'localhost',
+			port : 3306,
+			user : 'root',
+			password : 'root',
+			database : 'tcsemployeeManagement'
+		})		
+	
+
+		const [rows] = await connection.execute<RowDataPacket[]>("select * from employee where id = ?", [id]);
+
+		const fnameDb = rows[0].first_name;
+		const lnameDb = rows[0].last_name;
+		const citydb  = rows[0].city;
+		const countryDb = rows[0].country;
+
+		expect(fname).toBe(fnameDb);
+		expect(lname).toBe(lnameDb);
+		expect(city).toBe(citydb);
+		expect(country).toBe(countryDb);
+
+
+==========================================================================================
+import { test, request, expect } from '@playwright/test';
+import mysql, { type RowDataPacket, type ResultSetHeader } from 'mysql2/promise';
+
+
+test("Create New Employee Entity", async () =>{
+
+    const basicAuthentication = 
+        {
+            username : 'admin',
+            password : 'admin123'
+        };
+
+    const apiContext = await request.newContext({httpCredentials : basicAuthentication});
+
+    const requestPayload = 
+    {
+        firstName: "Komal",
+        lastName: "Pandit",
+        address: "Dubai",
+        mobileNumber: "90019292",
+        country : "Dubai",
+        email: "komal@gmail.com"
+    };
+
+    const contentTypeheader = 
+    {
+        "content-type" : 'application/json'
+    };
+
+    const response = await apiContext.post("http://localhost:9196/api/employees", {data : requestPayload, headers : contentTypeheader});
+
+    const responsePayload: { id: number | string; firstName: string; lastName: string; address: string; country: string } = await response.json();
+
+    const id = responsePayload.id;
+    const fname = responsePayload.firstName;
+    const lname = responsePayload.lastName;
+    const city = responsePayload.address;
+    const country = responsePayload.country;
+
+    console.log(id);
+    console.log(fname);
+    console.log(lname);
+    console.log(city);
+    console.log(country);
+    
+    //Connect Backend database and retrieve created employee information using employee id
+
+   const connection = await mysql.createConnection({
+        host : 'localhost',
+        port : 3306,
+        user : 'root',
+        password : 'root',
+        database : 'tcsemployeeManagement'
+    });
+
+    const [rows] = await connection.execute<RowDataPacket[]>("select * from employee where id = ?", [id]);
+
+    const fnameDb = rows[0].first_name;
+    const lnameDb = rows[0].last_name;
+    const addressDb = rows[0].address;
+    const countrydb = rows[0].country;
+
+    console.log(fnameDb);
+    console.log(lnameDb);
+    console.log(addressDb);
+    console.log(countrydb);
+
+    expect(fname).toBe(fnameDb);
+    expect(lname).toBe(lnameDb);
+    expect(city).toBe(addressDb);
+    expect(country).toBe(countrydb);
+
+
+
+
+
+});
+
+=====================================================================================================
+import { test, request, expect } from '@playwright/test';
+import mysql, { type RowDataPacket, type ResultSetHeader } from 'mysql2/promise';
+
+
+test("TC Name", async () =>{
+
+
+    const startTime =Date.now();
+
+    const basicAuthentication = 
+    {
+        username : 'admin',
+        password : 'admin123'
+    };
+
+    const apiContext = await request.newContext({httpCredentials : basicAuthentication});
+
+    const response = await apiContext.delete("http://localhost:9196/api/employees/14");
+
+    const a1 = response.status();
+    console.log(a1);
+
+    const a2 = response.statusText();
+    console.log(a2);
+
+    const endTime = Date.now();
+    const responseTime = endTime - startTime;
+    console.log(responseTime);
+
+    const connection = await mysql.createConnection({
+        host : 'localhost',
+        port : 3306,
+        user : 'root',
+        password : 'root',
+        database : 'tcsemployeeManagement'
+    });
+
+    const [rows] = await connection.execute<ResultSetHeader>("delete from employee where id = ?", [14])
+    console.log(rows);
+   
+    console.log(rows.affectedRows);
+
+    expect(rows.affectedRows).toBe(0);
+
+
+
+
+});
+
+=====================================================================================================
+PUT Request
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

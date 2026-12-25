@@ -1,0 +1,12 @@
+1)suppose we have 200 test cases out of these 10 test cases how do you check the reason what what could be the reason take time search real time situaltion give step by step clean way
+
+Interview answer
+
+“If 10 out of 200 test cases fail, I first check which step failed and whether the failures have a common cause. One issue can fail several tests.”
+1. Check the results. I compare the expected and actual results at the failing step. I review the available screenshots, logs, or API responses.
+2. Group similar failures. If six tests fail at login, I investigate login first. For a workflow with dependent steps, I start with the first failure.
+3. Reproduce and confirm the cause. I repeat the failed step with the same build, environment, and test data. I check whether it’s an application defect, a test script issue, a data issue, or an environment issue. If tests pass individually but fail together, I check for shared data or test order dependencies.
+4. Report and verify. I share the reproduction steps and evidence with the right team. After the fix, I rerun the failed tests and check related features.
+Example: Six tests fail because the dashboard doesn’t appear. The logs show that the login API returned 503 — Service Unavailable. I investigate why login was unavailable. Once the service is restored, I verify login and rerun all six tests.
+
+2)

@@ -1,0 +1,249 @@
+﻿OAuth2 Flow
+	
+	- there are 4 main roles present in OAuth2
+		1) Resource Owner (user)
+					- User use client Application
+
+		2)  Client Application  (Naukri Application / PhonePay / Google Pay Application)
+					- Our application send request to Authorization server.
+
+		3) Authorization Server (Google Application / HDFC / Axis /ICICI Bank)
+					- Authentication server register / Authenticate user and issue access token and refresh token
+			
+		4) Resources Server (protected API / need Access token to access protected API)
+					- Resource Server access protected API.
+
+
+	- To use Authorization server, we have register client application in Authorization server.
+		
+e.g.
+	OAuth2 Authorization Server API
+
+client_id : test-client
+client_secret :  test-secret
+username : admin
+password : admin123
+
+
+					i) Generate access token
+								- We mention  
+											i) grant_type				-password
+											ii) client_id					- in Client_id present in API Contract documentaions
+											iii) client_secret				- client_secret is present in API contract documentations
+											iv) scope					- read write (it is an optional)
+											v) username				- authorization server username
+											vi) password				- authorization server password
+
+					ii) Generate access token
+								- We mention  
+											i) grant_type				- client_credentials
+											ii) client_id					- in Client_id present in API Contract documentaions
+											iii) client_secret				- client_secret is present in API contract documentations
+											iv) scope					- read write (it is an optional)
+											v) username				- authorization server username
+											vi) password				- authorization server password
+					
+					
+					iii) Regenerate access token using Refresh token
+											i) grant_type				- refresh_token
+											ii) client_id					- in Client_id present in API Contract documentaions
+											iii) client_secret				- client_secret is present in API contract documentations
+
+									- in header add Authorization key and bearer token as refresh token
+
+
+
+					iv) Verify access token user information 
+									- token introspection 
+										- add refresh token in body
+
+Authorization server URL
+	- http://localhost:8080
+
+==================================================================================
+Resources Server / Protected APIs
+
+	- http://localhost:8081
+
+				i) create new employees
+								- http://localhost:8081/employees
+						
+								{
+									  "id": 0,
+									  "name": "string",		
+									  "email": "string",
+									  "department": "string",
+									  "salary": 0.1,
+									  "createdAt": "2026-06-30T14:12:41.340Z"
+								}
+				
+				ii) get all employees
+								- http://localhost:8081/employees
+
+			
+				iii) get employee as per id
+								- http://localhost:8081/employees/{id}
+
+
+				iv) update employee
+								- http://localhost:8081/employees/{id}
+
+
+				iv) delete employee
+								- http://localhost:8081/employees/{id}
+
+
+				v) delete employee
+	
+
+				
+===============================================================================
+OAuth2.0 Authentication using Authorization Server and Resource (Client/Own application) Server 
+
+Generate OAuth2 access token
+
+import { test, request, type APIRequestContext } from '@playwright/test';
+import { faker } from '@faker-js/faker';
+
+let accessToken: string;
+let refreshToken: string;
+let  apiContext: APIRequestContext;
+let id: number | string;
+
+test("Generate access token", async ()=>{
+	
+	apiContext = await request.newContext();
+	
+	const response = await apiContext.post("http://localhost:8080/oauth2/token", {
+		
+	form :
+	{
+		grant_type : 'password',
+	
+		client_id : 'test-client',
+
+		client_secret : 'test-secret',
+
+		username : 'admin',
+
+		password : 'admin123'		
+	}
+	});
+
+	const responsePayload: { accessToken: string; refreshToken: string } = await response.json();
+
+	console.log(responsePayload);
+
+	accessToken = responsePayload.accessToken;
+
+	refreshToken = responsePayload.refreshToken;
+	
+
+
+});
+
+
+test("Create employee", async ()=>{
+
+	apiContext = await request.newContext({extraHTTPHeaders : {Authorization : `Bearer ${accessToken}`}});
+
+	const requestPayload = 
+	{
+		  "name": faker.person.firstName(),
+		  "email": faker.internet.email(),
+		  "department": "IT",
+		  "salary": faker.number.int({min : 90000,max : 12300000}),
+		  "createdAt": "2026-07-02T13:46:13.079Z"
+	}
+
+	const response = await apiContext.post("http://localhost:8081/employees", {data : requestPayload});
+
+	const responsePayload: { id: number | string } = await response.json();
+
+	 id = responsePayload.id
+
+	console.log(responsePayload);
+
+});
+
+
+test("Get employee as per Id", async ()=>{
+
+	const startTime = Date.now();
+
+	const response = await apiContext.get(`http://localhost:8081/employees/${id}`);
+
+	const responsePayload: unknown  = await response.json();
+
+	const a1 = response.status();
+
+	const a2 = response.statusText();
+
+	const endTime = Date.now();
+
+	const responseTime = endTime - startTime;
+
+	const allHeader = response.headers();
+
+	
+});
+
+
+test("Update Employee", async () =>{
+		
+	const requestPayload = 
+	{
+		  "name": faker.person.firstName(),
+		  "email": faker.internet.email(),
+		  "department": "string",
+		  "salary": faker.number.int({min : 100000, max : 9009900}),
+		  "createdAt": "2026-07-02T13:54:33.495Z"	
+	}
+	
+
+	const response = await apiContext.put(`http://localhost:8081/employees/${id}`, {
+
+	headers : 
+		{
+			Authorization : `Bearer ${accessToken}`
+		},
+
+	data : requestPayload
+	}
+	);
+
+	const responsePayload: unknown = await response.json();
+
+
+});
+
+
+test("Delete Employee as per Id", async ()=>{
+
+	const response = await apiContext.delete(`http://localhost:8081/employees/${id}`);
+
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

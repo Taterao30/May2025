@@ -1,0 +1,235 @@
+1)Easy json validation using body
+
+import static io.restassured.RestAssured.*;
+import static org.hamcrest.Matchers.*;
+
+Response Body:
+
+{
+  "id": 2,
+  "name": "Suraj",
+  "email": "suraj@gmail.com",
+  "active": true,
+  "salary": 50000,
+  "address": {
+    "city": "Pune",    
+    "pincode": 411001
+  },
+  "skills": ["Java", "Selenium", "RestAssured"]
+}
+==========================================================================
+import org.testng.annotations.Test;
+
+public class ResponseBodyValidation {
+
+    @Test
+    public void validateResponseBody() {
+
+        given()
+            .baseUri("https://api.example.com")
+        .when()
+            .get("/users/2")
+        .then()
+            .statusCode(200)
+            .body("id", equalTo(2))
+            .body("name", equalTo("Suraj"))
+            .body("email", equalTo("suraj@gmail.com"))
+            .body("active", equalTo(true))
+            .body("salary", equalTo(50000))
+            .body("address.city", equalTo("Pune"))
+            .body("skills", hasItem("Java"));
+    }
+}
+
+==========================================================================
+2)Complex json validation using json and TestNG assertion
+
+import io.restassured.response.Response;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import static io.restassured.RestAssured.*;
+
+public class JsonPathValidation {
+
+    @Test
+    public void validateUserDetails() {
+
+        Response response =
+            given()
+                .baseUri("https://api.example.com")
+            .when()
+                .get("/users/2");
+
+        // Extract response body fields
+        int id = response.jsonPath().getInt("id");
+
+        String name =
+            response.jsonPath().getString("name");
+
+        String email =
+            response.jsonPath().getString("email");
+
+        String city =
+            response.jsonPath().getString("address.city");
+
+        // Validate response
+        Assert.assertEquals(response.statusCode(), 200);
+        Assert.assertEquals(id, 2);
+        Assert.assertEquals(name, "Suraj");
+        Assert.assertEquals(email, "suraj@gmail.com");
+        Assert.assertEquals(city, "Pune");
+    }
+}
+
+==========================================================================
+3)Validate Arrays in the Response Body
+{
+  "skills": ["Java", "Selenium", "RestAssured"]
+}
+------------
+then()
+    .body("skills", hasItem("Java"))
+    .body("skills", hasItems("Java", "Selenium"))
+    .body("skills", hasSize(3))
+    .body("skills[0]", equalTo("Java"))
+    .body("skills", contains("Java", "Selenium", "RestAssured"));
+
+==========================================================================
+4)Complex json
+
+
+{
+  "id": 101,
+  "name": "Suraj",
+  "email": "suraj@test.com",
+  "active": true,
+  "address": {
+    "city": "Pune",
+    "state": "Maharashtra",
+    "pincode": 411001
+  },
+  "orders": [
+    {
+      "orderId": 1001,
+      "status": "DELIVERED",
+      "total": 2500,
+      "products": [
+        {
+          "productId": 1,
+          "name": "Laptop",
+          "price": 2000
+        },
+        {
+          "productId": 2,
+          "name": "Mouse",
+          "price": 500
+        }
+      ]
+    },
+    {
+      "orderId": 1002,
+      "status": "PENDING",
+      "total": 1500,
+      "products": [
+        {
+          "productId": 3,
+          "name": "Keyboard",
+          "price": 1500
+        }
+      ]
+    }
+  ]
+}
+
+---------------------------------------------------
+
+
+import static io.restassured.RestAssured.*;
+import static org.hamcrest.Matchers.*;
+
+import org.testng.annotations.Test;
+
+public class ComplexJsonTest {
+
+    @Test
+    public void validateNestedJson() {
+
+        given()
+            .baseUri("https://api.example.com")
+        .when()
+            .get("/api/users/101")
+        .then()
+            .statusCode(200)
+
+            // Validate user
+            .body("id", equalTo(101))
+            .body("name", equalTo("Suraj"))
+            .body("active", equalTo(true))
+
+            // Validate nested address
+            .body("address.city", equalTo("Pune"))
+            .body("address.pincode", equalTo(411001))
+
+            // Validate first order
+            .body("orders[0].orderId", equalTo(1001))
+            .body("orders[0].status", equalTo("DELIVERED"))
+
+            // Validate first product
+            .body("orders[0].products[0].name",
+                  equalTo("Laptop"));
+    }
+}
+==========================================================================
+Create JSON schema file
+
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["id", "name", "email", "active"],
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "active": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}
+
+-----------------------------------
+
+import org.testng.annotations.Test;
+
+import static io.restassured.RestAssured.*;
+import static io.restassured.module.jsv.JsonSchemaValidator.*;
+
+public class SchemaValidationTest {
+
+    @Test
+    public void validateUserSchema() {
+
+        given()
+            .baseUri("https://api.example.com")
+        .when()
+            .get("/api/users/101")
+        .then()
+            .statusCode(200)
+            .body(matchesJsonSchemaInClasspath(
+                "schemas/user-schema.json"
+            ));
+    }
+}
+
+
+==========================================================================
+
+

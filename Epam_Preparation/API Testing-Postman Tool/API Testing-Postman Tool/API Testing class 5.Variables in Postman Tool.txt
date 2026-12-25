@@ -1,0 +1,203 @@
+What are the different Types Variables in Postman?						VVVVVIIIIMMPPPPPPPPPPPP
+	- there are 3 types of variables in postman tool
+			1) Global Variables
+			2) Environment Variable
+			3) Collections Variables
+
+1) Global Variables
+		- Access scope of global variables in All Environments collections
+		- We can Access/get Global Variables in URL or in Request Payload by using double curly bracket by passing variables name.
+								{{VariableName}}
+
+		- We set global Variables by using pm.globals.set("VariableName", value);
+
+		- We get global variables value in Script tags by using 
+							const variableName = pm.globals.get("VariableName");
+
+
+-----------------------------------------------------------------------------------------------------------------------
+
+2) Environment Variable
+		- Access scope of Environment variables in Selected Environments Collections.
+		- We can Access/get Environment Variables in URL or in Request Payload by using double curly bracket by passing variables name.
+								{{VariableName}}		
+		- We can access Selected Environment Variables in all Collections.
+	
+		- We set Environment variable by using pm.environmet.set("VariableName", value);
+
+		- We get Environment variables value in Script tags by using 
+							const variableName = pm.environment.get("VariableName");
+
+-----------------------------------------------------------------------------------------------------------------------
+3) Collections Variable
+		- Access scope of Collections variables only in same Collections.
+		- We can Access/get Environment Variables in URL or in Request Payload by using double curly bracket by passing variables name.
+								{{VariableName}}
+
+		- We can access Collection 1 Variables another Collections.
+
+		- We set collection variables by using pm.collectionVariables.set("VariableName", value);
+
+		- We get Collections variables value in Script tags by using 
+							const variableName = pm.collectionVaribles.get("VariableName");
+
+
+===============================================================================================================
+QA Environment
+			BASE_URI = http://localhost:3000
+
+UAT Environment
+			BASE_URI = http://localhost:4000
+
+Global Variable
+			BASE_URI = http://localhost:5000
+
+Collection 1 Variables 	
+			BASE_URI = http://localhost:6000
+
+Note:
+	- if we have same Variable name present in QA Environment, UAT Environment and Global Variables then Postman tool gives priority for Selected Environment name Variables.
+
+	- if we have same Variable name present in Collection1 Variables, QA Environment, UAT Environment and Global Variables then Postman tool gives priority for Selected Environment name Variables.
+
+	- if we have same Variable name present in Collection1 Variables, and Global Variables then Postman tool gives priority for Collection Variables.
+
+------------------------------------
+Same Variables
+1st Priority :  Selected Environment
+
+2nd Priority : Collection Variables
+
+3rd Priority : Global Variables
+
+
+===============================================================================================================
+
+const responsePayload = pm.response.json();
+
+const id = responsePayload[1].id;
+const firstName = responsePayload[1].firstName;
+const email = responsePayload[1].email;
+
+
+//Set Global Variables
+pm.globals.set("ID", id);
+
+//Set first Name in Environment Variables
+pm.environment.set("FIRST_NAME", firstName);
+
+//Set Email in Collection Variables
+pm.collectionVariables.set("EMAIL", email);
+
+======================================================================
+
+//Capture global variable values
+const id = pm.globals.get("ID");
+console.log(id);
+
+//Capture Enviroment Variables
+const firstName = pm.environment.get("FIRST_NAME");
+console.log(firstName);
+
+//get collection values
+
+const country = pm.collectionVariables.get("COUNTRY");
+console.log(country);
+
+===========================================================================
+
+
+QA Environment 
+		BASE_URI	= https://api.qa.facebook.com
+
+UAT Environment 
+		BASE_URI	= https://api.uat.facebook.com
+
+
+Collection Variables
+		Client id
+		Secret Id
+		Scrope
+		Username
+		Password
+		Base Path
+
+Global Variables
+		- Version Name				/v1
+		- Version Name				/v2
+		- Version Name				/v3
+		- Version Name				/v4
+		
+		Bearer / Access token
+		Password
+		Client id
+		Secret Id
+		Scrope
+		Username
+		Password
+		Base Path
+
+==================================================================================================
+Install Node Js
+
+==================================================================================================
+Execute Collection using command line
+	- install newman plugin in locations in postman tool
+
+			npm install -g newman
+
+==================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

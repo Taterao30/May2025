@@ -1,0 +1,91 @@
+#.In playwright how to capture multiple drop down and validate?
+
+1. Select multiple options and validate them
+
+import { test, expect } from '@playwright/test';
+
+test('Validate selected skills', async ({ page }) => {
+  await page.goto('/employee'); // Assumes baseURL is configured
+
+  const skillsDropdown = page.getByLabel('Skills', { exact: true });
+
+  // Select multiple options by their HTML values
+  await skillsDropdown.selectOption(['java', 'playwright']);
+
+  // Validate that exactly these two values are selected
+  await expect(skillsDropdown).toHaveValues(['java', 'playwright']);
+
+  // Capture the visible text of the selected options
+  const selectedSkills = await skillsDropdown
+    .locator('option:checked')
+    .allTextContents();
+
+  console.log(selectedSkills); // ['Java', 'Playwright']
+});
+
+Use locator('option') to capture all available options. Use locator('option:checked') to capture only the selected options. Match the expected arrays to the order the options appear in the HTML.
+
+
+2. Select values from two separate dropdowns
+For separate single-select dropdowns, use toHaveValue() on each one.
+
+const countryDropdown = page.getByLabel('Country', { exact: true });
+const stateDropdown = page.getByLabel('State', { exact: true });
+
+await countryDropdown.selectOption({ label: 'India' });
+await expect(countryDropdown).toHaveValue('IN');
+
+await stateDropdown.selectOption({ label: 'Maharashtra' });
+await expect(stateDropdown).toHaveValue('MH');
+
+=============================================================================================================
+#.How to scroll down till the element in playwright
+
+Use locator.scrollIntoViewIfNeeded() to scroll until a specific element comes into view.
+
+const submitButton = page.getByRole('button', { name: 'Submit' });
+
+await submitButton.scrollIntoViewIfNeeded();
+await expect(submitButton).toBeInViewport();
+
+
+- scrollIntoViewIfNeeded() scrolls to the element if needed.
+- toBeInViewport() verifies that at least part of the element is on screen.
+If your goal is simply to click the button, Playwright scrolls to it automatically:
+
+await submitButton.click();
+
+===========================================================================================================
+#.Scroll down till the button of the page
+
+Use page.evaluate() to scroll to the bottom of the page:
+
+await page.evaluate(() => {
+  window.scrollTo(0, document.documentElement.scrollHeight);
+});
+
+await page.keyboard.press('Control+End');
+
+===========================================================================================================
+#.Scroll up
+
+Use window.scrollTo(0, 0) inside page.evaluate() to scroll to the top of the page.
+
+await page.evaluate(() => {
+  window.scrollTo(0, 0);
+});
+
+To simulate the Ctrl + Home shortcut on Windows:
+
+await page.keyboard.press('Control+Home');
+===========================================================================================================
+
+
+
+
+
+
+
+
+
+

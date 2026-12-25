@@ -1,0 +1,851 @@
+PLAYWRIGHT LOCATOR EXAMPLES
+Contents
+File 1 - getByMethods.spec.ts - Built-in locators
+File 2 - getByText.spec.ts - Text matching and exact matches
+File 3 - getbyTitle.spec.ts - Locate by title attribute
+File 4 - datatestid.spec.ts - Locate by test ID
+File 5 - registerlocator.spec.ts - Pick a match by position
+File 6 - locatorxpathcss.spec.ts - CSS and XPath selectors
+File 7 - locatorchain.spec.ts - Chain locators and filter with hasText
+File 8 - multipleelements.spec.ts - Find and count multiple matches
+File 9 - googlesearch.spec.ts - Locate search boxes and suggestions
+File 10 - nonselectdropdown.spec.ts - Find options in a custom dropdown
+File 11 - webtablepagination.spec.ts - Find matching rows across table pages
+File 12 - frame.spec.ts - Find elements inside iframes
+File 13 - shadowdom.spec.ts - Find elements inside Shadow DOM
+File 14 - svgelement.spec.ts - Locate SVG elements
+File 15 - psuedoele.spec.ts - Find a host element and inspect its pseudo-element
+File 16 - highlightElement.spec.ts - Highlight matched elements for debugging
+
+========================================================================
+File 1 - tests/getByMethods.spec.ts
+Built-in locators
+========================================================================
+
+import { test, expect, Locator } from '@playwright/test';
+
+test('locators test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+
+    //it will work only for input fields
+    await page.getByLabel('E-Mail Address').fill('naveen@gmail.com');
+    await page.getByLabel('Password').fill('naveen@123');
+
+    await page.waitForTimeout(5000);
+
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/register');
+
+    //text fields:
+    await page.getByPlaceholder('First Name').fill('Naveen Automation Labs');
+    await page.getByPlaceholder('Telephone').fill('878787878778');
+
+    //for images:
+    //await page.getByAltText('naveenopencart').highlight();
+    await page.getByRole('img', { name: 'naveenopencart' }).click();
+
+
+
+    await page.waitForTimeout(5000);
+});
+
+========================================================================
+File 2 - tests/getByText.spec.ts
+Text matching and exact matches
+========================================================================
+
+import { test, expect, Locator } from '@playwright/test';
+
+test('locators text test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+
+
+    let header = await page.getByText('Register Account', { exact: true }).textContent();
+    console.log(header);
+
+    let headerValue = await page.getByRole('heading', { name: 'Register Account', exact: true }).textContent();
+    console.log(headerValue);
+
+    //we will use getByText:
+    //for paragraphs, strong, span, div
+
+    await page.waitForTimeout(5000);
+});
+
+========================================================================
+File 3 - tests/getbyTitle.spec.ts
+Locate by title attribute
+========================================================================
+
+import { Browser, BrowserContext, Page, chromium, expect, firefox, selectors, test, webkit } from '@playwright/test';
+
+test('get by title locator test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/register');
+
+    //it will work only if <title> attribute is present for the element
+
+    await page.getByTitle('naveenopencart').click();
+    await page.pause();
+
+
+});
+
+========================================================================
+File 4 - tests/datatestid.spec.ts
+Locate by test ID
+========================================================================
+
+import { Browser, BrowserContext, Page, chromium, expect, firefox, selectors, test, webkit } from '@playwright/test';
+
+test('data test id locator test', async ({ page }) => {
+    // await page.goto('https://naveenautomationlabs.com/opencart/ui/data-testid-page.html');
+
+    // //data-testid="username-input"
+    // await page.getByTestId('username-input').fill('naveen automation labs');
+    // await page.getByTestId('email-input').fill('test@gmail.com');
+
+
+    //data-test-id="EMAIL"
+
+    selectors.setTestIdAttribute('id');
+    await page.goto('https://app.hubspot.com/signup-hubspot/crm?step=landing_page');
+    await page.getByTestId('FormControl1').fill('naven@hub.com');
+
+    await page.pause();
+
+
+});
+
+========================================================================
+File 5 - tests/registerlocator.spec.ts
+Pick a match by position
+========================================================================
+
+import { test, expect, Locator } from '@playwright/test';
+
+test('locators test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+
+    //await page.getByRole('textbox', { name: '* Password', exact: true }).fill('test@123');
+
+
+    // await page.getByRole('link', { name: 'Forgotten Password' }).last().click();
+    await page.getByRole('link', { name: 'Forgotten Password' }).nth(0).click();
+
+
+
+    await page.waitForTimeout(5000);
+});
+
+========================================================================
+File 6 - tests/locatorxpathcss.spec.ts
+CSS and XPath selectors
+========================================================================
+
+import { Browser, BrowserContext, Locator, Page, chromium, expect, firefox, test, webkit } from '@playwright/test';
+
+test('xpath and css test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/register');
+
+    // //create the element + action
+    // await page.locator("//input[@id='input-firstname']").fill('naveen');
+
+    // let header = await page.locator("//h1[text()='Register Account']").textContent();
+    // console.log(header);
+
+    // await page.getByRole('heading', { name: 'Register Account', level: 1 }).textContent();
+
+    // await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable.html');
+    // await page.locator("//td[text()='Joe.Root']/preceding-sibling::td/input[@type='checkbox']").click();
+
+    let firstName: Locator = page.locator('input#input-firstname123'); //no promise
+    await firstName.fill('Naveen');
+
+
+    //driver.findElement('input#input-firstname123');//http request - POST API <-- json(css) <---> server <--> browser
+    //NoSuchElementException
+
+    //await page.pause();
+
+});
+
+========================================================================
+File 7 - tests/locatorchain.spec.ts
+Chain locators and filter with hasText
+========================================================================
+
+//parent --> child --> child
+
+import { Browser, BrowserContext, Page, chromium, expect, firefox, test, webkit } from '@playwright/test';
+
+test('chain locator test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/register');
+
+    // locator('form').getByRole('textbox', { name: 'First Name' })
+    // locator('#column-right').getByRole('link', { name: 'Forgotten Password' })
+    // locator('form').getByRole('link', { name: 'Forgotten Password' })
+
+    await page
+        .locator('form')
+        .getByRole('textbox', { name: 'First Name' })
+        .fill('Naveen Automation Labs');
+
+    await page.waitForTimeout(2000);
+
+    await page
+        .locator('#column-right')
+        .getByRole('link', { name: 'Forgotten Password' })
+        .click();
+
+    await page.pause();
+
+});
+
+
+
+//td[text()='GUI']/preceding-sibling::td/input[@type='checkbox'] --xpath with xpath axes
+//td[text()='GUI']/following-sibling::td/input[@value='Delete']
+
+
+test('webtable handing test', async ({ page }) => {
+    await page.goto('https://qavbox.github.io/demo/webtable/');
+    await page
+        .locator('#table01')
+        .locator('tr')
+        .filter({ hasText: 'GUI' })
+        .getByRole('checkbox')
+        .click();
+
+    await page
+        .locator('#table01')
+        .locator('tr')
+        .filter({ hasText: 'GUI' })
+        .getByRole('button', { name: 'Delete' })
+        .click();
+
+
+    let officeName = await page.locator('#table02').locator('tr').filter({ hasText: 'Ashton Cox' }).locator('td').nth(2).innerText();
+    console.log(officeName);
+
+    let colCount = await page.locator('#table02 tr th').count();
+    console.log(colCount);
+
+    let rowCount = await page.locator('#table02 tr').count() - 1;
+    console.log(rowCount);
+
+    await page.pause();
+
+});
+
+//locator('table.ci-scorecard-table').locator('tr').filter({hasText: 'Brandon King'}).first().locator('td').nth(1).locator('span').last()
+//locator('table.ci-scorecard-table').locator('tr').filter({hasText: 'Kavem Hodge'}).first().locator('td').nth(1).locator('span').last()
+
+
+test('fetch data from webtable test', async ({ page }) => {
+    await page.goto('https://www.w3schools.com/html/html_tables.asp');
+
+    let fullData: string[] = await page.locator('table').first().locator('tr').allInnerTexts();
+    for (let e of fullData) {
+        console.log(e);
+        console.log("==================");
+    }
+
+    await page.pause();
+
+});
+
+//innertText --
+//textContext -- parent + child+ extra white space ---> text
+
+
+test('select all checkboxes in webtable test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable.html');
+
+    let checkboxes = await page.locator('table#resultTable tbody tr td').getByRole('checkbox').all();
+
+    for (let ele of checkboxes) {
+        await ele.click();
+        await page.waitForTimeout(2000);
+    }
+
+    // for (let i = 1; i < checkboxes.length; i++) {
+    //     await checkboxes[i].click();
+    //     await page.waitForTimeout(1000);
+    // }
+
+    await page.pause();
+
+});
+
+
+
+
+test('get tables data from cricinfo webtable test', async ({ page }) => {
+    await page.goto('https://www.cricinfo.com/series/the-hundred-men-s-competition-2026-1521176/trent-rockets-men-vs-birmingham-phoenix-men-22nd-match-1521252/full-scorecard');
+
+    let playerName = 'Rehan Ahmed';
+
+    let wicketTakerName = await page.locator('table.ci-scorecard-table')
+        .first().locator('tr')
+        .filter({ hasText: `${playerName}` })
+        .first()
+        .locator('td')
+        .nth(1)
+        .locator('span span').innerText();
+
+    console.log(wicketTakerName);
+
+    console.log("=================");
+
+    let playerScoreData = await page.locator('table.ci-scorecard-table')
+        .first().locator('tr')
+        .filter({ hasText: 'Will Smeed' })
+        .first()
+        .locator('td').all();
+
+    for (let ele of playerScoreData) {
+        let info = await ele.textContent();
+        console.log(info);
+    }
+
+
+    await page.pause();
+
+});
+
+========================================================================
+File 8 - tests/multipleelements.spec.ts
+Find and count multiple matches
+========================================================================
+
+import { Browser, BrowserContext, Locator, Page, chromium, expect, firefox, selectors, test, webkit } from '@playwright/test';
+
+test('get all the links test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=common/home');
+
+    //total links
+    //<a href text>
+    let allLinks: Locator[] = await page.locator('a[href]').all();
+    console.log('total links:', allLinks.length);
+
+    let totalLinks = await page.locator('a[href]').count();
+    console.log('total links: ', totalLinks);
+
+    let linksCount = await page.getByRole('link').count();
+    console.log('total links with Role:', linksCount);
+});
+
+test('fetch all the links text test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=common/home');
+
+    //total links
+    //<a href text>
+    let allLinks: Locator[] = await page.locator('a[href]').all();
+    console.log('total links:', allLinks.length); //73
+
+    for (let ele of allLinks) {
+        let text = await ele.textContent();
+        let href = await ele.getAttribute('href');
+        console.log(text, " : ", href);
+    }
+
+});
+
+
+test('fetch all the images test', async ({ page }) => {
+    await page.goto('https://www.flipkart.com/');
+
+    //total links
+    //<a href text>
+    let allImages: Locator[] = await page.locator('img').all();
+    console.log('Total images: ', allImages.length);
+
+    for (let ele of allImages) {
+        let altVal = await ele.getAttribute('alt');
+        console.log(altVal);
+    }
+});
+
+
+test('iterate links and click with break test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+
+    let allLinks: Locator[] = await page.locator('a.list-group-item').all();
+    console.log('total right panel links: ', allLinks.length); //13 --: 0 to 12
+
+    for (let ele of allLinks) {
+        await ele.highlight();
+        let linkText = await ele.textContent();
+        console.log(linkText);
+        await page.waitForTimeout(1000);
+        if (linkText === 'Recurring payments') {
+            await ele.click();
+            break;
+        }
+    }
+    await page.pause();
+
+});
+
+
+
+test('iterate all the links text test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+
+    let allPanelLinks: string[] = await page.locator('a.list-group-item').allInnerTexts();
+    console.log(allPanelLinks);
+    for (let ele of allPanelLinks) {
+        console.log(ele);
+    }
+
+});
+
+
+// robert.rodriguez614@test.com/pw123
+// page.getByRole('heading', {level: 2})
+
+
+test('get all headers test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+
+    await page.getByRole('textbox', { name: 'E-Mail Address' }).fill('robert.rodriguez614@test.com');
+    await page.getByRole('textbox', { name: 'Password' }).fill('pw123');
+    await page.getByRole('button', { name: 'Login' }).click();
+
+    await page.waitForTimeout(2000);
+
+    let allHeaders: string[] = await page.getByRole('heading', { level: 2 }).allInnerTexts();
+    console.log('total headers: ', allHeaders.length);
+    console.log(allHeaders);
+});
+
+
+
+//<div login>
+//  <a myLogin>
+
+//textContext() -- text of the element + text of the child element as well --> login myLogin
+//innerText() -- text
+
+========================================================================
+File 9 - tests/googlesearch.spec.ts
+Locate search boxes and suggestions
+========================================================================
+
+import { Browser, BrowserContext, Page, chromium, expect, firefox, test, webkit } from '@playwright/test';
+
+test('google search test', async ({ page }) => {
+    await page.goto('https://www.google.com/');
+
+    await page.getByRole('combobox', { name: 'Search' }).fill('Naveen Automation Labs');
+
+    //await page.getByText('naveen automation labs course').click();
+
+    //locator('div.wM6W7d span').filter({hasText: 'training'})
+
+    await page.pause();
+
+});
+
+
+test('amazon search test', async ({ page }) => {
+    await page.goto('https://www.amazon.in/');
+
+    await page.getByRole('searchbox', { name: 'Search Amazon.in' }).fill('MacBook Pro');
+    await page.locator('div.left-pane-results-container').getByText('macbook pro cover', { exact: true }).click();
+
+    await page.pause();
+
+});
+
+========================================================================
+File 10 - tests/nonselectdropdown.spec.ts
+Find options in a custom dropdown
+========================================================================
+
+import { Browser, BrowserContext, Page, chromium, expect, firefox, test, webkit } from '@playwright/test';
+
+test('non select based drop down test', async ({ page }) => {
+    await page.goto('https://www.jqueryscript.net/demo/Drop-Down-Combo-Tree/');
+
+    await page.locator('#justAnInputBox').click();
+    await page.waitForTimeout(2000);
+
+    // await page
+    //     .locator('span.comboTreeItemTitle')
+    //     .filter({ hasText: 'choice 6 2 3' })
+    //     .first()
+    //     .click();
+
+    //tc01: multi selection
+    // await selectChoice(page, ['choice 5', 'choice 4', 'choice 6 2 2', 'choice 7']);
+
+    //tc_02: single selection
+    await selectChoice(page, ['choice 5']);
+
+    //tc_03: all selection
+
+    await page.pause();
+
+});
+
+
+
+async function selectChoice(page: Page, choices: string[]): Promise<void> {
+
+    for (let ch of choices) {
+        await page.locator('span.comboTreeItemTitle')
+            .filter({ hasText: `${ch}` })
+            .first()
+            .click();
+    }
+
+}
+
+========================================================================
+File 11 - tests/webtablepagination.spec.ts
+Find matching rows across table pages
+========================================================================
+
+import { Browser, BrowserContext, Page, chromium, expect, firefox, test, webkit } from '@playwright/test';
+
+//01: single selection: username is found on the 1st page, on any page, on the last page, user is not found at all
+//02: multiple selection: usernames are found on the 1st page, on any page, on the last page, users are not found at all
+
+
+test('Webtable with pagination with single selection test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable-pagination.html');
+
+    while (true) {
+
+        let isUserPresent = await page.locator(`td:has-text("cameron_ray")`).first().isVisible();
+        if (isUserPresent) {
+            //user is found on the 1st page itself..
+            await page.locator('table#dataTable tr').filter({ hasText: 'cameron_ray' }).first().getByRole('checkbox').check();
+            break;
+        }
+        else {
+            //username is not present on the 1st page, pagination logic:
+            //click on the next icon:
+            let nextEle = page.getByRole('button', { name: '›' });
+            await nextEle.click();
+            await page.waitForTimeout(1500);
+
+            let isNextEleDisabled = await nextEle.isDisabled();
+            if (isNextEleDisabled) {
+                console.log('pagination is over...username is not found...');
+                break;
+            }
+        }
+
+
+    }
+    //await page.pause();
+
+});
+
+
+
+test('Webtable with pagination with multiple selection test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/ui/webtable-pagination.html');
+
+    while (true) {
+
+        let allUserChecks =
+            await page.locator('table#dataTable tr').filter({ hasText: 'john_doe' }).getByRole('checkbox').all();
+
+        if (allUserChecks.length > 0) {
+            //select all the checkboxes:
+            for (let ele of allUserChecks) {
+                await ele.check();
+            }
+        }
+        //go the next page, click on next icon:
+        let nextEle = page.getByRole('button', { name: '›' });
+
+        let isNextEleDisabled = await nextEle.isDisabled();
+        if (isNextEleDisabled) {
+            console.log('pagination is over...');
+            break;
+        }
+        await page.waitForTimeout(2000);
+        await nextEle.click();
+    }
+    await page.pause();
+
+});
+
+========================================================================
+File 12 - tests/frame.spec.ts
+Find elements inside iframes
+========================================================================
+
+import { Browser, BrowserContext, Frame, Page, chromium, expect, firefox, test, webkit } from '@playwright/test';
+
+test('Iframe element test', async ({ page }) => {
+
+    await page.goto('https://www.formsite.com/templates/registration-form-templates/vehicle-registration-form/');
+
+    await page.getByTitle('Vehicle-Registration-Forms-and-Examples').click();
+
+    //Iframe DOM will be loaded....
+
+    let iFrameLocator = page.frameLocator('#frame-one748593425'); //capture the iframe
+    await iFrameLocator.getByRole('textbox', { name: 'Proposal title' }).fill('Automation Testing');
+    await iFrameLocator.getByRole('textbox', { name: 'Location' }).fill('Delhi');
+
+
+    let header = await page.getByRole('heading', { name: 'Vehicle Registration Form', level: 3 }).innerText();
+    console.log(header);
+
+    await page.pause();
+
+});
+
+
+test('frame test', async ({ page }) => {
+
+    await page.goto('https://www.londonfreelance.org/courses/frames/index.html');
+
+    let header = await page.frameLocator('[name="main"]').getByRole('heading', { level: 2 }).innerText();
+    console.log(header);
+
+    let footer = await page.frameLocator('[name="bot"]').getByRole('heading', { level: 2 }).innerText();
+    console.log(footer);
+
+    await page.pause();
+
+});
+
+
+test('total frames count test', async ({ page }) => {
+
+    await page.goto('https://www.londonfreelance.org/courses/frames/index.html');
+
+    let allFrames: Frame[] = page.frames();
+    let frameCount = allFrames.length;
+    console.log('total number of frames: ', frameCount); //9
+
+    for (let ele of allFrames) {
+        let frameName = ele.name();
+        let frameURL = ele.url();
+        console.log(frameName, ' : ', frameURL);
+    }
+
+    // let frameCount = await page.locator('//frame').count();
+    // console.log(frameCount);
+
+    await page.pause();
+
+});
+
+
+test('nested Iframe test', async ({ page }) => {
+
+    await page.goto('https://www.dezlearn.com/nested-iframes-example/');
+
+    let parentFrame = page.frameLocator('#parent_iframe');
+    let childFrame = parentFrame.frameLocator('#iframe1');
+
+    await childFrame.getByRole('button', { name: 'Click Here' }).click();
+    let mesg = await childFrame.locator('#processing').innerText();
+    console.log(mesg);
+
+    console.log('-----------------');
+    await parentFrame.getByRole('button', { name: 'Click Here' }).click();
+    let outerMesg = await parentFrame.locator('#processing').innerText();
+    console.log(outerMesg);
+
+    console.log('-----------------');
+
+    let mainHeader = await page.getByRole('heading', { name: 'Nested iFrames Example', level: 2 }).innerText();
+    console.log(mainHeader);
+
+    // await page
+    //     .frameLocator('#parent_iframe')
+    //     .frameLocator('#iframe1')
+    //     .getByRole('button', { name: 'Click Here' })
+    //     .click();
+
+
+    await page.pause();
+
+});
+
+========================================================================
+File 13 - tests/shadowdom.spec.ts
+Find elements inside Shadow DOM
+========================================================================
+
+Note: For a button inside an open shadow root, use the commented
+getByRole example. XPath cannot pierce shadow roots.
+
+import { test, expect, Locator } from '@playwright/test';
+
+
+//Browser ---> Page ---> elements
+//--> shadow DOM --> elements --> click, fill
+//Auto piercing
+
+
+test('shadow dom element test', async ({ page }) => {
+
+    //await page.setViewportSize({ width: 1800, height: 1080 });
+
+    await page.goto('https://naveenautomationlabs.com/opencart/ui/shadow-dom.html');
+
+    //button in shadow DOM:
+    //await page.getByRole('button', { name: 'Click Me' }).click();
+    await page.locator('//button[@id="shadow-btn"]').click();
+
+    //input textbox in shadow DOM:
+    await page.getByRole('textbox', { name: 'Username' }).fill('Naveen Automation Labs');
+    await page.getByRole('button', { name: 'Submit' }).click();
+
+    //level 1 ---> level 2 ---> element
+    page.getByRole('textbox', { name: 'Type inside nested shadow...' }).fill('I love PW');
+
+    //l1 --> l2 -- l3 -- element
+    page.getByRole('button', { name: 'Deep Click' }).click();
+
+    //closed shadow dom element:
+    // page.locator('#closed-input').fill('hey its closed....');
+
+    await page.pause();
+
+
+});
+
+========================================================================
+File 14 - tests/svgelement.spec.ts
+Locate SVG elements
+========================================================================
+
+//SVG: Scalable Vector Graphics
+
+//xpath
+//1. normal xpath will not be used
+//2. special xpath using local-name() or name()
+//css:
+//1. regular css selectors
+
+
+//normal xpath: //svg[@fill='none'] -- wont work
+
+//special xpath: //*[local-name()='svg' and @fill='none']
+
+//css: svg[fill='none'] -- will work
+
+import { test, expect, Locator } from '@playwright/test';
+
+//Browser ---> Page ---> elements
+//--> shadow DOM --> elements --> click, fill
+//Auto piercing
+
+
+test('SVG element test', async ({ page }) => {
+
+    await page.goto('https://www.flipkart.com/');
+
+    await page.getByPlaceholder('Search for Products, Brands and More').first().fill('MacBook Pro');
+
+    //click on search icon using css:
+    // await page
+    //     .getByRole('button', { name: 'Search for Products, Brands and More' })
+    //     .locator('svg[fill="none"]')
+    //     .click();
+
+    //click on search icon using special xpath:
+    await page
+        .getByRole('button', { name: 'Search for Products, Brands and More' }).first()
+        .locator('//*[local-name()="svg"]')
+        .click();
+
+    await page.pause();
+
+
+});
+
+
+
+
+test('SVG graph element test', async ({ page }) => {
+
+    await page.goto('https://petdiseasealerts.org/forecast-map');
+
+    await page.waitForTimeout(5000);
+
+    //let frame = page.frameLocator('//iframe[contains(@id,"map-instance")]');
+
+    let frame = page.frameLocator('iframe[id*="map-instance"]');
+    let allRegions = await frame.locator('g.region').all();
+
+    console.log('total number of regions in USA: ', allRegions.length);
+
+    for (let ele of allRegions) {
+        await ele.hover({ force: true });
+        let stateId = await ele.getAttribute('id');
+        console.log(stateId);
+        await page.waitForTimeout(500);
+    }
+
+});
+
+========================================================================
+File 15 - tests/psuedoele.spec.ts
+Find a host element and inspect its pseudo-element
+========================================================================
+
+import { test, expect, Locator } from '@playwright/test';
+
+
+test('Psuedo Element test', async ({ page }) => {
+
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/register');
+
+    //window.getComputedStyle(document.querySelector('label[for="input-firstname"]'), '::before').getPropertyValue('content')
+
+    //run JS code with Playwright:
+
+    let content = await page.evaluate(() => {
+        return window.getComputedStyle(document.querySelector('label[for="input-firstname"]')!, '::before').getPropertyValue('content');
+    });
+
+    console.log(content); //"*"
+
+    let color = await page.evaluate(() => {
+        return window.getComputedStyle(document.querySelector('label[for="input-firstname"]')!, '::before').getPropertyValue('color');
+    });
+
+    console.log(color);
+
+    let title = await page.evaluate(() => {
+        alert('you are on the register page....');
+        return document.title;
+    });
+
+    console.log(title);
+
+    await page.pause();
+
+
+});
+
+========================================================================
+File 16 - tests/highlightElement.spec.ts
+Highlight matched elements for debugging
+========================================================================
+
+import { test, expect, Locator } from '@playwright/test';
+
+test('locators test', async ({ page }) => {
+    await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/login');
+
+    await page.getByRole('heading', { name: 'Returning Customer', exact: true }).highlight();
+    await page.getByRole('textbox', { name: 'E-Mail Address', exact: true }).highlight();
+    await page.getByRole('link', { name: 'Forgotten Password', exact: true }).first().highlight();
+
+    //can be used for the demo purpose
+    //debug purpose
+
+    await page.waitForTimeout(15000);
+});

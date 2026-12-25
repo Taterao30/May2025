@@ -1,0 +1,215 @@
+const body = {
+  users: [
+    { id: 1, name: "Suraj", role: "QA", active: true, age: 30 },
+    { id: 2, name: "Amit", role: "Developer", active: true, age: 25 },
+    { id: 3, name: "Neha", role: "QA", active: false, age: 28 },
+    { id: 4, name: "Sagar", role: "QA", active: true, age: 24 }
+  ]
+};
+
+1. Extract all user IDs from the response.
+
+const ids = body.users.map(user => user.id);
+
+console.log(ids); // [1, 2, 3, 4]
+
+2.Extract all user names.
+
+const names = body.users.map(user => user.name);
+
+console.log(names); // ["Suraj", "Amit", "Neha", "Sagar"]
+
+3. Fetch all active users.
+
+Use filter() to select matching records.
+
+const activeUsers = body.users.filter(user => user.active);
+
+console.log(activeUsers);
+// [
+//   { id: 1, name: "Suraj", role: "QA", active: true, age: 30 },
+//   { id: 2, name: "Amit", role: "Developer", active: true, age: 25 },
+//   { id: 4, name: "Sagar", role: "QA", active: true, age: 24 }
+// ]
+
+4. Extract only the names of active QA users.
+First select the records, then extract their names.
+
+const names = body.users
+  .filter(user => user.active && user.role === "QA")
+  .map(user => user.name);
+
+console.log(names); // ["Suraj", "Sagar"]
+
+OR
+//4. Extract only the names of active QA users.
+
+const result=body.users.filter(user=>user.role==='QA');
+console.log(result);
+const result2=result.map(user=>user.name);
+console.log(result2);
+=============================================================================
+
+5. Fetch users aged 25 or above.
+
+const ids = body.users
+  .filter(user => user.age >= 25)
+  .map(user => user.id);
+
+console.log(ids); // [1, 2, 3]
+=============================================================================
+6. Return only id and name from each user.
+Use map() to create a smaller object.
+
+const users = body.users.map(user => ({
+  id: user.id,
+  name: user.name
+}));
+
+console.log(users);
+// [
+//   { id: 1, name: "Suraj" },
+//   { id: 2, name: "Amit" },
+//   { id: 3, name: "Neha" },
+//   { id: 4, name: "Sagar" }
+// ]
+
+The parentheses in => ({ ... }) allow the arrow function to return an object directly.
+==================================================================================
+
+7. Find records with missing or blank email addresses.
+
+const users = [
+  { id: 1, email: "suraj@test.com" },
+  { id: 2, email: "" },
+  { id: 3, email: null },
+  { id: 4 }
+];
+
+const invalidIds = users
+  .filter(user =>
+    typeof user.email !== "string" || user.email.trim() === ""
+  )
+  .map(user => user.id);
+
+console.log(invalidIds); // [2, 3, 4]
+
+Condition	Meaning
+typeof user.email !== "string"	Is the email value something other than a string?
+user.email.trim() === ""	Is the email empty after removing spaces from both ends?
+
+"   ".trim() === ""  // true
+"".trim() === ""     // true
+
+==================================================================================
+8. Find duplicate IDs in the API response.
+
+const users = [
+  { id: 1, name: "Suraj" },
+  { id: 2, name: "Amit" },
+  { id: 1, name: "Suraj" },
+  { id: 2, name: "Amit" }
+];
+
+const ids = users.map(user => user.id);
+
+const duplicateIds = ids.filter(
+  (id, index) => ids.indexOf(id) !== index
+);
+
+console.log([...new Set(duplicateIds)]); // [1, 2]
+
+==================================================================================
+9. Extract a nested field from the response.
+
+const users = [
+  { id: 1, address: { city: "Pune" } },
+  { id: 2, address: { city: "Mumbai" } },
+  { id: 3, address: { city: "Pune" } }
+];
+
+const puneUserIds = users
+  .filter(user => user.address?.city === "Pune")
+  .map(user => user.id);
+
+console.log(puneUserIds); // [1, 3]
+
+User	user.address.city	user.address?.city
+ID 1	"Pune"	"Pune"
+ID 2	Error	undefined
+ID 3	Error	undefined
+
+?. prevents an error if address is missing or null.
+
+
+==================================================================================
+10. Validate that the response contains the expected IDs in Playwright.
+
+const response = await request.get("/users");
+expect(response.status()).toBe(200);
+
+const body = await response.json();
+
+const actualIds = body.users.map(user => user.id);
+
+// Check exact IDs, allowing any order
+expect([...actualIds].sort((a, b) => a - b))
+  .toEqual([1, 2, 3, 4]);
+
+{
+  "users": [
+    { "id": 3, "name": "Neha" },
+    { "id": 1, "name": "Suraj" },
+    { "id": 4, "name": "Sagar" },
+    { "id": 2, "name": "Amit" }
+  ]
+}
+==================================================================================
+11. Validate that an endpoint returns only active users.
+
+const response = await request.get("/users?active=true");
+expect(response.status()).toBe(200);
+
+const body = await response.json();
+
+const invalidUsers = body.users.filter(
+  user => user.active !== true
+);
+
+expect(invalidUsers).toEqual([]);
+
+If records are expected, also check:
+
+expect(body.users.length).toBeGreaterThan(0);
+
+Otherwise, an empty response would also pass the “no invalid users” check.
+==================================================================================
+12. Get IDs of created employees for cleanup.
+
+const createdEmployees = [
+  { id: 101, name: "Employee1" },
+  { id: 102, name: "Employee2" }
+];
+
+const ids = createdEmployees.map(employee => employee.id);
+
+for (const id of ids) {
+  const response = await request.delete(`/employees/${id}`);
+  expect(response.status()).toBe(204);
+}
+
+Interview requirement	Method
+Get all IDs, names, or emails	map()
+Get active, failed, or matching records	filter()
+Get names of matching users	filter().map()
+Return selected fields as objects	map()
+Find records that violate a condition	filter()
+
+
+
+
+
+
+
+
+

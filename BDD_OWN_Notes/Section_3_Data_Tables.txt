@@ -1,0 +1,54 @@
+Example: Login using a DataTable
+
+
+Feature: User login
+
+  Scenario: Login with valid credentials
+    Given the user is on the login page
+    When the user logs in with the following credentials
+      | username | Admin    |
+      | password | admin123 |
+    Then the login result should be "success"
+
+
+Step definition:
+
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.When;
+
+import java.util.Map;
+
+@When("the user logs in with the following credentials")
+public void loginWithCredentials(DataTable dataTable) {
+
+    // Convert the two-column table into key-value pairs
+    Map<String, String> credentials =
+            dataTable.asMap(String.class, String.class);
+
+    String username = credentials.get("username");
+    String password = credentials.get("password");
+
+    loginPage.login(username, password);
+}
+How the values are read:
+
+
+credentials.get("username"); // Admin
+credentials.get("password"); // admin123
+
+===============================================================================
+
+Feature: User registration
+
+  Scenario: Register a user with valid details
+    Given the user is on the registration page
+    When the user registers with the following details
+      | firstName | Suraj             |
+      | lastName  | Gaikwad           |
+      | email     | suraj@example.com |
+      | password  | Test@123          |
+      | city      | Pune              |
+    Then the user should see a registration success message
+
+
+

@@ -1,0 +1,30 @@
+keystore.path=LMSCertAndKey.jks
+keystore.password=YOUR_JKS_PASSWORD
+
+
+import io.restassured.config.RestAssuredConfig;
+import io.restassured.config.SSLConfig;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
+
+public class CertificateSetup {
+
+    public static RestAssuredConfig certSetUp() throws IOException {
+        Properties prop = new Properties();
+
+        try (FileInputStream file = new FileInputStream("config.properties")) {
+            prop.load(file);
+        }
+
+        String keyStorePath = prop.getProperty("keystore.path");
+        String keyStorePassword = prop.getProperty("keystore.password");
+
+        SSLConfig sslConfig = SSLConfig.sslConfig()
+                .keystoreType("JKS")
+                .keyStore(keyStorePath, keyStorePassword);
+
+        return RestAssuredConfig.config().sslConfig(sslConfig);
+    }
+}

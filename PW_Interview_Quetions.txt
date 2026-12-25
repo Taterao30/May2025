@@ -1,0 +1,26 @@
+1. What is Playwright, and what are its key features?
+2. How is Playwright different from Selenium and other automation frameworks?
+3. Which programming languages are supported by Playwright?
+4. Does Playwright require WebDriver to communicate with browsers?
+5. Explain the architecture of Playwright.
+6. What are the major differences between Playwright and Puppeteer?
+7. What is a Browser Context in Playwright, and why is it important?
+8. How do you install and configure Playwright in a Node.js project?
+9. How can you execute multiple Playwright tests in parallel?
+10. What is the Page Object Model (POM), and how do you implement it in Playwright?
+11. How does Playwright manage asynchronous operations using async and await?
+12. How can you integrate Playwright tests with CI/CD tools?
+13. What common challenges have you encountered while working with Playwright, and how did you resolve them?
+14. How do you automate date pickers using Playwright?
+15. What debugging techniques and tools are available in Playwright?
+16. How do you manage cookies, local storage, and session data in Playwright?
+17. What are the best practices for creating maintainable and efficient Playwright test scripts?
+18. How do you handle waiting for elements and conditions in Playwright?
+19. What types of locators and selectors are available in Playwright?
+20. How can you retrieve and validate the CSS properties of a web element?
+21. Explain the complete process of creating a Playwright automation project from scratch.
+22. How do you perform cross-browser testing using Playwright?
+23. What are the most common Playwright errors, and how do you troubleshoot them?
+24. How can you authenticate once and reuse the login session across multiple test cases?
+25. What are fixtures in Playwright, and how do you create custom fixtures?
+26. How do you configure a Playwright project using TypeScript?

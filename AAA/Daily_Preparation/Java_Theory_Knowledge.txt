@@ -1,0 +1,98 @@
+1)Comparable and comparator interface in java
+
+
+What is the difference between Comparable and Comparator in Java?
+
+Comparable and Comparator are interfaces used to sort objects in Java. Comparable is used to define the natural sorting order of objects by overriding the compareTo() method within the class itself.
+
+Comparator is used to define custom sorting logic using the compare() method. It allows us to implement multiple sorting strategies without modifying the origina	l class.
+
+For example, we can use Comparable to sort employees by their ID by default and Comparator to sort employees by name, salary or other attributes based on business requirements.
+
+Easy trick to remember:
+- Comparable: I compare myself with another object.
+- Comparator: I compare two different objects.
+
+=========================================================================
+
+2)What is the difference between == and equals() in Java?
+
+
+
+
+The == operator compares actual values for primitive data types and object references for non-primitive data types. The equals() method is used to compare the logical equality of objects. In the String class, the equals() method is overridden to compare the actual content of Strings rather than their references.
+
+
+=========================================================================
+
+3)Iterator and ListIterator in java
+
+Iterator and ListIterator are interfaces used to traverse collection elements. Iterator supports only forward traversal and allows reading and removing elements. ListIterator supports both forward and backward traversal and provides additional operations such as adding, updating, removing elements and accessing element indices. However, ListIterator is applicable only to List implementations such as ArrayList and LinkedList.
+
+example 1:
+
+import java.util.*;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        List<String> list = new ArrayList<>();
+
+        list.add("Java");
+        list.add("Selenium");
+        list.add("Playwright");
+
+        ListIterator<String> it = list.listIterator();
+
+        System.out.println("Forward direction:");
+
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+
+        System.out.println("Backward direction:");
+
+        while (it.hasPrevious()) {
+            System.out.println(it.previous());
+        }
+    }
+}
+
+===========================================================================
+
+example 2:
+
+import java.util.*;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        List<String> list = new ArrayList<>();
+
+        list.add("Java");
+        list.add("Selenium");
+        list.add("Playwright");
+
+        ListIterator<String> it = list.listIterator();
+
+        System.out.println("Forward direction:");
+
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+
+        System.out.println("Backward direction:");
+
+        while (it.hasPrevious()) {
+            System.out.println(it.previous());
+        }
+    }
+}
+===========================================================================
+
+
+
+
+

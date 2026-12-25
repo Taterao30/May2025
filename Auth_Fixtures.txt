@@ -1,0 +1,40 @@
+import { test as base, expect, type Page } from '@playwright/test';
+
+// Define the custom fixture type
+type AuthFixtures = {
+  authenticatedPage: Page;
+};
+
+// Create the custom fixture
+export const test = base.extend<AuthFixtures>({
+  authenticatedPage: async ({ page }, use) => {
+    const username = process.env.APP_USERNAME;
+    const password = process.env.APP_PASSWORD;
+
+    if (!username || !password) {
+      throw new Error('APP_USERNAME and APP_PASSWORD are required');
+    }
+
+    // SETUP: Log in before the test
+    await page.goto('/login');
+
+    await page.getByRole('textbox', { name: 'Username' })
+      .fill(username);
+
+    await page.getByRole('textbox', { name: 'Password' })
+      .fill(password);
+
+    await page.getByRole('button', { name: 'Login' }).click();
+
+    // Confirm successful authentication
+    await expect(page).toHaveURL(/dashboard/);
+
+    // Provide the authenticated page to the test
+    await use(page);
+
+    // TEARDOWN: Runs after the test.
+    // Playwright automatically closes the built-in page/context.
+  },
+});
+
+export { expect };

@@ -1,0 +1,42 @@
+1)How to validate single header
+
+To validate a single response header, use headers['header-name'].
+
+let headers = response.headers();
+
+expect(headers['content-type']).toContain('application/json');
+
+===========================================================================
+
+2)For exact header match we can use 
+
+For an exact match, use toBe().
+
+expect(headers['cache-control']).toBe('no-store');
+
+===========================================================================
+
+3)How to validate multiple headers
+
+import { test, expect } from '@playwright/test';
+
+test('validate multiple response headers', async ({ request }) => {
+  const response = await request.get('/employees');
+  const headers = response.headers();
+
+  expect(response.status()).toBe(200);
+
+  expect(headers).toMatchObject({
+    'content-type': expect.stringContaining('application/json'),
+    'cache-control': 'no-store',
+    'x-request-id': expect.stringMatching(/\S/),
+  });
+});
+
+===========================================================================
+4)How to test miltiple headers
+
+let headers = response.headers();
+
+expect(headers['content-type']).toContain('application/json');
+expect(headers['cache-control']).toBe('no-store');

@@ -1,0 +1,1189 @@
+1)Reverse number:
+
+package Tutorial3;
+
+public class ReverseNumber {
+	public static void main(String[] args) {
+		int num=12345;
+		int rem, rev=0;
+		int temp=num;
+		
+		while(temp!=0)
+		{
+			rem=temp%10;
+			
+			rev=rev*10+rem;
+			
+			temp=temp/10;
+			
+		}
+		System.out.println(rev);
+		
+		
+		
+	}
+
+}
+==========================================================================================
+2)Armstrong number
+
+package Tutorial3;
+
+public class ArmstrongNmber {
+
+	public static void main(String[] args) {
+		int num = 153;
+		int temp1 = num;
+		int leng = 0;
+		int rem = 0;
+
+		while (temp1 != 0) {
+			rem = temp1 % 10;
+			temp1 = temp1 / 10;
+			leng = leng + 1;
+		}
+		// System.out.println(leng);
+		int temp2 = num;
+		int sum = 0;
+		while (temp2 != 0) {
+			rem = temp2 % 10;
+			temp2 = temp2 / 10;
+			// System.out.print(rem);
+			int mul = 1;
+
+			for (int i = 1; i <= leng; i++) {
+				mul = mul * rem;
+
+			}
+			sum = sum + mul;
+
+		}
+		if (sum == num) {
+			System.out.println(num + " is armstrong");
+		} else {
+			System.out.println(num + " is not armstrong");
+		}
+
+	}
+}
+============================================================================================
+3)Swapping number without third variable
+
+
+package Tutorial3;
+
+public class SwappingNumberWithoutThirdVariable {
+	public static void main(String[] args) {
+		int a=10;
+		int b=20;
+		
+		a=a+b;
+		b=a-b;
+		System.out.println("a value is "+b);
+		
+		a=a-b;
+		System.out.println("b value is "+a);
+		
+		
+	}
+
+}
+
+============================================================================================
+4)Check prime number
+package Tutorial3;
+
+public class CheckPrimeNumber {
+	
+	public static void main(String[] args) {
+		int num=7;
+		
+		boolean b=false;
+		
+		for(int i=2;i<num;i++)
+		{
+			if(num%i==0)
+			{
+				b=true;
+			}
+		}
+		if(b==false)
+		{
+			System.out.println(num+" is prime prime");
+		}
+		else
+		{
+			System.out.println(num+" is not prime number");
+		}
+	}
+
+}
+================================================================================================
+5)Print all prime number
+
+package Tutorial3;
+
+public class PrintAllPrimeNumber {
+
+	public static void main(String[] args) {
+		
+	for(int no=2;no<=100;no++)
+	{
+		boolean b=false;
+		//int count=0;
+		
+		for(int i=2;i<no;i++)
+		{
+			if(no%i==0)
+			{
+				b=true;
+				break;
+				
+			}
+		}
+		if(b==false)
+		{
+			System.out.print(no+" ");
+		}
+		
+	}
+		
+	}
+
+}
+======================================================================================================
+6)Sum of all prime number
+
+package Tutorial3;
+
+public class PrintSumOfAllPrimeNumber {
+	static int sum=0;
+
+	public static void main(String[] args) {
+		
+	for(int no=2;no<=100;no++)
+	{
+		boolean b=false;
+		//int count=0;
+		
+		for(int i=2;i<no;i++)
+		{
+			if(no%i==0)
+			{
+				b=true;
+				break;
+				
+			}
+		}
+		if(b==false)
+		{
+			sum=sum+no;
+		}
+		
+	}
+	System.out.println(sum);
+		
+	}
+
+}
+===================================================================================================
+7)Bubble sorting program
+
+package Tutorial3;
+
+public class BubbleSorting {
+
+	public void sortBubble(int[] arr) {
+		for (int pass = 0; pass < arr.length - 1; pass++) {
+			int temp = 0;
+			for (int i = 0; i < arr.length - 1; i++) {
+				if (arr[i] > arr[i + 1]) {
+					temp = arr[i];
+					arr[i] = arr[i + 1];
+					arr[i + 1] = temp;
+				}
+
+			}
+		}
+		System.out.print("Bubble sorting array are: ");
+		for (int i = 0; i < arr.length; i++) {
+			System.out.print(arr[i] + " ");
+		}
+	}
+
+	public static void main(String[] args) {
+
+		int arr[] = { 30, 10, 20, 50, 40 };
+		BubbleSorting obj = new BubbleSorting();
+		obj.sortBubble(arr);
+
+	}
+
+}
+==============================================================================================
+8)Factorial number
+package Tutorial3;
+
+public class FactorialNumber {
+
+	public static void main(String[] args) {
+		int fact = 1;
+
+		int no = 5;
+
+		for (int i = 1; i <= no; i++) {
+			fact = fact * i;
+
+		}
+		System.out.println(fact);
+
+	}
+
+}
+=============================================================================================
+9)Factorial number using recursaion
+
+package Tutorial3;
+
+public class FactorialNumberUSingRecursion {
+	static int fact = 1;
+
+	public static void main(String[] args) {
+		int num = 5;
+		fact(num);
+		System.out.println(fact);
+
+	}
+
+	public static void fact(int num) {
+		if (num >= 1) {
+			fact = fact * num;
+
+			fact(num - 1);
+		}
+	}
+}
+
+
+=============================================================================================
+10)Fibonacci series
+
+package Tutorial3;
+
+public class FibannaciSeries {
+	public static void main(String[] args) {
+		int a=0;
+		int b=1;
+		
+		for(int i=0;i<10;i++)
+		{
+			int c=a+b;
+			System.out.println(c);
+			a=b;
+			b=c;
+		}
+	}
+
+}
+=========================================================================================
+11)Fibanacci series using recurion function
+
+package Tutorial3;
+
+public class FibonacciSeriesUsingRecursion {
+
+	static int a = 0;
+	static int b = 1;
+	static int c;
+
+	public static void main(String[] args) {
+		int num = 10;
+		fib(num);
+
+	}
+
+	public static void fib(int num) {
+		if (num > 0) {
+			c = a + b;
+			System.out.println(c);
+
+			a = b;
+			b = c;
+
+			fib(num - 1);
+		}
+
+	}
+
+}
+=========================================================================================
+12)Find max array value
+
+package Tutorial3;
+
+public class FindMaximumNumberFromArray {
+	
+	public static void main(String[] args)
+	{
+		int arr[]= {30,10,20,80,50};
+		
+		int max=arr[0];
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			if(max<arr[i])
+			{
+				max=arr[i];
+			}
+		}
+		System.out.println(max);
+		
+		
+		
+		
+		
+	}
+
+}
+=========================================================================================
+13)Find min array value
+
+
+package Tutorial3;
+
+public class FindMinNumFromArray {
+	public static void main(String[] args)
+	{
+		int arr[]= {20,40,10,30,80,};
+		
+		int min=arr[0];
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			if(min>arr[i])
+			{
+				min=arr[i];
+			}
+		}
+		System.out.println(min);
+		
+		
+	}
+
+}
+======================================================================================
+14)Find max value from array
+
+package Tutorial3;
+
+public class FindSecMaxNum 
+{
+	public static void main(String[] args)
+	{
+		int arr[]= {20,30,50,10,80,90};
+		int max=arr[0];
+		
+		int secMax=0;
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			if(max<arr[i])
+			{
+				secMax=max;//30
+				
+				max=arr[i];//50
+			}
+			
+			else if(secMax<arr[i])//20
+			{
+				secMax=arr[i];//20
+				
+				
+			}
+			
+		}
+		System.out.println(max);
+		System.out.println(secMax);
+		
+		
+		
+		
+		
+		
+	}
+
+}
+=================================================================================================
+VVVVVVVVVVVVVVVVVVVVIMP-String programs
+-------------------------------------------------------------------------------------------------
+
+15)Count Vowels and consonents
+
+package Tutorial3;
+
+public class CountVowelsAndConsonants {
+    public static void main(String[] args) {
+        String str = "Taterao Gaikwad";
+        str = str.toLowerCase();
+       // System.out.println(str);
+
+        int vowels = 0;
+        int consonants = 0;
+
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+
+            if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                vowels++;
+            } else if (ch >= 'a' && ch <= 'z') {
+                consonants++;
+            }
+        }
+
+        System.out.println("Total vowels: " + vowels);
+        System.out.println("Total consonants: " + consonants);
+    }
+}
+=========================================================================================================
+16)Count total number of words
+
+package Tutorial3;
+
+public class CountWords {
+	public static void main(String[] args) {
+		String str="Taterao QA Automation Engineer in CGS";
+		boolean b=true;
+		
+		int count=0;
+		
+		for(int i=0;i<str.length();i++)
+		{
+			if(str.charAt(i)==' ')
+			{
+				b=true;
+			}
+			else if(b==true)
+			{
+				b=false;
+				count++;
+			}
+		}
+		System.out.println(count);
+	}
+
+}
+============================================================================================================
+17)Maximum occurance of character
+
+package Tutorial3;
+
+public class MaxOccuranceOfCharacter {
+
+	public static void main(String[] args) {
+		String str = "abbcccddddder";
+		//str = str.replaceAll("\\s", "");
+		//System.out.println(str);
+
+		int[] arr = new int[126];
+
+		for (int i = 0; i < str.length(); i++) {
+
+			arr[str.charAt(i)] = arr[str.charAt(i)] + 1;
+
+		}
+
+		int count = -1;
+
+		char c = ' ';
+
+		for (int j = 0; j < str.length(); j++) {
+			if (count < arr[str.charAt(j)]) {
+				count++;
+				c = str.charAt(j);
+			}
+		}
+		System.out.println("Maximum occurance of chracter is " + c);
+
+	}
+
+}
+=====================================================================================================
+18)Minimum occurance of character
+package Tutorial3;
+
+public class MinOccuranceOfCharacter {
+	
+	
+	public static void main(String[] args) {
+		String str="aaabbccdddeffff";
+		
+		int arr[]=new int[126];
+		
+		for(int i=0;i<str.length();i++)
+		{
+			arr[str.charAt(i)]=arr[str.charAt(i)]+1;
+		}
+		
+		int min=str.length();
+		char c=' ';
+		
+		
+		for(int i=0;i<str.length();i++)
+		{
+		   if(min>arr[str.charAt(i)])
+		   {
+			   min=arr[str.charAt(i)];
+			   c=str.charAt(i);
+		   }
+		}
+		System.out.println("Min occurance of character is  '"+c+"'");
+	}
+
+}
+==========================================================================================================
+19)Print duplicate characters withoud map
+package Tutorial3;
+
+public class PrintDuplicateCharacterFromTheString {
+
+	public static void main(String[] args) {
+		String str = "aaabbccdddeffff";
+
+		int[] arr = new int[126];
+
+		for (int i = 0; i < str.length(); i++) {
+			arr[str.charAt(i)] = arr[str.charAt(i)] + 1;
+
+		}
+
+		for (int i = 0; i < arr.length; i++) {
+			if (arr[i] > 1) {
+				System.out.println((char) i + " Max occurance of character is " + arr[i] + " time");
+			}
+		}
+	}
+
+}
+================================================================================================================
+20)Print occurance of character using map 
+
+package Tutorial3;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class OccuranceOfCharacters {
+	public static void main(String[] args) {
+		String str = "aabbccddeee";
+		str = str.replaceAll("\\s", "");
+		Map<Character, Integer> map = new HashMap<Character, Integer>();
+		for (int i = 0; i < str.length(); i++)
+		{
+			if (map.containsKey(str.charAt(i)))
+			{
+				map.put(str.charAt(i), map.get(str.charAt(i)) + 1);
+			}
+			else
+			{
+				map.put(str.charAt(i), 1);
+			}
+
+		}
+		System.out.println(map);
+	}
+
+}
+================================================================================================================
+21)Print occurance of words
+
+package Tutorial3;
+
+import java.util.Map;
+import java.util.TreeMap;
+
+public class OccuranceOfWords {
+	public static void main(String[] args) {
+		String a = "The";
+		String b = "The Mother";
+		String c = a + " " + b;
+		String[]d=c.split(" ");
+		
+
+		Map<String, Integer> map = new TreeMap<String, Integer>();
+		
+		for(int i=0;i<d.length;i++)
+		{
+			if(map.containsKey(d[i]))
+			{
+				map.put(d[i], map.get(d[i])+1);
+			}
+			else
+			{
+				map.put(d[i], 1);
+			}
+		}
+		System.out.println(map);
+
+	}
+
+}
+===================================================================================================
+22)Print first duplicate character from the string
+
+package Tutorial3;
+
+public class PrintFirstDuplicateCharacter
+{
+	public static void main(String[] args) {
+		String str="analogy";
+		int[]arr=new int[126];
+		
+		for(int i=0;i<str.length();i++)
+		{
+			arr[str.charAt(i)]=arr[str.charAt(i)]+1;
+		}
+		
+		for(int j=0;j<str.length();j++)
+		{
+			if(arr[str.charAt(j)]==1)
+			{
+				System.out.println(str.charAt(j));
+				break;
+			}
+		}
+	}
+	
+
+}
+=================================================================================================
+23)check array element is present or not
+
+package Tutorial3;
+
+public class CheckElementPresentOrNot {
+	public static void main(String[] args) {
+		int arr[] = { 30, 10, 40, 50 };
+		int element = 20;
+		boolean b = false;
+
+		for (int i = 0; i < arr.length; i++) {
+			if (arr[i] == element) {
+				System.out.println(arr[i]);
+				b = true;
+			}
+		}
+		if (b == false) {
+			System.out.println("Element is not present");
+
+		}
+
+	}
+
+}
+=================================================================================================
+24)String reverse Program
+
+package Tutorial3;
+
+public class StringReverseProgram {
+	public static void main(String[] args) {
+		String str="Taterao";
+		String rev="";
+		
+		for(int i=str.length()-1;i>=0;i--)
+		{
+			rev=rev+str.charAt(i);
+		}
+		System.out.println(rev);
+	}
+
+}
+================================================================================================
+25)String palindrome
+
+package Tutorial3;
+
+public class ArmostringNumber {
+	public static void main(String[] args) {
+		String str="madam";
+		
+		String rev="";
+		
+		for(int i=str.length()-1;i>=0;i--)
+		{
+			rev=rev+str.charAt(i);
+		}
+		
+		if(str.equals(rev))
+		{
+			System.out.println(str+" is palindrome");
+		}
+		else
+		{
+			System.out.println(str+" is not palindrome");
+		}
+	}
+
+}
+==============================================================================================
+26)check given number is odd or even
+
+package Tutorial3;
+
+public class CheckGivenNumberISOddOrEven {
+	
+	public static void main(String[] args) {
+		int no=13;
+		
+		if(no%2==1)
+		{
+			System.out.println(no+ " is odd");
+			
+		}
+		else
+		{
+			System.out.println(no+" is even");
+		}
+	}
+
+}
+===========================================================================================
+27)Print even number
+package Tutorial3;
+
+public class PrintEvenNumber {
+	
+	public static void main(String[] args) {
+		for(int i=0;i<20;i=i+2)
+		{
+			System.out.println(i);
+		}
+	}
+
+}
+=========================================================================================
+28)Print odd number
+package Tutorial3;
+
+public class PrintOddNumber {
+	public static void main(String[] args) {
+		for(int i=1;i<=10;i++)
+		{
+			if(i%2==1)
+			{
+				System.out.println(i);
+			}
+		}
+	}
+
+}
+========================================================================================
+29)Count the upper case and lowercase character from the string
+
+package Tutorial3;
+
+public class FindUpperCaseAndLowerCaseCharacter {
+	public static void main(String[] args) {
+	
+	String str="Taterao Gaikwad QA Automation Engineer";
+	int lowerCase=0;
+	int upperCase=0;
+	for(int i=0;i<str.length();i++)
+	{
+		char ch=str.charAt(i);
+		
+		
+		if(ch>=65&&ch<=90)
+		{
+			lowerCase++;
+			
+		}
+		else 
+		{
+			upperCase++;	
+		}
+		
+		
+	}
+	System.out.println(lowerCase);
+	System.out.println(upperCase);
+	
+	
+
+}
+}
+============================================================================
+30)Sort the number  from the string
+package Tutorial3;
+
+public class SortNumberFromString {
+	public static void main(String[] args) {
+		String str="Taterao123";
+		
+		String str1=str.replaceAll("[^0-9]", "");
+		
+		System.out.println(str1);
+	}
+
+}
+===========================================================================
+31)Sort the character from the string
+
+package Tutorial3;
+
+public class SortNumberFromTheString {
+	public static void main(String[] args) {
+		String str="Taterao123";
+		
+		str=str.replaceAll("[0-9]", "");
+		System.out.println(str);
+	}
+
+}
+=========================================================================
+32)Sort character from the string using toCharArray() method
+
+package Tutorial3;
+
+public class SortCharacterUsingToCharArrayMethod
+{
+	public static void main(String[] args)
+	{
+		String a="Taterao123";
+		
+		char[] arr=a.toCharArray();
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			if(Character.isAlphabetic(arr[i]))
+			{
+				System.out.print(arr[i]);
+				
+			}
+		}
+		
+	}
+
+}
+============================================================================
+33)Separate character,Digit and Special character from the string
+
+package Tutorial3;
+
+public class SeparateCharacterDigitSpecialCharacter {
+	
+	public static void main(String[] args) {
+		
+		String str="Tatetrao123@#";
+		char[] arr=str.toCharArray();
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			if(Character.isDigit(arr[i]))
+			{
+				System.out.println("Int value are "+arr[i]);
+			}
+			else if(Character.isAlphabetic(arr[i]))
+			{
+				System.out.println("Alphabetic values are "+arr[i]);
+			}
+			else
+			{
+				System.out.println("Special characters are "+arr[i]);
+			}
+		}
+	}
+	
+
+}
+=========================================================================
+34)Count occranceOfOneCharacter from the string
+
+package Tutorial3;
+
+public class OccuranceOfSingleCharacterFromTheString {
+	
+	public static void main(String[] args) {
+		
+		String s="java";
+//		int a= s.length();
+//		int b=s.replace("a", "").length();
+//		int c=a-b;
+//		System.out.println(c);
+		
+		//Second approcah
+		 int count=0;
+		
+		for(int i=0;i<=s.length()-1;i++)
+		{
+			if(s.charAt(i)=='a')
+			{
+				count++;
+			}
+		}
+		System.out.println(count);
+		
+	}
+
+}
+========================================================================
+35)Count total palindrome string
+
+package Tutorial3;
+
+public class CountTotalPalindrome {
+    public static void main(String[] args) {
+        String[] str = { "madam", "aisha", "bab" };
+        int count = 0; // Move count outside the loop
+        for (int i = 0; i < str.length; i++)
+        {
+            String str1 = str[i];
+            String rev = ""; // Reset rev for each string
+            for (int j = str1.length() - 1; j >= 0; j--)
+            {
+                rev = rev + str1.charAt(j);
+            }
+            if (rev.equals(str1)) {
+                count++;
+            }
+        }
+        System.out.println(count);
+    }
+}
+========================================================================
+36)output should be Taterao Ram Gaikwad to Gaikwad Ram Taterao 
+
+package Tutorial3;
+
+public class PrintStringInReverseFormate {
+	
+	public static void main(String[] args) {
+		String str="Taterao Ram Gaikwad";
+		
+		String[] str1=str.split(" ");
+		
+		for(int i=str1.length-1;i>=0;i--)
+		{
+			System.out.print(str1[i]+" ");
+			
+		}
+	}
+
+}
+========================================================================
+37)output should be Taterao Automation Engineer to Taterao noitamotuA Engineer  
+
+package Tutorial3;
+
+public class ReverseSpecificWord {
+    
+    public static void main(String[] args) {
+        String str = "Taterao Automation Engineer";
+        
+        String[] str1 = str.split(" ");
+        
+        for (int i = 0; i < str1.length; i++) {
+            
+            if (str1[i].equals("Automation"))
+            {
+                String str2 = str1[i];
+                String rev = "";
+                for (int j = str2.length() - 1; j >= 0; j--)
+                {
+                    rev = rev + str2.charAt(j);
+                }
+                System.out.print(rev + " ");
+               }
+             else
+            {
+                System.out.print(str1[i] + " ");
+            }
+            
+        }
+    }
+}
+============================================================================================
+38) find first duplicate character from the string-VIMP(Amdocs)
+
+package Tutorial5;
+
+public class Char1 {
+		 
+	    public static void main(String[] args) {
+	        String str = "pooja";
+	        boolean isFound = false;
+	        for(int i=0; i<str.length(); i++) {
+	            for(int j=i+1; j<str.length(); j++) {
+	                if(str.charAt(i)==str.charAt(j)) {
+	                    System.out.println(str.charAt(i)+" is the first character that occurs");
+	                    isFound = true;
+	                    break;
+	                }
+	            }
+	            if(isFound) {
+	                break;
+	            }
+	        }
+	    }
+	 
+	}
+=========================================================================
+39)Find second min number
+
+package Tutorial5;
+
+public class secondSmallest {
+    
+    public static void main(String[] args) {
+        int arr[] = {10, 40, 20, 30, 50};
+        int min = arr[0];
+        int secMin = Integer.MAX_VALUE; // Initialize secMin to a large value
+        
+        for (int i = 0; i < arr.length; i++) {
+            if (min > arr[i]) {
+                secMin = min;
+                min = arr[i];
+            } else if (min < arr[i] && secMin > arr[i]) {
+                secMin = arr[i];
+            }
+        }
+        
+        System.out.println("Minimum: " + min);
+        System.out.println("Second Minimum: " + secMin);
+    }
+}
+=================================================================================
+40)How to generate output "aabbbcccc" with the input "a2b3c4"
+package Tutorial8;
+
+public class Demo1 {
+	
+	public static void main(String[] args) {
+		String str="a2b3c4";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			if(Character.isAlphabetic(str.charAt(i)))
+			{
+				System.out.print(str.charAt(i));
+			}
+			else 
+			{
+				int a=Character.getNumericValue(str.charAt(i));
+				
+				for(int j=1;j<a;j++)
+				{
+					System.out.print(str.charAt(i-1));
+				}
+			}
+		}
+	}
+
+}
+======================================================================
+41)print unique character as per alphabetical order
+
+package Tutorial8;
+
+import java.util.LinkedHashSet;
+
+public class Demo3 {
+	public static void main(String[] args) {
+		String str="aazzbbccddffeoooo";
+		
+		int arr[]=new int[126];
+		
+		LinkedHashSet<Character>hs=new LinkedHashSet<Character>();
+		for(int i=0;i<str.length();i++)
+		{
+			arr[str.charAt(i)]=arr[str.charAt(i)]+1;
+			hs.add(str.charAt(i));
+				
+		}
+	
+		
+		for(char c:hs)
+		{
+			if(c>0)
+			{
+				System.out.print(c);
+			}
+		}
+		
+		
+		
+	}
+
+}
+
+========================================================================
+Data Driven Framework
+------------------------------------------------------------------------
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+
+public class ReadExcel {
+    private XSSFWorkbook workbook;
+
+    public ReadExcel(String filePath) throws IOException {
+        File file = new File(filePath);
+        FileInputStream fis = new FileInputStream(file);
+        workbook = new XSSFWorkbook(fis);
+    }
+
+    public int getTotalNumOfRows(int sheetIndex) {
+        XSSFSheet sheet = workbook.getSheetAt(sheetIndex);
+        return sheet.getLastRowNum() + 1;
+    }
+
+    public int getTotalCellCount(int sheetIndex) {
+        XSSFSheet sheet = workbook.getSheetAt(sheetIndex);
+        return sheet.getRow(0).getLastCellNum();
+    }
+
+    public String getSpecificSheetData(int sheetIndex, int row, int cell) {
+        XSSFSheet sheet = workbook.getSheetAt(sheetIndex);
+        return sheet.getRow(row).getCell(cell).getStringCellValue();
+    }
+
+    public Object[][] getAllSheetData(int sheetIndex) {
+        int rows = getTotalNumOfRows(sheetIndex);
+        int cells = getTotalCellCount(sheetIndex);
+
+        Object[][] data = new Object[rows][cells];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cells; j++) {
+                data[i][j] = getSpecificSheetData(sheetIndex, i, j);
+            }
+        }
+        return data;
+    }
+}
+----------------------------------------------------------------------------------
+public class Guru99Practice {
+    @Test(dataProvider = "Data")
+    public void regData(String fname, String lname, String phone, String email) {
+        // Selenium code
+    }
+
+    @DataProvider(name = "Data")
+    public Object[][] getData() throws IOException {
+        ReadExcel obj = new ReadExcel("FilePath location");
+        return obj.getAllSheetData(0);
+    }
+}
+===================================================================================
+
+
+
+
+
+
+

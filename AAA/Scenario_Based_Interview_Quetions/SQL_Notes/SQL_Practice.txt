@@ -1,0 +1,206 @@
+CREATE DATABASE SDET_TrainingDB;
+
+
+USE SDET_TrainingDB;
+
+CREATE TABLE Departments (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(50) NOT NULL UNIQUE
+);
+
+INSERT INTO Departments VALUES
+(10, 'QA'),
+(20, 'Development'),
+(30, 'HR'),
+(40, 'Finance'),
+(50, 'Support');
+
+
+
+SELECT * FROM Departments;
+
+
+CREATE TABLE Employees (
+    EmployeeID INT IDENTITY(1,1) PRIMARY KEY,
+    EmployeeName NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(120) NOT NULL UNIQUE,
+    DepartmentID INT,
+    ManagerID INT,
+    Salary DECIMAL(10,2) NOT NULL CHECK (Salary > 0),
+    City NVARCHAR(50),
+    JoiningDate DATE NOT NULL,
+    Status VARCHAR(10) NOT NULL DEFAULT 'Active',
+
+    FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID),
+
+    FOREIGN KEY (ManagerID)
+        REFERENCES Employees(EmployeeID)
+);
+
+INSERT INTO Employees
+(EmployeeName, Email, DepartmentID, ManagerID,
+ Salary, City, JoiningDate, Status)
+VALUES
+('Suraj','suraj@example.test',10,NULL,120000,'Mumbai','2022-01-10','Active'),
+('Amit','amit@example.test',20,NULL,150000,'Pune','2021-04-15','Active'),
+('Priya','priya@example.test',10,1,90000,'Pune','2023-06-01','Active'),
+('Neha','neha@example.test',10,1,90000,'Mumbai','2024-02-20','Active'),
+('Rahul','rahul@example.test',20,2,110000,'Bangalore','2022-08-11','Active'),
+('Sneha','sneha@example.test',30,NULL,70000,'Mumbai','2024-05-12','Inactive'),
+('Vikram','vikram@example.test',40,NULL,110000,'Pune','2023-09-18','Active'),
+('Arjun','arjun@example.test',NULL,2,60000,NULL,'2025-01-05','Active'),
+('Zoya','zoya@example.test',20,2,150000,'Mumbai','2021-11-25','Active'),
+('Meera','meera@example.test',30,6,70000,'Pune','2025-03-09','Inactive');
+
+
+SELECT * FROM Employees
+ORDER BY EmployeeID;
+
+
+CREATE TABLE Projects (
+    ProjectID INT PRIMARY KEY,
+    ProjectName NVARCHAR(100) NOT NULL UNIQUE,
+    Budget DECIMAL(12,2) NOT NULL CHECK (Budget >= 0)
+);
+
+
+INSERT INTO Projects VALUES
+(101, 'Banking Platform', 1000000),
+(102, 'Insurance Portal', 800000),
+(103, 'Retail Payments', 650000),
+(104, 'Internal HR System', 250000);
+
+
+SELECT * FROM Projects
+ORDER BY ProjectID;
+
+
+CREATE TABLE EmployeeProjects (
+    EmployeeID INT NOT NULL,
+    ProjectID INT NOT NULL,
+    AssignedDate DATE NOT NULL,
+
+    PRIMARY KEY (EmployeeID, ProjectID),
+
+    FOREIGN KEY (EmployeeID)
+        REFERENCES Employees(EmployeeID),
+
+    FOREIGN KEY (ProjectID)
+        REFERENCES Projects(ProjectID)
+);
+
+
+INSERT INTO EmployeeProjects VALUES
+(1, 101, '2025-01-01'),
+(1, 102, '2025-02-01'),
+(2, 101, '2025-01-01'),
+(3, 101, '2025-01-15'),
+(4, 102, '2025-02-01'),
+(5, 103, '2025-03-01'),
+(7, 103, '2025-03-01'),
+(9, 101, '2025-01-05');
+
+
+SELECT * FROM EmployeeProjects;
+
+
+SELECT COUNT(*) FROM Departments;
+
+SELECT COUNT(*) FROM Employees;
+
+SELECT COUNT(*) FROM Projects;
+
+SELECT COUNT(*) FROM EmployeeProjects;
+
+
+
+SELECT * FROM Employees;
+
+SELECT EmployeeName, Salary
+FROM Employees;
+
+SELECT * FROM Employees
+WHERE EmployeeID = 1;
+
+SELECT EmployeeName, Salary
+FROM Employees
+WHERE Salary > 100000;
+
+SELECT EmployeeName AS Name,
+       Salary AS MonthlySalary
+FROM Employees;
+
+
+SELECT EmployeeName, Status
+FROM Employees
+WHERE NOT Status = 'Active';
+
+SELECT EmployeeName, City
+FROM Employees
+WHERE City IN ('Mumbai', 'Pune');
+
+SELECT * FROM Employees
+WHERE EmployeeName LIKE 'S%';
+
+SELECT * FROM Employees
+WHERE EmployeeName LIKE '____';
+
+SELECT * FROM Employees
+WHERE EmployeeName LIKE '_r%';
+
+SELECT EmployeeName
+FROM Employees
+WHERE EmployeeName NOT LIKE 'S%';
+
+SELECT EmployeeName, City
+FROM Employees
+WHERE City  IS NULL;
+
+
+SELECT EmployeeName, City
+FROM Employees
+WHERE City IS NOT NULL;
+
+
+SELECT EmployeeName, Salary,
+       Salary * 12 AS AnnualSalary
+FROM Employees;
+
+
+SELECT EmployeeName, Salary,
+       Salary * 1.10 AS NewSalary
+FROM Employees;
+
+select * from Employees
+where status='active'
+
+select EmployeeName, Status from Employees
+where status='active'
+
+select salary from Employees
+where salary between 70000 and 110000
+
+select *from Employees
+Where EmployeeName like 'S%'
+
+
+
+select *from Employees
+where Salary !=90000
+
+select *from Employees
+Where EmployeeName like '%_____'
+
+select*from Employees
+where ManagerID IS NULL
+
+SELECT * FROM Employees
+WHERE City IN ('Mumbai', 'Pune', 'Bangalore');
+
+
+
+
+
+
+

@@ -1,0 +1,39 @@
+file upload
+		http://postman-echo.com/post
+		request header			Content-Type		multipart/form-data
+		file location
+-------------------------------------------------------------------------------------------------------------------------------------------
+https://postman-echo.com/basic-auth
+		username	postman
+		password	password
+-------------------------------------------------------------------------------------------------------------------------------------------
+digest authorization
+			https://postman-echo.com/digest-auth
+		
+		username 	postman
+		password	password
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+swagger url
+		http://localhost:9191/swagger-ui/index.html
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+https://api.fake-rest.refine.dev/posts/1
+
+https://api.fake-rest.refine.dev/users/1
+
+https://jsonplaceholder.typicode.com/posts/1
+
+https://jsonplaceholder.typicode.com/comments/1
+
+https://fakestoreapi.com/products/1
+
+https://fakestoreapi.com/carts/1
+
+https://fakestoreapi.com/users/1
+
+https://reqres.in/api/unknown/2
+
+https://api.instantwebtools.net/v1/airlines/1
+
+https://api.escuelajs.co/api/v1/products/23

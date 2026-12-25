@@ -1,0 +1,45 @@
+	
+Details of the Interview:
+
+Description:
+Please use this zoom link to join the interview call: https://avalara.zoom.us/j/2463961679?pwd=M0FHYURLZGR3MUZjZ0tpZjdPK011QT09
+
+Job Duties: 
+
+Be a key participant in creating a Quality First, Zero Defects culture. Promote Shift Left testing 
+
+Define and implement test automation strategy including roadmap, tools, and frameworks for the Scrum team 
+
+Design and develop scalable UI automation frameworks using Playwright for web applications 
+
+Implement and help the team embrace best automation practices to maintain quality 
+
+Work closely with Scrum team members to clarify requirements, ensure testability and automation potential, and provide feedback on design 
+
+Troubleshoot, diagnose, and identify failing systems through the use of instrumentation and software 
+
+Build and enhance CI/CD pipelines integrating Playwright-based automation suites 
+
+Mentor/Coach junior QA team members  
+
+Qualifications: 
+
+Bachelor's degree in Computer Science or related field required 
+
+7+ years of test development and/or software engineering experience, preferably on SaaS applications 
+
+4+ years of experience in test automation, framework design, and maintenance 
+
+Hands-on experience with Playwright for UI automation (JavaScript/TypeScript preferred) 
+
+3+ years of experience in API/Web Services Test Automation Development 
+
+Strong in any one programming language such as Java/C#/JavaScript/TypeScript 
+
+Experience with modern test automation tools and frameworks (Playwright, Selenium, Cypress, etc.) 
+
+Experience with test methodologies and software engineering best practices 
+
+Experience with Continuous Integration tools (Jenkins/Hudson, etc.) 
+
+Proven problem-solving and critical-thinking skills 

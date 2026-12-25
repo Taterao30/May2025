@@ -1,0 +1,56 @@
+SELENIUM JAVA - 5 WAYS TO ACTIVATE A LOGIN BUTTON OR FORM
+=======================================================
+
+Common setup
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
+// In your test, open the login page and fill in the credentials.
+WebElement loginButton = driver.findElement(By.id("loginButton"));
+
+Run each example independently. Replace the sample IDs with the IDs on your page.
+
+1. WebElement.click()
+
+loginButton.click();
+
+Use this for a standard click on the button.
+
+2. WebElement.submit()
+
+WebElement loginForm = driver.findElement(By.id("loginForm"));
+loginForm.submit();
+
+Use this to submit the HTML form directly.
+
+3. Actions.click()
+
+new Actions(driver)
+        .click(loginButton)
+        .perform();
+
+Use this when the click is part of a mouse action sequence.
+
+4. Actions.sendKeys(Keys.ENTER)
+
+WebElement passwordField = driver.findElement(By.id("password"));
+passwordField.click(); // Focus the password field
+
+new Actions(driver)
+        .sendKeys(Keys.ENTER)
+        .perform();
+
+Use this to test keyboard submission when the form supports pressing Enter.
+Keys.ENTER is a constant passed to sendKeys().
+
+5. JavaScript click with JavascriptExecutor
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("arguments[0].click();", loginButton);
+
+arguments[0] is the button passed to the script. A JavaScript click can
+bypass pointer checks, such as whether an overlay covers the button.

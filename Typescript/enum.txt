@@ -1,0 +1,25 @@
+An enum in TypeScript defines a group of named constants. It makes related values easier to read and use.
+
+enum TestStatus {
+    PASS = "PASS",
+    FAIL = "FAIL",
+    SKIP = "SKIP"
+}
+
+let result: TestStatus = TestStatus.PASS;
+
+console.log(result); // PASS
+
+Explanation:
+- TestStatus is the enum name.
+- PASS, FAIL, and SKIP are its members.
+- Access a member using EnumName.MemberName.
+Numeric enum: Without assigned values, numbering starts from 0.
+
+enum Priority {
+    LOW,     // 0
+    MEDIUM,  // 1
+    HIGH     // 2
+}
+
+console.log(Priority.HIGH); // 2

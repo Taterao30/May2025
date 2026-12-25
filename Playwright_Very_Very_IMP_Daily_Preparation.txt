@@ -1,0 +1,763 @@
+1)What is a Callback Function in JavaScript?
+A callback function is a function that is passed as an argument to another function
+and which is executed when that function calls it.
+
+example:
+
+function greet(name, callback) {
+    console.log("Hello " + name);
+    callback();
+}
+
+function sayBye() {
+    console.log("Goodbye!");
+}
+
+greet("Rahul", sayBye);
+
+output:
+Hello Rahul
+Goodbye!
+
+Explanation:
+1. greet() is the main function.
+2. sayBye() is the callback function.
+3. We pass sayBye as an argument to greet().
+4. Inside greet(), callback() executes sayBye().
+
+2. Real-Time Example in Playwright
+
+page.on('dialog', async (dialog) => {
+    console.log(dialog.message());
+    await dialog.accept();
+});
+
+Explanation:
+- page.on() registers an event listener.
+- async (dialog) => { ... } is the callback function.
+- When a JavaScript alert appears, Playwright executes the callback.
+- The callback accepts the alert.
+
+=====================================================================================================
+2)What is Callback Hell in JavaScript?
+
+Callback Hell occurs when multiple callback functions are nested inside each other,
+making the code difficult to read, maintain, and debug.
+
+Remember:
+- Callback: A function passed to another function.
+- Callback Hell: Multiple deeply nested callbacks.
+- Solution: Promises and async/await.
+
+
+=====================================================================================================
+3)What is the promise in javascript?
+
+A Promise is a JavaScript object used to handle asynchronous operations.
+ It represents the eventual success or failure of an operation.
+ A Promise has three states: Pending, Fulfilled (Resolved), and Rejected.
+
+Three States
+1. Pending: The operation is still in progress.
+2. Fulfilled: The operation completed successfully using resolve().
+3. Rejected: The operation failed using reject().
+
+example:
+
+const promise = new Promise((resolve, reject) => {
+    let success = true;
+
+    if (success) {
+        resolve("Success");
+    } else {
+        reject("Failed");
+    }
+});
+
+promise
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+
+OR
+
+const myPromise = new Promise((resolve, reject) => {
+    // Asynchronous operation
+    // If successful, call 'resolve' with the result
+    // If an error occurs, call 'reject' with the error
+});
+
+myPromise
+    .then(result => {
+        // Handle the fulfilled promise
+    })
+    .catch(error => {
+        // Handle the rejected promise
+    });
+
+OR
+
+const randomNumberPromise = new Promise((resolve, reject) => {
+
+    // async operation:
+    setTimeout(() => {
+        const randomValue = Math.random();
+
+        if (randomValue > 0.5) {
+            resolve(randomValue);
+        } else {
+            reject(new Error("value is too small!"));
+        }
+
+    }, 2000); // delay of 2 secs
+});
+
+randomNumberPromise
+    .then(result => {
+        console.log("promise is fulfilled with value: ", result);
+    })
+    .catch(error => {
+        console.error("promise is rejected with error: ", error);
+    });
+
+=====================================================================================================
+4)async and await
+"Async and await are JavaScript keywords used to handle asynchronous operations. 
+The async keyword makes a function return a Promise, and the await keyword
+waits for the Promise to settle before executing the next statement in that function. 
+They make asynchronous code easier to read and maintain.
+
+example:
+
+const promise = new Promise((resolve, reject) => {
+    let success = true;
+
+    if (success) {
+        resolve("Success");
+    } else {
+        reject("Failed");
+    }
+});
+
+promise
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+=====================================================================================================
+
+ 1)Promise.all():
+		Promise.all() executes multiple asynchronous operations concurrently
+		 and waits for all Promises to fulfill. If any Promise rejects, it immediately rejects.
+
+OR
+
+Promise.all() waits for multiple Promises to succeed and returns their results in one array. If any Promise rejects, the combined Promise rejects.
+But Promise.all() requires every Promise to succeed before it returns a results array.
+
+
+const p1 = Promise.resolve("Login Success");
+const p2 = Promise.resolve("Account Fetched");
+const p3 = Promise.resolve("Balance Fetched");
+
+Promise.all([p1, p2, p3])
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+
+
+
+ output:	
+	 ["Login Success", "Account Fetched", "Balance Fetched"]
+
+2. Promise.race():
+			 Promise.race() returns the result of the first Promise that settles,
+			 whether it is fulfilled or rejected.
+example:
+
+const p1 = new Promise(resolve => {
+    setTimeout(() => resolve("User loaded"), 3000);
+});
+
+const p2 = new Promise((resolve, reject) => {
+    setTimeout(() => reject("Payment failed"), 1000);
+});
+
+const p3 = new Promise(resolve => {
+    setTimeout(() => resolve("Orders loaded"), 2000);
+});
+
+Promise.race([p1, p2, p3])
+    .then(result => {
+        console.log(result);
+    })
+    .catch(error => {
+        console.log(error);
+    });
+
+
+3)Promise.allSettled():
+			 Promise.allSettled() waits for all Promises to finish, whether they succeed or fail and returns every result.
+
+example:
+	
+const p1 = Promise.resolve("Login Success");
+const p2 = Promise.reject("Payment Failed");
+const p3 = Promise.resolve("Account Fetched");
+
+Promise.allSettled([p1, p2, p3])
+    .then(result => console.log(result));
+
+output:
+[
+  { status: "fulfilled", value: "Login Success" },
+  { status: "rejected", reason: "Payment Failed" },
+  { status: "fulfilled", value: "Account Fetched" }
+]
+
+4)Promise.any():
+		Promise.any() returns the first successfully fulfilled Promise. 
+		It ignores rejected Promises unless all Promises reject.
+Output:
+	
+const p1 = Promise.reject("API 1 Failed");
+const p2 = Promise.resolve("API 2 Success");
+const p3 = Promise.resolve("API 3 Success");
+
+Promise.any([p1, p2, p3])
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+output:
+API 2 Success
+
+-->If all Promises reject, Promise.any() rejects with an AggregateError, which contains all rejection reasons.
+
+const p1 = Promise.reject("User failed");
+const p2 = Promise.reject("Payment failed");
+const p3 = Promise.reject("Orders failed");
+
+Promise.any([p1, p2, p3])
+    .then(result => {
+        console.log(result); // Skipped
+    })
+    .catch(error => {
+        console.log(error.name);
+        console.log(error.errors);
+    });
+
+Output:
+ AggregateError
+["User failed", "Payment failed", "Orders failed"]
+
+=====================================================================================================
+
+PLAYWRIGHT 
+
+1)What is Locator Chaining in Playwright?
+Locator chaining in Playwright is a technique where we combine multiple locators to identify a specific element within a parent element.
+
+It helps us locate elements more accurately, especially when multiple elements have the same text, class, or attributes.
+example:
+	const form = page.locator('#loginForm');
+
+	await form.getByRole('button', { name: 'Login' }).click();
+
+
+=====================================================================================================
+
+2)what is strict mode violation exception in playwright OR what is strict mode in Playwright?
+-If locator strategies matches multiple elements and if we perform opeartion on it ,playwright throw strict mode violation exception.
+
+=====================================================================================================
+3)Difference Between locator() and locator.all() in Playwright?
+
+In Playwright with TypeScript, locator() is used to create a locator for one or more matching elements,
+ whereas locator.all() returns an array of locators for all elements currently matching the locator.
+
+locator.all() when we need to iterate over a stable collection of elements.
+
+Remember:
+- locator() → Returns a Locator.
+- locator.all() → Returns a Promise<Locator[]>.
+- locator.count() → Returns the number of currently matching elements.
+- locator.allTextContents() → Returns an array of text contents.
+
+const products = await page.locator('.product').all();
+
+for (const product of products) {
+    console.log(await product.innerText());
+}
+
+=====================================================================================================
+4)Synchronous Programming in JavaScript:
+
+In synchronous programming, JavaScript executes code in a linear and sequential manner. Each line of code is executed one after the other, and the program waits for each operation to complete before moving on to the next. This can lead to “blocking” behavior, where long-running operations can cause the entire program or user interface to become unresponsive until those operations finish.
+
+-->This is also called as blocking behaviour for the user
+
+console.log("start");
+
+for(let i=0;i<3;i++)
+{
+	console.log(i);
+}
+console.log("end");
+
+Other example:
+
+const fs = require('fs');
+
+const data = fs.readFileSync("naveen.txt", "utf-8");
+console.log(data);
+
+console.log("Bye Naveen");
+
+============================================================================================================
+Asynchronous Programming:
+
+Asynchronous Programming in JavaScript:
+
+In asynchronous programming, JavaScript allows tasks to be started and continue in the background
+while the program executes other code.This is especially useful for tasks that may take some time,
+like fetching data from a server or reading files.
+Which is not blocking to the users
+
+Example:
+
+
+//4 -- do something else
+console.log("start");
+
+setTimeout(() => {
+    console.log("time out is done");
+}, 10000);
+
+console.log("end");
+
+other example:
+
+const fs = require('fs');
+
+fs.readFile("naveen.txt", "utf-8", (error, data) => {
+    console.log(data);
+});
+
+console.log("Bye Naveen");
+
+============================================================================================================
+5)Promise chaining:
+
+import { test, expect } from '@playwright/test';
+
+test('Login using promise chaining', async ({ page }) => {
+  await page.goto('https://your-app.com/login')
+    .then(() => page.getByLabel('Email').fill('user@example.com'))
+    .then(() => page.getByLabel('Password').fill('password123'))
+    .then(() => page.getByRole('button', { name: 'Login' }).click())
+    .then(() => expect(page).toHaveURL(/dashboard/));
+});
+
+Execution order: Open page → Enter email → Enter password → Click Login → Verify URL.
+
+
+============================================================================================================
+6)Function Declaration:
+
+1)function declaration means:
+
+A function declaration means defining a named function using the function keyword. The function contains reusable code that runs when you call it.
+
+
+// Function declaration
+function greet(name) {
+  return "Hello, " + name;
+}
+
+// Function call
+console.log(greet("Taterao")); // Hello, Taterao
+
+2)function expression means:
+
+A function expression means creating a function as a value, often assigning it to a variable.
+
+// Function expression
+const greet = function(name) {
+  return "Hello, " + name;
+};
+
+
+3) Arrow function:
+
+An arrow function is a shorter way to write a function expression in JavaScript using
+
+const addArrow = (a, b) => {
+  return a + b;
+};
+
+console.log(addArrow(10, 20)); // 30
+
+============================================================================================================
+
+7)What is the difference between null and undefined in javascript
+
+In JavaScript, undefined usually means a value has not been assigned, while null means a value has intentionally been set to “no value.”
+
+type of undefined is undefined
+type of null is "object"
+
+============================================================================================================
+8)what is NAN in javascript?
+
+NaN in JavaScript means “Not-a-Number.” It represents an invalid numeric result.
+
+Number("hello");  // NaN
+parseInt("abc");   // NaN
+0 / 0;            // NaN
+
+Use Number.isNaN() to check for it:
+
+const result = Number("hello");
+
+console.log(Number.isNaN(result)); // true
+
+You cannot check it using equality because NaN is not equal to itself:
+
+NaN === NaN; // false
+
+============================================================================================================
+9)what is coercion in javscript?
+
+Coercion in JavaScript means converting a value from one data type to another, such as a string to a number.
+
+// JavaScript Coercion Examples
+// Run with: node coercion-examples.js
+// Coercion means converting a value from one data type to another.
+
+console.log("1. Implicit coercion (automatic conversion)");
+
+// + joins strings when one operand is a string.
+console.log('"5" + 2 =', "5" + 2); // "52" (string)
+
+// - converts the string to a number before subtracting.
+console.log('"5" - 2 =', "5" - 2); // 3 (number)
+
+// Loose equality can convert types before comparing.
+console.log('5 == "5":', 5 == "5"); // true
+
+// Strict equality does not convert types.
+console.log('5 === "5":', 5 === "5"); // false
+
+console.log("\n2. Explicit conversion (intentional conversion)");
+
+console.log('Number("123"):', Number("123")); // 123 (number)
+console.log('String(123):', String(123)); // "123" (string)
+console.log('Boolean(1):', Boolean(1)); // true
+console.log('Boolean(0):', Boolean(0)); // false
+
+// Use typeof to confirm the converted data types.
+console.log('Type of Number("123"):', typeof Number("123")); // "number"
+console.log('Type of String(123):', typeof String(123)); // "string"
+
+// Remember: implicit = automatic; explicit = intentional.
+// Prefer === for comparisons to avoid unexpected type conversion.
+
+============================================================================================================
+10)forEach() and map():
+
+“Both forEach() and map() iterate over an array. The main difference is their purpose and return value. forEach() performs an action for each element and returns undefined. map() transforms each element and returns a new array containing the results. I use forEach() for actions like logging and map() when I need transformed data.”
+
+const numbers = [1, 2, 3];
+
+// forEach: performs an action
+numbers.forEach(number => console.log(number * 2));
+// Prints: 2, 4, 6
+
+// map: returns a new array
+const doubled = numbers.map(number => number * 2);
+console.log(doubled); // [2, 4, 6]
+
+
+
+============================================================================================================
+11)What is the return type of split method?
+
+const text = "JavaScript,Playwright,Selenium";
+
+const result = text.split(",");
+
+console.log(result);
+// ["JavaScript", "Playwright", "Selenium"]
+
+console.log(Array.isArray(result)); // true
+============================================================================================================
+12)return type of join method?
+
+const tools = ["JavaScript", "Playwright", "Selenium"];
+
+const result = tools.join(", ");
+
+console.log(result); // "JavaScript, Playwright, Selenium"
+console.log(typeof result); // "string"
+
+============================================================================================================
+13)Destructuring in javscript
+Destructuring in JavaScript means extracting values from an array or properties from an object into separate variables.
+
+1. Array destructuring
+
+Values are extracted based on their position.
+
+const tools = ["Selenium", "Playwright"];
+
+// Without destructuring
+const firstTool = tools[0];
+const secondTool = tools[1];
+
+// With destructuring
+const [first, second] = tools;
+
+console.log(first);  // "Selenium"
+console.log(second); // "Playwright"
+
+2. Object destructuring
+
+Values are extracted using property names.
+
+const user = {
+  name: "Taterao",
+  role: "QA Engineer"
+};
+
+const { name, role } = user;
+
+console.log(name); // "Taterao"
+console.log(role); // "QA Engineer"
+
+============================================================================================================
+14)what is the difference between spread and Rest operator in javscript
+
+Spread — expands values
+
+const numbers = [10, 20, 30];
+
+// Expands the array into individual arguments
+console.log(Math.max(...numbers)); // 30
+
+// Copies values into a new array
+const copied = [...numbers];
+console.log(copied); // [10, 20, 30]
+
+Rest — collects values
+
+// Collects arguments into an array
+function display(...numbers) {
+  console.log(numbers);
+}
+
+display(10, 20, 30); // [10, 20, 30]
+============================================================================================================
+15)what is chaining in array?
+Array method chaining means calling multiple array methods one after another. Each method works on the result returned by the previous method.
+
+For example, select even numbers, double them, and calculate their total:
+
+const numbers = [1, 2, 3, 4, 5, 6];
+
+const total = numbers
+  .filter(number => number % 2 === 0) // [2, 4, 6]
+  .map(number => number * 2)          // [4, 8, 12]
+  .reduce((sum, number) => sum + number, 0); // 24
+
+console.log(total); // 24
+console.log(numbers); // [1, 2, 3, 4, 5, 6]
+
+============================================================================================================
+
+16)What is higher order function
+
+A higher-order function is a function that accepts another function as an argument, returns a function, or both.
+
+For example, map() is a higher-order function because it accepts a function:
+
+const numbers = [1, 2, 3];
+
+const doubled = numbers.map(number => number * 2);
+
+console.log(doubled); // [2, 4, 6]
+
+Here:
+- map() is the higher-order function.
+- number => number * 2 is the callback function passed to it
+
+You can also create your own:
+
+function calculate(a, b, operation) {
+  return operation(a, b);
+}
+
+const add = (a, b) => a + b;
+
+console.log(calculate(10, 20, add)); // 30
+
+calculate() is a higher-order function because it accepts add as an argument.
+
+============================================================================================================
+17)what is the difference between promise and async/await in javascript
+
+Key points:
+- An async function always returns a Promise.
+- await pauses the surrounding async function until the Promise settles; it does not block the JavaScript thread.
+- A rejected Promise throws an error at await, which you can handle with try/catch.
+Interview answer: “A Promise represents the future success or failure of an asynchronous operation. Async/await is syntax built on Promises that lets us write asynchronous code in a more readable, sequential style.”
+
+============================================================================================================
+
+18)what is the event loop in javscript
+
+Here is a simple example:
+
+The event loop is the mechanism that allows JavaScript to handle asynchronous tasks, even though JavaScript normally executes one piece of code at a time.
+
+It coordinates the call stack and queues of waiting callbacks.
+
+console.log("Start");
+
+setTimeout(() => {
+  console.log("Timer");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("Promise");
+});
+
+console.log("End");
+
+Output:
+
+Start
+End
+Promise
+Timer
+
+This happens because:
+1. Synchronous code runs first: "Start" and "End" are printed.
+2. Microtasks run next: the Promise’s .then() callback prints "Promise".
+3. The next task runs: the timer callback prints "Timer".
+Even with a delay of 0, setTimeout() does not execute immediately. Its callback waits until the current code and pending microtasks finish.
+
+Interview answer: “The event loop coordinates asynchronous execution in JavaScript. Once the call stack is empty, pending microtasks, such as Promise callbacks, run before the next task, such as a timer callback.”
+
+============================================================================================================
+19)SetTimeOut and setInterval
+
+setTimeout() runs a function once after a specified delay.
+
+setInterval() runs a function repeatedly at a specified interval.
+
+The delay is measured in milliseconds: 1000 milliseconds = 1 second.
+
+clearTimeout() cancels a scheduled setTimeout() before it executes.
+
+clearInterval() stops the repeated execution of a setInterval().
+
+// setTimeout: runs once after 2 seconds
+const timerId = setTimeout(() => {
+  console.log("Hello after 2 seconds");
+}, 2000);
+
+// const timerId stores the timer reference.
+// setTimeout() schedules the function to run once.
+// console.log() prints the message when the function runs.
+// 2000 means a delay of 2000 milliseconds (2 seconds).
+
+-------------------------------------------------------------------------------------------------
+// setInterval: runs repeatedly every 1 second
+let count = 0;
+
+const intervalId = setInterval(() => {
+  count++;
+  console.log("Count:", count);
+
+  if (count === 3) {
+    clearInterval(intervalId);
+  }
+}, 1000);
+
+// let count = 0 creates a counter starting at zero.
+// const intervalId stores the timer reference.
+// setInterval() schedules the function to run repeatedly.
+// count++ increases the counter by one each time.
+// console.log() prints the current count.
+// if (count === 3) checks whether the count has reached three.
+// clearInterval(intervalId) stops the interval.
+// 1000 means an interval of 1000 milliseconds (1 second).
+
+// Output:
+// Count: 1
+// Count: 2
+// Count: 3
+
+============================================================================================================
+20)call, apply and bind
+
+call(), apply(), and bind() let you specify the value of this for a regular function.
+
+call() executes the function immediately and accepts arguments individually.
+
+apply() executes the function immediately and accepts arguments as an array.
+
+bind() returns a new function with a fixed this value. You can execute it later.
+
+const user = {
+  name: "Taterao"
+};
+
+function greet(message, punctuation) {
+  console.log(message + ", " + this.name + punctuation);
+}
+
+// call(): arguments are passed individually.
+greet.call(user, "Hello", "!");
+// Output: Hello, Taterao!
+
+// apply(): arguments are passed in an array.
+greet.apply(user, ["Welcome", "!"]);
+// Output: Welcome, Taterao!
+
+// bind(): creates a new function without executing it.
+const greetUser = greet.bind(user, "Hi", "!");
+
+// Execute the new function.
+greetUser();
+// Output: Hi, Taterao!
+
+============================================================================================================
+21)what are modules in javscript
+
+In JavaScript, a module is a file that contains reusable code, such as functions, classes, or variables. You use export to make code available and import to use it in another file.
+
+For example, in a Playwright project, you can keep login logic in a separate module.
+
+1. Export a function — loginHelper.js
+
+export async function login(page, username, password) {
+  await page.getByLabel('Username').fill(username);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Login' }).click();
+}
+
+2. Import and use it — login.spec.js
+
+import { test } from '@playwright/test';
+import { login } from './loginHelper.js';
+
+test('User can log in', async ({ page }) => {
+  await page.goto('https://example.com/login');
+  await login(page, 'testuser', 'password123');
+});
+
+Why use modules?
+- Reusability: Use the same login function in multiple tests.
+- Organization: Keep helpers, page objects, and test data in separate files.
+- Maintainability: Update shared logic in one place.
+- Separate scope: Variables inside a module stay private unless exported.
+
+
+
+

@@ -1,0 +1,64 @@
+OpenCartWebAPIAutomationFramework-main/
+│
+├── src/                                Reusable framework code
+│   ├── api/
+│   │   └── ApiHelper.ts
+│   ├── fixtures/
+│   │   ├── apifixtures.ts
+│   │   └── pagefixtures.ts
+│   ├── pages/
+│   │   ├── BasePage.ts
+│   │   ├── DemoPage.ts
+│   │   ├── HomePage.ts
+│   │   ├── LoginPage.ts
+│   │   ├── ProductInfoPage.ts
+│   │   ├── RegisterPage.ts
+│   │   └── SearchResultsPage.ts
+│   ├── schema/
+│   │   └── userschema.json
+│   ├── testdata/
+│   │   ├── logindata.csv
+│   │   ├── logindata.json
+│   │   ├── opencarttestdata.xlsx
+│   │   └── product.csv
+│   └── utils/
+│       ├── CsvHelper.ts
+│       ├── ExcelHelper.ts
+│       └── JsonHelper.ts
+│
+├── tests/                              Test cases
+│   ├── api/                            API test cases
+│   │   ├── booking.api.spec.ts
+│   │   ├── intercept.spec.ts
+│   │   ├── spotify.oauth2.spec.ts
+│   │   ├── user.api.individual.spec.ts
+│   │   ├── user.api.schema.spec.ts
+│   │   ├── user.api.spec.ts
+│   │   └── users.api.practice.spec.ts
+│   ├── homepage.spec.ts                UI test cases are directly in tests/
+│   ├── homepagefix.spec.ts
+│   ├── loginpage.spec.ts
+│   ├── loginpagefix.spec.ts
+│   ├── productpage.spec.ts
+│   └── searchpage.spec.ts
+│
+├── config/
+│   └── .env.example                    Example environment settings
+│
+├── .github/
+│   └── workflows/                      GitHub Actions pipelines
+│       ├── e2e.yml
+│       ├── master.yml
+│       └── playwright.yml
+│
+├── Jenkinsfile                         Jenkins pipeline
+├── Jenkinsfile_Windows                 Windows Jenkins pipeline
+├── playwright.config.ts                Playwright test configuration
+├── reporting-labs.config.ts            Reporting configuration
+├── package.json                        Dependencies and npm scripts
+├── package-lock.json                   Locked dependency versions
+├── tsconfig.json                        TypeScript configuration
+├── .gitignore                           Files Git should ignore
+├── Sharding-Guide.md                    Sharding notes
+├── shard-demo.cjs                       Sharding demo script
+└── logo.png

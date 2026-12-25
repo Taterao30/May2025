@@ -1,0 +1,428 @@
+JAVA MAP PROGRAMS FOR SDET INTERVIEWS
+15 complete Java programs with output | Java 8+
+========================================================================
+
+HOW TO USE: Copy one program at a time into Demo.java and run it.
+
+HashMap       : No guaranteed entry order.
+LinkedHashMap : Maintains insertion order by default.
+TreeMap       : Sorts by keys.
+ConcurrentHashMap : Supports thread-safe concurrent operations.
+
+========================================================================
+01. Count character occurrences using Map
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        String str = "apple";
+        Map<Character, Integer> map = new LinkedHashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        System.out.println(map);
+    }
+}
+
+OUTPUT:
+{a=1, p=2, l=1, e=1}
+
+========================================================================
+02. Find duplicate characters
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        String str = "programming";
+        Map<Character, Integer> map = new LinkedHashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() > 1) {
+                System.out.println(entry.getKey());
+            }
+        }
+    }
+}
+
+OUTPUT:
+r
+g
+m
+
+========================================================================
+03. Find first duplicate character (by original occurrence order)
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        String str = "programming";
+        Map<Character, Integer> map = new LinkedHashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() > 1) {
+                System.out.println(entry.getKey());
+                break;
+            }
+        }
+    }
+}
+
+OUTPUT:
+r
+
+========================================================================
+04. Find first non-repeated character
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        String str = "aabbcde";
+        Map<Character, Integer> map = new LinkedHashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() == 1) {
+                System.out.println(entry.getKey());
+                break;
+            }
+        }
+    }
+}
+
+OUTPUT:
+c
+
+========================================================================
+05. Count integer occurrences
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 10, 30, 20, 10};
+        Map<Integer, Integer> map = new LinkedHashMap<>();
+
+        for (int n : arr) {
+            map.put(n, map.getOrDefault(n, 0) + 1);
+        }
+
+        System.out.println(map);
+    }
+}
+
+OUTPUT:
+{10=3, 20=2, 30=1}
+
+========================================================================
+06. Find duplicate integers using Map
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 10, 30, 20};
+        Map<Integer, Integer> map = new LinkedHashMap<>();
+
+        for (int n : arr) {
+            map.put(n, map.getOrDefault(n, 0) + 1);
+        }
+
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+            if (entry.getValue() > 1) {
+                System.out.println(entry.getKey());
+            }
+        }
+    }
+}
+
+OUTPUT:
+10
+20
+
+========================================================================
+07. Count word occurrences in a sentence
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        String str = "java selenium java playwright selenium";
+        Map<String, Integer> map = new LinkedHashMap<>();
+
+        for (String word : str.split(" ")) {
+            map.put(word, map.getOrDefault(word, 0) + 1);
+        }
+
+        System.out.println(map);
+    }
+}
+
+OUTPUT:
+{java=2, selenium=2, playwright=1}
+
+========================================================================
+08. Find the key having maximum value
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new LinkedHashMap<>();
+
+        map.put("Amit", 50000);
+        map.put("Suraj", 90000);
+        map.put("Rahul", 70000);
+
+        String maxKey = null;
+        int maxValue = Integer.MIN_VALUE;
+
+        for (Map.Entry<String, Integer> entry : map.entrySet()) {
+            if (maxKey == null || entry.getValue() > maxValue) {
+                maxValue = entry.getValue();
+                maxKey = entry.getKey();
+            }
+        }
+
+        System.out.println(maxKey + " : " + maxValue);
+    }
+}
+
+OUTPUT:
+Suraj : 90000
+
+========================================================================
+09. Sort HashMap by keys
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        Map<Integer, String> map = new HashMap<>();
+
+        map.put(30, "Rahul");
+        map.put(10, "Amit");
+        map.put(40, "Suraj");
+        map.put(20, "Raj");
+
+        Map<Integer, String> sortedMap = new TreeMap<>(map);
+
+        System.out.println(sortedMap);
+    }
+}
+
+OUTPUT:
+{10=Amit, 20=Raj, 30=Rahul, 40=Suraj}
+
+========================================================================
+10. Sort HashMap by values
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        Map<Integer, String> map = new HashMap<>();
+
+        map.put(30, "Rahul");
+        map.put(10, "Amit");
+        map.put(40, "Suraj");
+        map.put(20, "Raj");
+
+        List<Map.Entry<Integer, String>> list =
+                new ArrayList<>(map.entrySet());
+
+        list.sort(Map.Entry.comparingByValue());
+
+        Map<Integer, String> sortedMap = new LinkedHashMap<>();
+
+        for (Map.Entry<Integer, String> entry : list) {
+            sortedMap.put(entry.getKey(), entry.getValue());
+        }
+
+        System.out.println(sortedMap);
+    }
+}
+
+OUTPUT:
+{10=Amit, 30=Rahul, 20=Raj, 40=Suraj}
+
+========================================================================
+11. Remove an entry from Map using key
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        Map<Integer, String> map = new LinkedHashMap<>();
+
+        map.put(101, "Amit");
+        map.put(102, "Suraj");
+        map.put(103, "Rahul");
+
+        map.remove(102);
+
+        System.out.println(map);
+    }
+}
+
+OUTPUT:
+{101=Amit, 103=Rahul}
+
+========================================================================
+12. Remove an entry from Map using value
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        Map<Integer, String> map = new LinkedHashMap<>();
+
+        map.put(101, "Amit");
+        map.put(102, "Suraj");
+        map.put(103, "Rahul");
+
+        map.values().remove("Suraj");
+
+        System.out.println(map);
+
+        // To remove all entries with the same value:
+        // map.values().removeIf(value -> value.equals("Suraj"));
+    }
+}
+
+OUTPUT:
+{101=Amit, 103=Rahul}
+
+========================================================================
+13. Iterate Map using entrySet()
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        Map<Integer, String> map = new LinkedHashMap<>();
+
+        map.put(101, "Amit");
+        map.put(102, "Suraj");
+        map.put(103, "Rahul");
+
+        for (Map.Entry<Integer, String> entry : map.entrySet()) {
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+        }
+    }
+}
+
+OUTPUT:
+101 : Amit
+102 : Suraj
+103 : Rahul
+
+========================================================================
+14. Merge two Maps
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        Map<Integer, String> map1 = new LinkedHashMap<>();
+        map1.put(101, "Amit");
+        map1.put(102, "Suraj");
+
+        Map<Integer, String> map2 = new LinkedHashMap<>();
+        map2.put(103, "Rahul");
+        map2.put(104, "Raj");
+
+        map1.putAll(map2);
+
+        System.out.println(map1);
+    }
+}
+
+OUTPUT:
+{101=Amit, 102=Suraj, 103=Rahul, 104=Raj}
+
+========================================================================
+15. Check whether two strings are anagrams using Map
+========================================================================
+
+import java.util.*;
+
+public class Demo {
+    public static void main(String[] args) {
+        String str1 = "listen";
+        String str2 = "silent";
+
+        Map<Character, Integer> map1 = new HashMap<>();
+        Map<Character, Integer> map2 = new HashMap<>();
+
+        for (char ch : str1.toCharArray()) {
+            map1.put(ch, map1.getOrDefault(ch, 0) + 1);
+        }
+
+        for (char ch : str2.toCharArray()) {
+            map2.put(ch, map2.getOrDefault(ch, 0) + 1);
+        }
+
+        System.out.println(map1.equals(map2));
+    }
+}
+
+OUTPUT:
+true
+
+========================================================================
+IMPORTANT MAP METHODS
+========================================================================
+
+put(key, value)        : Insert or update an entry.
+get(key)               : Retrieve a value.
+getOrDefault(key, 0)   : Return the existing value or default.
+remove(key)            : Remove an entry by key.
+containsKey(key)       : Check if a key exists.
+containsValue(value)   : Check if a value exists.
+entrySet()             : Retrieve all key-value entries.
+keySet()               : Retrieve all keys.
+values()               : Retrieve all values.
+putAll(map)            : Copy entries from another map.
+putIfAbsent(key,value) : Insert when no non-null value is mapped.
+size()                 : Number of entries.
+clear()                : Remove all entries.
+isEmpty()              : Check if the map is empty.
+
+getOrDefault() DRY RUN: apple
+a -> 0 + 1 = 1
+p -> 0 + 1 = 1
+p -> 1 + 1 = 2
+l -> 0 + 1 = 1
+e -> 0 + 1 = 1
+Final result: {a=1, p=2, l=1, e=1}

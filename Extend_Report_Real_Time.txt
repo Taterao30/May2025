@@ -1,0 +1,280 @@
+package utils;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class ExtentManager {
+
+    private static ExtentReports extent;
+
+    public static synchronized ExtentReports getReport() {
+
+        if (extent == null) {
+
+            try {
+                Files.createDirectories(
+                        Paths.get("test-output")
+                );
+            } catch (IOException e) {
+                throw new RuntimeException(
+                        "Unable to create report folder", e
+                );
+            }
+
+            ExtentSparkReporter spark =
+                    new ExtentSparkReporter(
+                            "test-output/ExtentReport.html"
+                    );
+
+            spark.config().setDocumentTitle(
+                    "Automation Test Report"
+            );
+
+            spark.config().setReportName(
+                    "Selenium Regression Results"
+            );
+
+            extent = new ExtentReports();
+
+            extent.attachReporter(spark);
+
+            extent.setSystemInfo("Environment", "QA");
+            extent.setSystemInfo("Browser", "Chrome");
+            extent.setSystemInfo("Tester", "Suraj");
+        }
+
+        return extent;
+    }
+}
+
+
+====================================================================================
+
+package base;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeSuite;
+
+import utils.ExtentManager;
+
+import java.lang.reflect.Method;
+
+public class BaseTest {
+
+    protected WebDriver driver;
+
+    protected static ExtentReports extent;
+
+    protected ExtentTest reportTest;
+
+    @BeforeSuite
+    public void initializeReport() {
+
+        extent = ExtentManager.getReport();
+    }
+
+    @BeforeMethod
+    public void setup(Method method) {
+
+        // Create one report entry for the current test.
+        reportTest = extent.createTest(
+                getClass().getSimpleName()
+                        + "." + method.getName()
+        );
+
+        driver = new ChromeDriver();
+
+        driver.manage().window().maximize();
+
+        reportTest.info("Chrome browser launched");
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void captureResultAndCloseBrowser(
+            ITestResult result) {
+
+        try {
+
+            if (result.getStatus() == ITestResult.FAILURE) {
+
+                reportTest.fail("Test failed");
+
+                if (result.getThrowable() != null) {
+                    reportTest.fail(result.getThrowable());
+                }
+
+                // Capture screenshot BEFORE closing browser.
+                if (driver != null) {
+
+                    try {
+
+                        String screenshot =
+                                ((TakesScreenshot) driver)
+                                        .getScreenshotAs(
+                                                OutputType.BASE64
+                                        );
+
+                        reportTest.addScreenCaptureFromBase64String(
+                                screenshot,
+                                "Failure screenshot"
+                        );
+
+                    } catch (Exception e) {
+
+                        reportTest.warning(
+                                "Screenshot could not be captured: "
+                                        + e.getMessage()
+                        );
+                    }
+                }
+
+            } else if (
+                    result.getStatus() == ITestResult.SUCCESS) {
+
+                reportTest.pass("Test passed");
+
+            } else if (
+                    result.getStatus() == ITestResult.SKIP) {
+
+                reportTest.skip("Test skipped");
+
+                if (result.getThrowable() != null) {
+                    reportTest.skip(result.getThrowable());
+                }
+            }
+
+        } finally {
+
+            if (driver != null) {
+
+                driver.quit();
+                driver = null;
+            }
+        }
+    }
+
+    @AfterSuite(alwaysRun = true)
+    public void saveReport() {
+
+        if (extent != null) {
+            extent.flush();
+        }
+    }
+}
+
+=========================================================================
+
+package tests;
+
+import base.BaseTest;
+
+import org.openqa.selenium.By;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
+public class LoginTest extends BaseTest {
+
+    private void openDemoPage() {
+
+        String html =
+                "<html><body>"
+                + "<h1>Login Page</h1>"
+                + "<label for='username'>Username</label>"
+                + "<input id='username' />"
+                + "<button id='login'>Login</button>"
+                + "</body></html>";
+
+        String url = "data:text/html;charset=utf-8,"
+                + URLEncoder.encode(
+                        html,
+                        StandardCharsets.UTF_8
+                ).replace("+", "%20");
+
+        driver.get(url);
+
+        reportTest.info("Opened demo login page");
+    }
+
+    @Test
+    public void verifyLoginButton() {
+
+        openDemoPage();
+
+        boolean displayed =
+                driver.findElement(By.id("login"))
+                        .isDisplayed();
+
+        reportTest.info(
+                "Checking whether Login button is displayed"
+        );
+
+        Assert.assertTrue(
+                displayed,
+                "Login button is not displayed"
+        );
+
+        reportTest.info(
+                "Login button visibility verified"
+        );
+    }
+
+    @Test
+    public void verifyHeading() {
+
+        openDemoPage();
+
+        String actualHeading =
+                driver.findElement(By.tagName("h1"))
+                        .getText();
+
+        reportTest.info(
+                "Actual heading: " + actualHeading
+        );
+
+        // Intentionally incorrect to demonstrate
+        // a failed test and its screenshot.
+        Assert.assertEquals(
+                actualHeading,
+                "Dashboard",
+                "Heading does not match"
+        );
+    }
+}
+
+=======================================================================
+ Create testng.xml
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Automation Suite" parallel="none">
+
+    <test name="Login Tests">
+
+        <classes>
+            <class name="tests.LoginTest"/>
+        </classes>
+
+    </test>
+
+</suite>
+
+=======================================================================
+

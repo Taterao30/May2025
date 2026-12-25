@@ -1,0 +1,92 @@
+
+const { test, expect } = require('@playwright/test');
+
+test('Create employee through API, verify in UI and delete through API', async ({ request, page }) => {
+
+    let employeeId;
+
+    // STEP 1: Generate authentication token
+    const loginResponse = await request.post(
+        'https://opensource-demo.orangehrmlive.com/web/index.php/auth/validate',
+        {
+            form: {
+                username: 'Admin',
+                password: 'admin123'
+            }
+        }
+    );
+
+    // For a real project, use a supported API authentication endpoint
+    // and obtain the token/cookie required by the API.
+
+    // STEP 2: Create employee through POST API
+    const createResponse = await request.post(
+        'https://your-orangehrm-url/api/v2/pim/employees',
+        {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer YOUR_ACCESS_TOKEN`
+            },
+            data: {
+                firstName: 'Taterao',
+                middleName: 'Ram',
+                lastName: 'Gaikwad',
+                employeeId: 'EMP9001'
+            }
+        }
+    );
+
+    expect(createResponse.status()).toBe(200);
+
+    const createData = await createResponse.json();
+
+    employeeId = createData.data.empNumber;
+
+    console.log('Employee created:', employeeId);
+
+    // STEP 3: Login through UI
+    await page.goto('https://opensource-demo.orangehrmlive.com/');
+
+    await page.getByPlaceholder('Username').fill('Admin');
+    await page.getByPlaceholder('Password').fill('admin123');
+
+    await page.getByRole('button', { name: 'Login' }).click();
+
+    // STEP 4: Navigate to PIM
+    await page.getByRole('link', { name: 'PIM' }).click();
+
+    // STEP 5: Search created employee
+    await page.getByPlaceholder('Type for hints...').fill('Taterao');
+
+    await page.getByRole('button', { name: 'Search' }).click();
+
+    // STEP 6: Verify employee in UI
+    await expect(
+        page.getByRole('cell', { name: 'Taterao' })
+    ).toBeVisible();
+
+    await expect(
+        page.getByRole('cell', { name: 'Gaikwad' })
+    ).toBeVisible();
+
+    console.log('Employee verified successfully in UI');
+
+    // STEP 7: Delete employee through DELETE API
+    const deleteResponse = await request.delete(
+        `https://your-orangehrm-url/api/v2/pim/employees`,
+        {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer YOUR_ACCESS_TOKEN`
+            },
+            data: {
+                ids: [String(employeeId)]
+            }
+        }
+    );
+
+    expect(deleteResponse.ok()).toBeTruthy();
+
+    console.log('Employee deleted successfully');
+
+});

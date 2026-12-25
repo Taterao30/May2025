@@ -1,0 +1,1717 @@
+
+==================================================
+                  PYTHON LIST NOTES
+==================================================
+
+1. WHAT IS A LIST?
+
+A list in Python is an ordered, mutable collection
+of elements that allows duplicate values and
+supports different data types.
+
+A list is created using square brackets [].
+
+Example:
+
+names = ["Suraj", "Rahul", "Amit"]
+print(names)
+
+Output:
+['Suraj', 'Rahul', 'Amit']
+
+
+==================================================
+2. CHARACTERISTICS OF LIST
+==================================================
+
+1. Ordered - Maintains insertion order.
+2. Mutable - Allows modification of elements.
+3. Allows duplicate values.
+4. Supports different data types.
+5. Supports positive and negative indexing.
+6. Dynamic size - Can grow or shrink.
+7. Allows nested lists.
+
+
+==================================================
+3. CREATING A LIST
+==================================================
+
+# Empty list
+numbers = []
+
+# Integer list
+numbers = [10, 20, 30, 40]
+
+# String list
+names = ["Suraj", "Rahul", "Amit"]
+
+# Mixed data types
+data = ["Suraj", 100, 25.5, True]
+
+# Duplicate elements
+numbers = [10, 20, 10, 30]
+
+# Using list() constructor
+numbers = list((10, 20, 30))
+
+
+==================================================
+4. LIST INDEXING
+==================================================
+
+names = ["Suraj", "Rahul", "Amit", "Virat"]
+
+Positive Index:    0        1       2       3
+Elements:        Suraj    Rahul    Amit   Virat
+Negative Index:   -4       -3      -2      -1
+
+print(names[0])
+print(names[2])
+print(names[-1])
+print(names[-2])
+
+Output:
+Suraj
+Amit
+Virat
+Amit
+
+
+==================================================
+5. LIST SLICING
+==================================================
+
+Syntax:
+
+list[start:stop:step]
+
+start - Starting index (inclusive)
+stop  - Ending index (exclusive)
+step  - Interval between elements
+
+Example:
+
+numbers = [10, 20, 30, 40, 50, 60]
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[2:])
+print(numbers[::2])
+print(numbers[::-1])
+
+Output:
+[20, 30, 40]
+[10, 20, 30]
+[30, 40, 50, 60]
+[10, 30, 50]
+[60, 50, 40, 30, 20, 10]
+
+
+==================================================
+6. LIST IS MUTABLE
+==================================================
+
+Mutable means we can modify elements after
+creating the list.
+
+names = ["Suraj", "Rahul", "Amit"]
+
+names[1] = "Virat"
+
+print(names)
+
+Output:
+['Suraj', 'Virat', 'Amit']
+
+
+==================================================
+7. LIST METHODS
+==================================================
+
+1. append()
+2. insert()
+3. extend()
+4. remove()
+5. pop()
+6. clear()
+7. index()
+8. count()
+9. sort()
+10. reverse()
+11. copy()
+
+
+--------------------------------------------------
+7.1 append()
+--------------------------------------------------
+
+Adds a single element at the end of the list.
+
+numbers = [10, 20, 30]
+numbers.append(40)
+
+print(numbers)
+
+Output:
+[10, 20, 30, 40]
+
+
+--------------------------------------------------
+7.2 insert()
+--------------------------------------------------
+
+Adds an element at a specific index.
+
+Syntax:
+list.insert(index, value)
+
+numbers = [10, 20, 30]
+numbers.insert(1, 50)
+
+print(numbers)
+
+Output:
+[10, 50, 20, 30]
+
+
+--------------------------------------------------
+7.3 extend()
+--------------------------------------------------
+
+Adds all elements from another iterable.
+
+numbers = [10, 20, 30]
+numbers.extend([40, 50])
+
+print(numbers)
+
+Output:
+[10, 20, 30, 40, 50]
+
+
+--------------------------------------------------
+7.4 remove()
+--------------------------------------------------
+
+Removes the first occurrence of a specified value.
+
+numbers = [10, 20, 30, 20]
+numbers.remove(20)
+
+print(numbers)
+
+Output:
+[10, 30, 20]
+
+Note:
+If the value does not exist, it raises ValueError.
+
+
+--------------------------------------------------
+7.5 pop()
+--------------------------------------------------
+
+Removes and returns an element at a specified index.
+
+numbers = [10, 20, 30]
+
+removed = numbers.pop(1)
+
+print(removed)
+print(numbers)
+
+Output:
+20
+[10, 30]
+
+If no index is specified, it removes the last element.
+
+numbers = [10, 20, 30]
+numbers.pop()
+
+print(numbers)
+
+Output:
+[10, 20]
+
+
+--------------------------------------------------
+7.6 clear()
+--------------------------------------------------
+
+Removes all elements from the list.
+
+numbers = [10, 20, 30]
+numbers.clear()
+
+print(numbers)
+
+Output:
+[]
+
+
+--------------------------------------------------
+7.7 index()
+--------------------------------------------------
+
+Returns the index of the first matching value.
+
+numbers = [10, 20, 30, 20]
+
+print(numbers.index(20))
+
+Output:
+1
+
+Note:
+If the value does not exist, it raises ValueError.
+
+
+--------------------------------------------------
+7.8 count()
+--------------------------------------------------
+
+Returns the number of occurrences of a value.
+
+numbers = [10, 20, 30, 20, 20]
+
+print(numbers.count(20))
+
+Output:
+3
+
+
+--------------------------------------------------
+7.9 sort()
+--------------------------------------------------
+
+Sorts the original list in ascending order by default.
+
+numbers = [40, 10, 30, 20]
+numbers.sort()
+
+print(numbers)
+
+Output:
+[10, 20, 30, 40]
+
+Descending order:
+
+numbers.sort(reverse=True)
+
+print(numbers)
+
+Output:
+[40, 30, 20, 10]
+
+
+--------------------------------------------------
+7.10 reverse()
+--------------------------------------------------
+
+Reverses the order of elements in the original list.
+
+numbers = [10, 20, 30]
+numbers.reverse()
+
+print(numbers)
+
+Output:
+[30, 20, 10]
+
+
+--------------------------------------------------
+7.11 copy()
+--------------------------------------------------
+
+Creates a shallow copy of the list.
+
+numbers = [10, 20, 30]
+new_numbers = numbers.copy()
+
+new_numbers.append(40)
+
+print(numbers)
+print(new_numbers)
+
+Output:
+[10, 20, 30]
+[10, 20, 30, 40]
+
+
+==================================================
+8. IMPORTANT BUILT-IN FUNCTIONS
+==================================================
+
+These are built-in functions, not list methods.
+
+numbers = [10, 20, 30, 40]
+
+print(len(numbers))
+print(max(numbers))
+print(min(numbers))
+print(sum(numbers))
+
+Output:
+4
+40
+10
+100
+
+len() - Returns the number of elements.
+max() - Returns the largest element.
+min() - Returns the smallest element.
+sum() - Returns the sum of numeric elements.
+
+
+==================================================
+9. CHECK WHETHER AN ELEMENT EXISTS
+==================================================
+
+numbers = [10, 20, 30]
+
+print(20 in numbers)
+print(50 in numbers)
+print(50 not in numbers)
+
+Output:
+True
+False
+True
+
+
+==================================================
+10. ITERATING A LIST
+==================================================
+
+Using for loop:
+
+numbers = [10, 20, 30]
+
+for num in numbers:
+    print(num)
+
+Output:
+10
+20
+30
+
+
+Using index:
+
+numbers = [10, 20, 30]
+
+for i in range(len(numbers)):
+    print(numbers[i])
+
+Output:
+10
+20
+30
+
+
+Using enumerate():
+
+names = ["Suraj", "Rahul", "Amit"]
+
+for index, name in enumerate(names):
+    print(index, name)
+
+Output:
+0 Suraj
+1 Rahul
+2 Amit
+
+
+==================================================
+11. NESTED LIST
+==================================================
+
+A list containing another list is called a nested list.
+
+numbers = [[10, 20], [30, 40]]
+
+print(numbers[0])
+print(numbers[0][1])
+print(numbers[1][0])
+
+Output:
+[10, 20]
+20
+30
+
+
+==================================================
+12. MERGE TWO LISTS
+==================================================
+
+list1 = [10, 20, 30]
+list2 = [40, 50, 60]
+
+result = list1 + list2
+
+print(result)
+
+Output:
+[10, 20, 30, 40, 50, 60]
+
+
+==================================================
+13. REMOVE DUPLICATE ELEMENTS
+==================================================
+
+numbers = [10, 20, 10, 30, 20]
+
+result = []
+
+for num in numbers:
+    if num not in result:
+        result.append(num)
+
+print(result)
+
+Output:
+[10, 20, 30]
+
+
+==================================================
+14. LIST COMPREHENSION
+==================================================
+
+List comprehension provides a concise way to
+create a new list.
+
+Normal approach:
+
+numbers = [1, 2, 3, 4, 5]
+result = []
+
+for num in numbers:
+    result.append(num * num)
+
+print(result)
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+Using list comprehension:
+
+numbers = [1, 2, 3, 4, 5]
+
+result = [num * num for num in numbers]
+
+print(result)
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+==================================================
+15. PYTHON LIST VS JAVA ARRAYLIST
+==================================================
+
+Both are:
+- Ordered
+- Mutable
+- Dynamically resizable
+- Allow duplicate values
+- Support zero-based indexing
+
+Python List:
+- Built-in class.
+- Allows mixed data types naturally.
+- Supports negative indexing.
+- No import required.
+
+Java ArrayList:
+- Part of Java Collection Framework.
+- Implements the List interface.
+- Generally uses generics for type safety.
+- Does not support negative indexing.
+- Requires java.util.ArrayList import.
+
+
+METHOD COMPARISON:
+
+Operation       Java ArrayList       Python List
+--------------------------------------------------
+Add             add(10)              append(10)
+Insert          add(1, 50)           insert(1, 50)
+Access          get(0)               numbers[0]
+Update          set(0, 50)           numbers[0]=50
+Remove index    remove(0)            pop(0)
+Size            size()               len(numbers)
+Find index      indexOf(20)          index(20)
+Contains        contains(20)         20 in numbers
+Remove all      clear()              clear()
+Merge           addAll()             extend()
+
+
+==================================================
+16. IMPORTANT INTERVIEW QUESTIONS
+==================================================
+
+Q1. What is a list in Python?
+
+A list is an ordered, mutable collection of elements
+that allows duplicate values and supports different
+data types.
+
+
+Q2. Is a list mutable or immutable?
+
+A list is mutable.
+
+
+Q3. Does a list allow duplicate values?
+
+Yes.
+
+
+Q4. Can a list store different data types?
+
+Yes.
+
+data = [10, "Suraj", 25.5, True]
+
+
+Q5. What is the difference between append() and
+    extend()?
+
+append() adds a single element.
+
+extend() adds individual elements from an iterable.
+
+Example:
+
+a = [10, 20]
+a.append([30, 40])
+print(a)
+
+Output:
+[10, 20, [30, 40]]
+
+b = [10, 20]
+b.extend([30, 40])
+print(b)
+
+Output:
+[10, 20, 30, 40]
+
+
+Q6. What is the difference between remove() and pop()?
+
+remove() removes an element based on its value.
+
+pop() removes and returns an element based on its
+index. By default, it removes the last element.
+
+
+Q7. What is the difference between sort() and sorted()?
+
+sort() modifies the original list and returns None.
+
+sorted() returns a new sorted list without modifying
+the original list.
+
+
+Q8. What is the difference between reverse() and [::-1]?
+
+reverse() modifies the original list.
+
+[::-1] creates a new reversed list.
+
+
+Q9. Does Python support negative indexing?
+
+Yes. -1 represents the last element.
+
+
+Q10. How do you find the size of a list?
+
+Using the len() built-in function.
+
+
+Q11. Can we store a list inside another list?
+
+Yes. It is called a nested list.
+
+
+Q12. What happens when we access an invalid index?
+
+Python raises IndexError.
+
+
+Q13. What happens when remove() cannot find a value?
+
+Python raises ValueError.
+
+
+Q14. Is Python list similar to Java ArrayList?
+
+Yes. Both are ordered, mutable, dynamically resizable
+collections that allow duplicate values.
+
+
+Q15. What is the difference between a = b and copy()?
+
+a = b makes both variables refer to the same list.
+
+copy() creates a new outer list (shallow copy).
+Nested mutable objects remain shared.
+
+
+==================================================
+17. REAL-TIME USAGE IN AI, LLM AND RAG TESTING
+==================================================
+
+In AI testing, lists are used to store:
+
+1. Test prompts
+2. Expected responses
+3. Actual responses
+4. Retrieved documents
+5. Document chunks
+6. Embedding vectors
+7. Evaluation scores
+8. Test results
+
+
+Example 1: LLM Test Prompts
+
+prompts = [
+    "What is Python?",
+    "What is RAG?",
+    "What is an LLM?"
+]
+
+for prompt in prompts:
+    print(prompt)
+
+Output:
+What is Python?
+What is RAG?
+What is an LLM?
+
+
+Example 2: AI Evaluation Scores
+
+scores = [0.95, 0.85, 0.90, 0.80]
+
+average = sum(scores) / len(scores)
+
+print(round(average, 2))
+
+Output:
+0.88
+
+
+Example 3: Validate Evaluation Scores
+
+scores = [0.95, 0.65, 0.90, 0.70]
+
+for score in scores:
+    if score >= 0.80:
+        print("PASS")
+    else:
+        print("FAIL")
+
+Output:
+PASS
+FAIL
+PASS
+FAIL
+
+Note:
+0.80 is an illustrative testing threshold.
+Actual thresholds depend on project requirements.
+
+
+==================================================
+                END OF PYTHON LIST NOTES
+==================================================
+
+
+====================================================
+                TUPLE IN PYTHON
+====================================================
+
+1. WHAT IS A TUPLE?
+----------------------------------------------------
+A tuple is an ordered, immutable collection of elements
+that allows duplicate values, different data types
+and index-based access.
+
+Immutable means we cannot modify, add or remove
+elements after creating a tuple.
+
+
+2. SYNTAX
+----------------------------------------------------
+numbers = (10, 20, 30, 40)
+
+print(numbers)
+print(type(numbers))
+
+Output:
+(10, 20, 30, 40)
+<class 'tuple'>
+
+
+3. PROPERTIES OF TUPLE
+----------------------------------------------------
+1. Insertion order is maintained.
+2. Duplicate elements are allowed.
+3. Different data types are allowed.
+4. None (null) values are allowed.
+5. Index-based access is supported.
+6. Negative indexing is supported.
+7. Tuple is immutable.
+8. Adding and removing elements is not allowed.
+9. Slicing is supported.
+10. Tuple has a fixed length after creation.
+
+
+4. DIFFERENT WAYS TO CREATE A TUPLE
+----------------------------------------------------
+
+Empty tuple:
+numbers = ()
+
+Integer tuple:
+numbers = (10, 20, 30)
+
+String tuple:
+names = ("Suraj", "Ram", "Rahul")
+
+Mixed data types:
+data = (10, "Python", True, 10.5, None)
+
+Duplicate elements:
+numbers = (10, 20, 10, 30)
+
+Single-element tuple:
+numbers = (10,)
+
+Note:
+A comma is mandatory for a single-element tuple.
+
+a = (10)
+b = (10,)
+
+print(type(a))
+print(type(b))
+
+Output:
+<class 'int'>
+<class 'tuple'>
+
+
+5. ACCESSING TUPLE ELEMENTS
+----------------------------------------------------
+
+numbers = (10, 20, 30, 40, 50)
+
+Positive Index:   0    1    2    3    4
+Elements:        10   20   30   40   50
+Negative Index:  -5   -4   -3   -2   -1
+
+print(numbers[0])
+print(numbers[2])
+print(numbers[-1])
+print(numbers[-2])
+
+Output:
+10
+30
+50
+40
+
+
+6. WHY IS TUPLE IMMUTABLE?
+----------------------------------------------------
+
+numbers = (10, 20, 30)
+
+numbers[0] = 100
+
+Output:
+TypeError: 'tuple' object does not support item assignment
+
+We cannot modify the existing tuple.
+
+However, we can assign a new tuple to the same variable.
+
+numbers = (10, 20, 30)
+numbers = (100, 200, 300)
+
+print(numbers)
+
+Output:
+(100, 200, 300)
+
+Here, we are assigning a new tuple, not modifying
+the original tuple.
+
+
+7. TUPLE METHODS
+----------------------------------------------------
+
+Python tuple has only two built-in methods:
+
+1. count()
+2. index()
+
+
+A. count()
+----------------------------------------------------
+Returns the total number of occurrences of an element.
+
+numbers = (10, 20, 10, 30, 10)
+
+print(numbers.count(10))
+
+Output:
+3
+
+
+B. index()
+----------------------------------------------------
+Returns the index of the first occurrence of an element.
+
+numbers = (10, 20, 30, 20)
+
+print(numbers.index(20))
+
+Output:
+1
+
+If the element is not available, it raises ValueError.
+
+
+8. BUILT-IN FUNCTIONS USED WITH TUPLE
+----------------------------------------------------
+
+numbers = (10, 20, 30, 40, 50)
+
+print(len(numbers))
+print(max(numbers))
+print(min(numbers))
+print(sum(numbers))
+
+Output:
+5
+50
+10
+150
+
+len() - Returns the total number of elements.
+max() - Returns the maximum element.
+min() - Returns the minimum element.
+sum() - Returns the sum of numeric elements.
+
+
+9. ITERATING A TUPLE
+----------------------------------------------------
+
+Using for loop:
+
+numbers = (10, 20, 30)
+
+for num in numbers:
+    print(num)
+
+Output:
+10
+20
+30
+
+
+Using index:
+
+numbers = (10, 20, 30)
+
+for i in range(len(numbers)):
+    print(numbers[i])
+
+Output:
+10
+20
+30
+
+
+10. TUPLE SLICING
+----------------------------------------------------
+
+Syntax:
+tuple[start:stop:step]
+
+numbers = (10, 20, 30, 40, 50)
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[2:])
+print(numbers[::2])
+print(numbers[::-1])
+
+Output:
+(20, 30, 40)
+(10, 20, 30)
+(30, 40, 50)
+(10, 30, 50)
+(50, 40, 30, 20, 10)
+
+Note:
+The stop index is excluded.
+
+
+11. TUPLE PACKING AND UNPACKING
+----------------------------------------------------
+
+Packing:
+Storing multiple values in a single tuple.
+
+employee = ("Suraj", 5, "SDET")
+
+
+Unpacking:
+Assigning tuple elements to individual variables.
+
+employee = ("Suraj", 5, "SDET")
+
+name, experience, role = employee
+
+print(name)
+print(experience)
+print(role)
+
+Output:
+Suraj
+5
+SDET
+
+
+12. TUPLE CONCATENATION
+----------------------------------------------------
+
+We can combine two tuples using the + operator.
+
+tuple1 = (10, 20, 30)
+tuple2 = (40, 50, 60)
+
+result = tuple1 + tuple2
+
+print(result)
+
+Output:
+(10, 20, 30, 40, 50, 60)
+
+Note:
+Concatenation creates a new tuple.
+
+
+13. TUPLE REPETITION
+----------------------------------------------------
+
+numbers = (10, 20)
+
+print(numbers * 3)
+
+Output:
+(10, 20, 10, 20, 10, 20)
+
+
+14. MEMBERSHIP OPERATORS
+----------------------------------------------------
+
+numbers = (10, 20, 30)
+
+print(20 in numbers)
+print(100 in numbers)
+print(100 not in numbers)
+
+Output:
+True
+False
+True
+
+
+15. CONVERTING LIST INTO TUPLE
+----------------------------------------------------
+
+numbers = [10, 20, 30]
+
+result = tuple(numbers)
+
+print(result)
+
+Output:
+(10, 20, 30)
+
+
+16. CONVERTING TUPLE INTO LIST
+----------------------------------------------------
+
+numbers = (10, 20, 30)
+
+result = list(numbers)
+
+print(result)
+
+Output:
+[10, 20, 30]
+
+
+17. DIFFERENCE BETWEEN LIST AND TUPLE
+----------------------------------------------------
+
+Property              List           Tuple
+----------------------------------------------------
+Syntax                []             ()
+Mutable               Yes            No
+Insertion order       Maintained     Maintained
+Duplicates            Allowed        Allowed
+None values           Allowed        Allowed
+Index-based access    Yes            Yes
+Negative indexing     Yes            Yes
+Slicing               Yes            Yes
+Add elements          Yes            No
+Remove elements       Yes            No
+Modify elements       Yes            No
+Memory consumption    Generally high Generally low
+Methods               Multiple       Only two
+Usage                 Changeable     Fixed data
+
+
+18. REAL-TIME EXAMPLE IN AI TESTING
+----------------------------------------------------
+
+Suppose we are testing a RAG application and want
+to store fixed evaluation thresholds.
+
+thresholds = (0.80, 0.90, 0.85)
+
+faithfulness, relevancy, correctness = thresholds
+
+print(faithfulness)
+print(relevancy)
+print(correctness)
+
+Output:
+0.8
+0.9
+0.85
+
+We can use a tuple because these threshold values
+are intended to remain unchanged during testing.
+
+
+19. IMPORTANT INTERVIEW QUESTIONS AND ANSWERS
+----------------------------------------------------
+
+Q1. What is a tuple in Python?
+
+Ans:
+A tuple is an ordered, immutable collection of
+elements that allows duplicate values, heterogeneous
+data types and index-based access.
+
+
+Q2. Is a tuple mutable or immutable?
+
+Ans:
+Immutable.
+
+
+Q3. Is insertion order maintained in a tuple?
+
+Ans:
+Yes.
+
+
+Q4. Are duplicate elements allowed in a tuple?
+
+Ans:
+Yes.
+
+
+Q5. Can we insert null values in a tuple?
+
+Ans:
+Yes. Python uses None instead of null.
+
+Example:
+numbers = (10, None, 20)
+
+
+Q6. Can we store heterogeneous data in a tuple?
+
+Ans:
+Yes. A tuple can store different data types.
+
+Example:
+data = (10, "Python", True, 10.5)
+
+
+Q7. What is the default capacity of a tuple?
+
+Ans:
+A tuple does not have a predefined default capacity
+like Java ArrayList. Its length is fixed at creation.
+
+
+Q8. Can we add or remove elements from a tuple?
+
+Ans:
+No, because a tuple is immutable.
+
+
+Q9. How many built-in methods are available in tuple?
+
+Ans:
+Two methods:
+1. count()
+2. index()
+
+
+Q10. Can we store a list inside a tuple?
+
+Ans:
+Yes.
+
+data = (10, [20, 30], 40)
+
+data[1].append(50)
+
+print(data)
+
+Output:
+(10, [20, 30, 50], 40)
+
+Explanation:
+The tuple is immutable, but the list stored inside
+the tuple is mutable.
+
+
+Q11. Can we create an empty tuple?
+
+Ans:
+Yes.
+
+numbers = ()
+
+
+Q12. Can we create a single-element tuple?
+
+Ans:
+Yes, but a comma is mandatory.
+
+numbers = (10,)
+
+
+Q13. Does tuple support negative indexing?
+
+Ans:
+Yes.
+
+
+Q14. Does tuple support slicing?
+
+Ans:
+Yes.
+
+
+Q15. Can we convert a list into a tuple?
+
+Ans:
+Yes, using the tuple() function.
+
+
+Q16. Can we convert a tuple into a list?
+
+Ans:
+Yes, using the list() function.
+
+
+Q17. When should we use a tuple instead of a list?
+
+Ans:
+When we want to store a fixed collection of elements
+that should not be added, removed or replaced.
+
+
+Q18. Is there an equivalent of tuple in Java?
+
+Ans:
+Java does not have a directly equivalent built-in
+general-purpose tuple. However, an unmodifiable list
+created using List.of() provides similar behaviour.
+
+----------------------------------------------------
+
+***Methods Available in Tuple***
+
+Function	Example	Output
+len()	len(numbers)	5
+max()	max(numbers)	50
+min()	min(numbers)	10
+sum()	sum(numbers)	150
+sorted()	sorted(numbers)	[10, 20, 30, 40, 50]
+list()	list(numbers)	[30, 10, 50, 20, 40]
+reversed()	tuple(reversed(numbers))	(40, 20, 50, 10, 30)
+any()	any(numbers)	True
+all()	all(numbers)	True
+
+-------------------------------------------------------
+
+**** Methods Not Available in Tuple
+- append()
+- extend()
+- insert()
+- remove()
+- pop()
+- clear()
+- sort()
+- reverse()
+- copy()
+
+
+====================================================
+               QUICK REVISION
+====================================================
+
+Tuple          : Ordered and immutable collection
+Syntax         : (10, 20, 30)
+Insertion order: Maintained
+Duplicates     : Allowed
+None values    : Allowed
+Different types: Allowed
+Default capacity: No predefined capacity
+Indexing       : Supported
+Slicing        : Supported
+Methods        : count(), index()
+Modification   : Not allowed
+
+====================================================
+
+==================================================
+                 SET IN PYTHON
+==================================================
+
+1. DEFINITION
+--------------------------------------------------
+A set in Python is an unordered, mutable collection
+of unique elements.
+
+It does not allow duplicate elements.
+
+Sets are represented using curly brackets {}.
+
+
+2. CHARACTERISTICS OF SET
+--------------------------------------------------
+1. Duplicate elements are not allowed.
+2. Insertion order is not maintained.
+3. Mutable (allows modification).
+4. Indexing is not supported.
+5. Slicing is not supported.
+6. Different data types are allowed.
+7. None insertion is allowed.
+8. Size is dynamic.
+9. Elements must be hashable.
+
+
+3. CREATING A SET
+--------------------------------------------------
+numbers = {10, 20, 30, 40}
+
+print(numbers)
+print(type(numbers))
+
+Possible Output:
+{10, 20, 30, 40}
+<class 'set'>
+
+
+4. CREATING AN EMPTY SET
+--------------------------------------------------
+numbers = set()
+
+print(type(numbers))
+
+Output:
+<class 'set'>
+
+Note:
+numbers = {} creates an empty dictionary, not a set.
+
+
+5. DUPLICATE ELEMENTS
+--------------------------------------------------
+numbers = {10, 20, 10, 30, 20}
+
+print(numbers)
+
+Possible Output:
+{10, 20, 30}
+
+Duplicate elements are automatically removed.
+
+
+6. DIFFERENT DATA TYPES
+--------------------------------------------------
+data = {10, "Python", 25.5, True, None}
+
+print(data)
+
+Note:
+Lists, dictionaries and regular sets cannot be
+stored as elements inside a set.
+
+
+==================================================
+              IMPORTANT SET METHODS
+==================================================
+
+1. add()
+--------------------------------------------------
+Adds a single element to the set.
+
+numbers = {10, 20, 30}
+numbers.add(40)
+
+print(numbers)
+
+Output:
+{10, 20, 30, 40}
+
+
+2. update()
+--------------------------------------------------
+Adds multiple elements to the set.
+
+numbers = {10, 20, 30}
+numbers.update([40, 50])
+
+print(numbers)
+
+Output:
+{10, 20, 30, 40, 50}
+
+
+3. remove()
+--------------------------------------------------
+Removes a specified element from the set.
+Raises KeyError if the element does not exist.
+
+numbers = {10, 20, 30}
+numbers.remove(20)
+
+print(numbers)
+
+Output:
+{10, 30}
+
+
+4. discard()
+--------------------------------------------------
+Removes a specified element from the set.
+Does not raise an error if the element is absent.
+
+numbers = {10, 20, 30}
+numbers.discard(50)
+
+print(numbers)
+
+Output:
+{10, 20, 30}
+
+
+5. pop()
+--------------------------------------------------
+Removes and returns an arbitrary element.
+
+numbers = {10, 20, 30}
+
+print(numbers.pop())
+
+Possible Output:
+10
+
+Note:
+We cannot guarantee which element will be removed.
+
+
+6. clear()
+--------------------------------------------------
+Removes all elements from the set.
+
+numbers = {10, 20, 30}
+numbers.clear()
+
+print(numbers)
+
+Output:
+set()
+
+
+7. copy()
+--------------------------------------------------
+Creates a shallow copy of the set.
+
+a = {10, 20, 30}
+b = a.copy()
+
+print(b)
+
+Output:
+{10, 20, 30}
+
+
+8. union()
+--------------------------------------------------
+Returns all unique elements from both sets.
+
+a = {10, 20, 30}
+b = {20, 30, 40}
+
+print(a.union(b))
+
+Output:
+{10, 20, 30, 40}
+
+Alternative:
+print(a | b)
+
+
+9. intersection()
+--------------------------------------------------
+Returns common elements from both sets.
+
+a = {10, 20, 30}
+b = {20, 30, 40}
+
+print(a.intersection(b))
+
+Output:
+{20, 30}
+
+Alternative:
+print(a & b)
+
+
+10. difference()
+--------------------------------------------------
+Returns elements present in the first set but
+not present in the second set.
+
+a = {10, 20, 30}
+b = {20, 30, 40}
+
+print(a.difference(b))
+
+Output:
+{10}
+
+Alternative:
+print(a - b)
+
+
+11. symmetric_difference()
+--------------------------------------------------
+Returns elements present in either set but
+not in both sets.
+
+a = {10, 20, 30}
+b = {20, 30, 40}
+
+print(a.symmetric_difference(b))
+
+Output:
+{10, 40}
+
+Alternative:
+print(a ^ b)
+
+
+12. issubset()
+--------------------------------------------------
+Checks whether all elements of the first set
+are present in the second set.
+
+a = {10, 20}
+b = {10, 20, 30}
+
+print(a.issubset(b))
+
+Output:
+True
+
+
+13. issuperset()
+--------------------------------------------------
+Checks whether the first set contains all
+elements of the second set.
+
+a = {10, 20, 30}
+b = {10, 20}
+
+print(a.issuperset(b))
+
+Output:
+True
+
+
+14. isdisjoint()
+--------------------------------------------------
+Checks whether two sets have no common elements.
+
+a = {10, 20}
+b = {30, 40}
+
+print(a.isdisjoint(b))
+
+Output:
+True
+
+
+==================================================
+             IMPORTANT BUILT-IN FUNCTIONS
+==================================================
+
+numbers = {10, 20, 30, 40}
+
+print(len(numbers))      # 4
+print(max(numbers))      # 40
+print(min(numbers))      # 10
+print(sum(numbers))      # 100
+print(sorted(numbers))   # [10, 20, 30, 40]
+
+Note:
+sorted() returns a new list, not a set.
+
+Set output order is not guaranteed. The outputs
+shown in these notes are possible outputs.
+
+
+==================================================
+           ITERATING THROUGH A SET
+==================================================
+
+numbers = {10, 20, 30}
+
+for num in numbers:
+    print(num)
+
+Possible Output:
+10
+20
+30
+
+
+==================================================
+             MEMBERSHIP OPERATORS
+==================================================
+
+numbers = {10, 20, 30}
+
+print(20 in numbers)
+print(50 not in numbers)
+
+Output:
+True
+True
+
+
+==================================================
+       DIFFERENCE BETWEEN REMOVE AND DISCARD
+==================================================
+
+remove():
+Raises KeyError if the element does not exist.
+
+discard():
+Does not raise an error if the element is absent.
+
+
+==================================================
+        DIFFERENCE BETWEEN LIST, TUPLE AND SET
+==================================================
+
+Property           List       Tuple      Set
+--------------------------------------------------
+Syntax             []         ()         {}
+Ordered            Yes        Yes        No
+Mutable            Yes        No         Yes
+Duplicates         Yes        Yes        No
+Indexing           Yes        Yes        No
+Slicing            Yes        Yes        No
+None allowed       Yes        Yes        Yes
+
+
+==================================================
+          PYTHON SET VS JAVA HASHSET
+==================================================
+
+Python Set is similar to Java HashSet.
+
+Both:
+1. Do not allow duplicate elements.
+2. Do not guarantee insertion order.
+3. Allow adding and removing elements.
+4. Do not support index-based access.
+
+
+==================================================
+         REAL-TIME AUTOMATION TESTING USES
+==================================================
+
+1. Removing duplicate test data.
+2. Comparing API response values.
+3. Comparing database records.
+4. Finding common test cases.
+5. Identifying missing records.
+6. Comparing retrieved document IDs in RAG testing.
+
+
+Example 1: Removing duplicates from a list
+
+numbers = [10, 20, 10, 30, 20]
+
+result = set(numbers)
+
+print(result)
+
+Output:
+{10, 20, 30}
+
+
+Example 2: Finding common test cases
+
+smoke = {"TC01", "TC02", "TC03"}
+regression = {"TC02", "TC03", "TC04"}
+
+print(smoke.intersection(regression))
+
+Output:
+{'TC02', 'TC03'}
+
+
+==================================================
+              INTERVIEW-READY ANSWER
+==================================================
+
+What is a set in Python?
+
+A set in Python is a built-in collection data type
+used to store unique, hashable elements.
+
+It is unordered, mutable and does not support
+duplicate elements or index-based access.
+
+It supports mathematical operations such as union,
+intersection, difference and symmetric difference.
+
+==================================================

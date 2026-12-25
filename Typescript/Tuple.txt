@@ -1,0 +1,20 @@
+A tuple in TypeScript is an array with a fixed number of elements, where each position has a specific type.
+
+let user: [string, number, boolean] = ["Suraj", 30, true];
+
+console.log(user[0]); // Suraj
+console.log(user[1]); // 30
+console.log(user[2]); // true
+
+The expected order is:
+
+Position 0 → string
+Position 1 → number
+Position 2 → Boolean
+
+Putting values in the wrong order causes an error:
+
+// Error: First value must be a string
+let user: [string, number] = [30, "Suraj"];
+
+

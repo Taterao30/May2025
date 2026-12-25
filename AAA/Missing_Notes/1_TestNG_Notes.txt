@@ -1,0 +1,418 @@
+1)Data Provider how to use 
+
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+public class LoginTestUsingDataProvider {
+
+    @DataProvider
+    public String[][] loginData() {
+        return new String[][] {
+            {"john.doe1234@example.com", "test123"},
+            {"jane.smith321@example.com", "test321"},
+            {"laura.taylor1234@example.com", "test123"}
+        };
+    }
+
+    @Test(dataProvider = "loginData")
+    public void verifyLogin(String email, String password) {
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            driver.get("https://demowebshop.tricentis.com/login");
+
+            driver.findElement(By.id("Email")).sendKeys(email);
+            driver.findElement(By.id("Password")).sendKeys(password);
+            driver.findElement(By.xpath("//input[@value='Log in']")).click();
+
+            By logoutLink = By.xpath("//a[normalize-space()='Log out']");
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            wait.withMessage("The Log out link did not become visible after login");
+            wait.until(ExpectedConditions.visibilityOfElementLocated(logoutLink));
+        } finally {
+            driver.quit();
+        }
+    }
+}
+
+====================================================================================================================
+10)Hit 10 user positive and negative and do the validation
+
+
+SELENIUM JAVA | REGISTRATION TEST WITH TESTNG DATAPROVIDER
+
+TestNG runs the same test once per row: 5 valid and 5 invalid cases.
+Valid data should show the registration success message. Invalid data
+should show the expected validation error and leave the success
+message hidden. When the application behaves correctly, all 10 tests pass.
+
+This example uses Selenium 4 and TestNG. Copy each class below into its
+own .java file in the same package. Set -Dregistration.url to your QA
+registration page. Update the sample locators and messages to match
+your page. The example assumes gender uses radio buttons, starts
+unselected, and validation errors appear in the page HTML. Use fresh
+valid mobile numbers on reruns if registration requires unique numbers.
+
+REGISTRATION PAGE OBJECT | RegistrationPage.java
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class RegistrationPage {
+
+    private final WebDriver driver;
+    private final String registrationUrl;
+
+    private final By firstNameInput = By.id("firstName");
+    private final By lastNameInput = By.id("lastName");
+    private final By mobileInput = By.id("mobile");
+    private final By maleRadio = By.id("genderMale");
+    private final By femaleRadio = By.id("genderFemale");
+    private final By registerButton = By.id("registerBtn");
+    private final By successMessage = By.id("successMessage");
+    private final By validationMessage = By.cssSelector(".validation-error");
+
+    public RegistrationPage(WebDriver driver, String registrationUrl) {
+        this.driver = driver;
+        this.registrationUrl = registrationUrl;
+    }
+
+    public void open() {
+        driver.get(registrationUrl);
+    }
+
+    public void enterFirstName(String firstName) {
+        driver.findElement(firstNameInput).sendKeys(firstName);
+    }
+
+    public void enterLastName(String lastName) {
+        driver.findElement(lastNameInput).sendKeys(lastName);
+    }
+
+    public void enterMobile(String mobile) {
+        driver.findElement(mobileInput).sendKeys(mobile);
+    }
+
+    public void selectGender(String gender) {
+        switch (gender) {
+            case "Male":
+                driver.findElement(maleRadio).click();
+                break;
+            case "Female":
+                driver.findElement(femaleRadio).click();
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown gender: " + gender);
+        }
+    }
+
+    public void clickRegister() {
+        driver.findElement(registerButton).click();
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.or(
+                ExpectedConditions.visibilityOfElementLocated(successMessage),
+                ExpectedConditions.visibilityOfElementLocated(validationMessage)));
+    }
+
+    public boolean isSuccessMessageDisplayed() {
+        for (WebElement message : driver.findElements(successMessage)) {
+            if (message.isDisplayed()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public String getValidationMessage() {
+        for (WebElement message : driver.findElements(validationMessage)) {
+            if (message.isDisplayed()) {
+                return message.getText();
+            }
+        }
+        throw new AssertionError("No visible validation message");
+    }
+}
+
+
+TESTNG TEST | RegistrationTest.java
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+public class RegistrationTest {
+
+    @DataProvider(name = "registrationData")
+    public Object[][] registrationData() {
+        return new Object[][] {
+            // First name, last name, mobile, gender, expected success, expected error
+            {"Amit", "Patil", "9876543210", "Male", true, ""},
+            {"Priya", "Sharma", "9876543211", "Female", true, ""},
+            {"Rahul", "Jadhav", "9876543212", "Male", true, ""},
+            {"Neha", "More", "9876543213", "Female", true, ""},
+            {"Pooja", "Deshmukh", "9876543214", "Female", true, ""},
+
+            {"", "Patil", "9876543215", "Male", false, "First name is required"},
+            {"Priya", "", "9876543216", "Female", false, "Last name is required"},
+            {"Rahul", "Jadhav", "", "Male", false, "Mobile number is required"},
+            {"Neha", "More", "12345", "Female", false, "Enter a valid mobile number"},
+            {"Pooja", "Deshmukh", "9876543217", "", false, "Please select a gender"}
+        };
+    }
+
+    @Test(dataProvider = "registrationData")
+    public void verifyRegistration(String firstName, String lastName,
+                                   String mobile, String gender,
+                                   boolean expectedSuccess, String expectedError) {
+        String registrationUrl = System.getProperty("registration.url", "");
+        Assert.assertFalse(registrationUrl.trim().isEmpty(),
+                "Set -Dregistration.url to the registration page URL");
+
+        WebDriver driver = new ChromeDriver();
+        try {
+            RegistrationPage registrationPage =
+                    new RegistrationPage(driver, registrationUrl);
+            registrationPage.open();
+            registrationPage.enterFirstName(firstName);
+            registrationPage.enterLastName(lastName);
+            registrationPage.enterMobile(mobile);
+
+            if (!gender.isEmpty()) {
+                registrationPage.selectGender(gender);
+            }
+
+            registrationPage.clickRegister();
+
+            if (expectedSuccess) {
+                Assert.assertTrue(registrationPage.isSuccessMessageDisplayed(),
+                        "Valid user should be registered successfully");
+            } else {
+                Assert.assertFalse(registrationPage.isSuccessMessageDisplayed(),
+                        "Invalid user should be rejected");
+                Assert.assertEquals(registrationPage.getValidationMessage(),
+                        expectedError, "The validation message should match");
+            }
+        } finally {
+            driver.quit();
+        }
+    }
+}
+
+===================================================================================================
+If we  want to execute pick up the 2 rows at a time then we followe this
+
+
+package mytests;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+public class LoginTestUsingDataProvider {
+
+    @Test(dataProvider = "loginData")
+    public void verifyLogin(String email, String password) {
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            driver.get("https://demowebshop.tricentis.com/login");
+
+            driver.findElement(By.xpath("//input[@id='Email']")).sendKeys(email);
+            driver.findElement(By.xpath("//input[@id='Password']")).sendKeys(password);
+            driver.findElement(By.xpath("//input[@value='Log in']")).click();
+
+            boolean loginStatus = driver.findElement(
+                    By.xpath("//a[normalize-space()='Log out']")
+            ).isDisplayed();
+
+            Assert.assertTrue(loginStatus, "The Log out link should be visible");
+        } catch (NoSuchElementException e) {
+            Assert.fail("A required element was missing during the login test", e);
+        } finally {
+            driver.quit();
+        }
+    }
+
+    @DataProvider(parallel = true)
+    public String[][] loginData() {
+        return new String[][] {
+            {"john.doe1234@example.com", "test123"},
+            {"jane.smith321@example.com", "test321"},
+            {"laura.taylor1234@example.com", "test123"},
+            {"john.doe1234@example.com", "test123"},
+            {"jane.smith321@example.com", "test321"},
+            {"laura.taylor1234@example.com", "test123"}
+        };
+    }
+}
+-------------------------------------------------------------------------------
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="dpsuite" data-provider-thread-count="2">
+    <test name="dptest">
+        <classes>
+            <class name="mytests.LoginTestUsingDataProvider"/>
+        </classes>
+    </test>
+</suite>
+
+===================================================================================================
+Use indeces
+
+
+package mytests;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+public class LoginTestUsingDataProvider {
+
+    @Test(dataProvider = "loginData")
+    public void verifyLogin(String email, String password) {
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            driver.get("https://demowebshop.tricentis.com/login");
+
+            driver.findElement(By.id("Email")).sendKeys(email);
+            driver.findElement(By.id("Password")).sendKeys(password);
+            driver.findElement(By.xpath("//input[@value='Log in']")).click();
+
+            By logoutLink = By.xpath("//a[normalize-space()='Log out']");
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+            wait.until(ExpectedConditions.visibilityOfElementLocated(logoutLink));
+        } catch (TimeoutException e) {
+            Assert.fail("Timed out during login for " + email, e);
+        } finally {
+            driver.quit();
+        }
+    }
+
+    @DataProvider(parallel = true, indices = {0, 1})
+    public String[][] loginData() {
+        return new String[][] {
+            {"john.doe1234@example.com", "test123"},      // Index 0
+            {"jane.smith321@example.com", "test321"},     // Index 1
+            {"laura.taylor1234@example.com", "test123"},  // Index 2
+            {"john.doe1234@example.com", "test123"},      // Index 3
+            {"jane.smith321@example.com", "test321"},     // Index 4
+            {"laura.taylor1234@example.com", "test123"}   // Index 5
+        };
+    }
+}
+
+--------------------------------------------------------------------------------------------
+
+XML:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="dpsuite" data-provider-thread-count="2">
+    <test name="dptest">
+        <classes>
+            <class name="mytests.LoginTestUsingDataProvider"/>
+        </classes>
+    </test>
+</suite>
+
+===================================================================================================
+
+How to achive the parallel testing
+
+
+package mytests;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.Test;
+
+public class DriverTest2 {
+
+    private static final ThreadLocal<WebDriver> tdriver = new ThreadLocal<>();
+
+    public void setDriver(WebDriver driver) {
+        tdriver.set(driver);
+    }
+
+    public WebDriver getDriver() {
+        return tdriver.get();
+    }
+
+    @Test
+    public void myTest1() {
+        setDriver(new ChromeDriver());
+
+        getDriver().get("https://www.google.com/");
+        System.out.println("Chrome title: " + getDriver().getTitle());
+    }
+
+    @Test
+    public void myTest2() {
+        setDriver(new EdgeDriver());
+
+        getDriver().get("https://www.bing.com/");
+        System.out.println("Edge title: " + getDriver().getTitle());
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        WebDriver driver = getDriver();
+
+        try {
+            if (driver != null) {
+                driver.quit();
+            }
+        } finally {
+            tdriver.remove();
+        }
+    }
+}
+-----------------------------------------------------------------------
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="CrossBrowserSuite" parallel="methods" thread-count="2">
+    <test name="ChromeAndEdgeTests">
+        <classes>
+            <class name="mytests.DriverTest2"/>
+        </classes>
+    </test>
+</suite>
+
+============================================================================

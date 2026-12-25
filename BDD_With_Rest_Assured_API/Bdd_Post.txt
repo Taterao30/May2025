@@ -1,0 +1,91 @@
+Feature: Create an emergency contact
+
+  Scenario: Create a contact with valid details
+    Given the contact request body is
+      """
+      {"firstname":"Priya","mobile":"9000000121","city":"New Delhi"}
+      """
+    When I send a POST request to "/contacts"
+    Then the response status code should be 201
+    And the response should contain a contact ID
+    And the response contact details should match the request
+
+  Scenario: Reject a contact when mobile is missing
+    Given the contact request body is
+      """
+      {"firstname":"Anil","city":"Pune"}
+      """
+    When I send a POST request to "/contacts"
+    Then the response status code should be 400
+    And the error for "mobile" should indicate that it is required
+
+
+===============================================================
+
+package stepdefinitions;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.restassured.http.ContentType;
+import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.equalTo;
+import static org.junit.Assert.assertTrue;
+
+public class ContactSteps {
+
+    private String requestBody;
+    private Response response;
+
+    @Given("the contact request body is")
+    public void prepareRequestBody(String json) {
+        requestBody = json;
+    }
+
+    @When("I send a POST request to {string}")
+    public void sendPostRequest(String endpoint) {
+        response = given()
+                .baseUri(System.getProperty("api.baseUri", "http://localhost:8080"))
+                .contentType(ContentType.JSON)
+                .body(requestBody)
+                .when()
+                .post(endpoint);
+    }
+
+    @Then("the response status code should be {int}")
+    public void verifyStatusCode(int expectedStatus) {
+        response.then()
+                .log().ifValidationFails()
+                .statusCode(expectedStatus);
+    }
+
+    @Then("the response should contain a contact ID")
+    public void verifyContactId() {
+        Object id = response.jsonPath().get("id");
+        assertTrue("Expected a numeric or non-blank contact ID",
+                id instanceof Number
+                        || (id instanceof String && !((String) id).trim().isEmpty()));
+    }
+
+    @Then("the response contact details should match the request")
+    public void verifyContactDetails() {
+        JsonPath expected = JsonPath.from(requestBody);
+
+        response.then()
+                .log().ifValidationFails()
+                .body("firstname", equalTo(expected.getString("firstname")))
+                .body("mobile", equalTo(expected.getString("mobile")))
+                .body("city", equalTo(expected.getString("city")));
+    }
+
+    @Then("the error for {string} should indicate that it is required")
+    public void verifyRequiredFieldError(String field) {
+        response.then()
+                .log().ifValidationFails()
+                .body("errors." + field, containsString("required"));
+    }
+}

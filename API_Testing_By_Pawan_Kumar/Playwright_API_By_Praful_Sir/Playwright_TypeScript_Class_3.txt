@@ -1,0 +1,821 @@
+﻿API Automation using Playwright 
+=======================================================================================
+Demo1.spec.ts
+
+import { test, request, type APIRequestContext } from '@playwright/test';
+
+let id: number | string;
+let apiContext: APIRequestContext;
+
+test("create new employee Resource", async () =>{
+
+	const basicAuthentication = 
+		{
+			username : 'admin',
+			password : 'admin123'
+		};	
+
+	const contentTypeHeader = 
+		{
+			"content-type" : "application/json";
+		}
+	
+
+	apiContext = await request.newContext({httpCredentials : basicAuthentication, extraHTTPHeaders: contentTypeHeader});
+	
+	const requestPayload = 
+		{
+			"firstName": "Snehal",
+			"lastName": "gade",
+			"address": "Pune",
+			"mobileNumber": "9090901123",
+			"country": "India",
+			"email": "Snehal@gmail.com"
+		};
+
+
+		
+	
+	const response = await apiContext.post("http://localhost:9196/api/employees", { data : requestPayload});
+
+	let responsePayload: { id: number | string } = await response.json();
+
+	id = responsePayload.id;
+	
+	console.log(responsePayload);
+
+	const status = response.status();	
+	console.log(status);
+
+
+});
+
+=======================================================================================
+
+test("Retrieve created new resources", async () =>{
+
+	const response = await apiContext.get(`http://localhost:9196/api/employees/${id}`);
+
+	const responsePayload: unknown = await response.json();
+
+	console.log(responsePayload);
+	const status = response.status();	
+	console.log(status);
+
+});
+
+=======================================================================================
+test("Updated created new resource", async () =>{
+
+	const requestPayload = 
+		{
+			"firstName": "mayur",
+			"lastName": "shide",
+			"address": "Pune",
+			"mobileNumber": "9090901123",
+			"country": "India",
+			"email": "mayur@gmail.com"
+		};
+
+	
+	const response = await apiContext.put(`http://localhost:9196/api/employees/${id}`, { data : requestPayload });
+
+	const responsePayload: unknown = await response.json();
+
+	console.log(responsePayload);
+
+	const status = response.status();	
+	console.log(status);
+
+});
+
+=======================================================================================
+
+test("delete created new resource", async () =>{
+	
+	const response = await apiContext.delete(`http://localhost:9196/api/employees/${id}`);
+	
+	const status = response.status();	
+	console.log(status);
+
+});
+=======================================================================================
+import { test, request, expect, type APIRequestContext } from '@playwright/test';
+
+let id: number | string;
+let apiContext: APIRequestContext;
+
+test("Create new Employee Entity", async () =>{
+    
+    const basicAuthentication = 
+    {
+        username : 'admin',
+        password : 'admin123'
+    };
+
+    apiContext = await request.newContext({ httpCredentials : basicAuthentication });
+
+	const requestPayload = 
+		{
+			"firstName": "Anand",
+			"lastName": "Patil",
+			"address": "Pune",
+			"mobileNumber": "9090901123",
+			"country": "India",
+			"email": "anand@gmail.com"
+		};
+    
+    const response = await apiContext.post("http://localhost:9196/api/employees", {data : requestPayload });
+
+    const responsePayload: { id: number | string } = await response.json();
+    
+    id = responsePayload.id;
+    console.log("POST Request Response Payload -------------->> ")
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= POST Request Completed ======================== ")
+
+});
+
+
+test("Retrieve Created New Entity", async () =>{
+
+    console.log(" ================= GET Request Start Executing ======================== ")
+    
+    const response = await apiContext.get(`http://localhost:9196/api/employees/${id}`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= GET Request Completed ======================== ")
+
+});
+
+
+test("Updated Created Entity", async () =>{
+
+    console.log(" ================= PUT Request Started ======================== ")
+
+    const requestPayload = 
+    {
+    "firstName": "Asmit",
+    "lastName": "Kadam",
+    "address": "Mumbai",
+    "mobileNumber": "90909011",
+    "country": "India",
+    "email": "asmit@gmail.com"
+    }
+
+    const response = await apiContext.put(`http://localhost:9196/api/employees/${id}`, {data : requestPayload});
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= PUT Request Completed ======================== ")
+
+
+});
+
+
+test("Delete Created Entity", async () =>{
+
+    console.log(" ================= Delete Request Started ======================== ")
+
+    const response = await apiContext.delete(`http://localhost:9196/api/employees/${id}`);
+
+    const a = response.status();
+    console.log(a);
+
+
+    console.log(" ================= Delete Request Completed ======================== ")
+
+});
+
+=======================================================================================
+
+Hooks in Playwright
+	- hooks are used to mention pre-condition and post conditions
+	- there are 2 types hooks in playwright
+	1) pre-condition hooks
+	2) post- condition hooks
+
+	1) pre-condition hooks
+		there are 2 types in Pre-condition hooks
+		i) beforeAll
+				- beforeAll() block is pre-condition for all the test cases.
+				- e.g. if we have 100 test cases present in files, if we mention beforeAll() block then it will execute this block only one time. 
+
+
+		ii) beforeEach()
+				-  beforeEach() block is precondition for each and every test cases.					
+				-e.g. if we have 100 test cases are present in file and if we mention beforeEach() block then it will execute before each and every test cases that means 100 times.
+
+
+	2) post- condition hooks
+		- there are 2 types of post conditions are present
+		i) afterAll()
+				- afterAll() block is post-condition for all test cases.
+				- e.g. if we have 100 test cases present in files, if we mention afterAll() block then it will execute this block only one time. 
+
+		ii) afterEach()
+				-  afterEach() block is postcondition for each and every test cases.					
+				-e.g. if we have 100 test cases are present in file and if we mention afterEach() block then it will execute after each and every test cases that means 100 times.
+
+
+e.g.
+	beforeAll
+	beforeEach
+	test("1")
+	test("2")
+	test("3")
+	afterEach
+	afterAll
+
+execution Sequence 
+	
+	beforeAll
+			beforeEach
+			test("1")
+			afterEach
+
+			beforeEach
+			test("2")
+			afterEach
+
+			beforeEach
+			test("3")
+			afterEach
+
+	afterAll
+
+syntax:
+		test.beforeAll("Pre-conditin message", async () =>{
+
+		});
+
+
+		test.beforeEach("Pre-conditin message", async () =>{
+
+		});
+
+		test.afterEach("Post-conditin message", async () =>{
+
+		});
+
+
+		test.afterAll("Post-conditin message", async () =>{
+
+		});
+
+
+
+import { test, request, expect, type APIRequestContext } from '@playwright/test';
+
+let id: number | string;
+let apiContext: APIRequestContext;
+
+test.beforeAll("get api context and set basic Authentication", async () =>{
+
+    const basicAuthentication = 
+    {
+        username : 'admin',
+        password : 'admin123'
+    };
+
+    apiContext = await request.newContext({ httpCredentials : basicAuthentication });
+
+});
+
+
+test("Create new Employee Entity", async () =>{
+    
+
+	const requestPayload = 
+		{
+			"firstName": "Anand",
+			"lastName": "Patil",
+			"address": "Pune",
+			"mobileNumber": "9090901123",
+			"country": "India",
+			"email": "anand@gmail.com"
+		};
+    
+    const response = await apiContext.post("http://localhost:9196/api/employees", {data : requestPayload });
+
+    const responsePayload: { id: number | string } = await response.json();
+    
+    id = responsePayload.id;
+    console.log("POST Request Response Payload -------------->> ")
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= POST Request Completed ======================== ")
+
+});
+
+
+test("Retrieve Created New Entity", async () =>{
+
+    console.log(" ================= GET Request Start Executing ======================== ")
+    
+    const response = await apiContext.get(`http://localhost:9196/api/employees/${id}`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= GET Request Completed ======================== ")
+
+});
+
+
+test("Updated Created Entity", async () =>{
+
+    console.log(" ================= PUT Request Started ======================== ")
+
+    const requestPayload = 
+    {
+    "firstName": "Asmit",
+    "lastName": "Kadam",
+    "address": "Mumbai",
+    "mobileNumber": "90909011",
+    "country": "India",
+    "email": "asmit@gmail.com"
+    }
+
+    const response = await apiContext.put(`http://localhost:9196/api/employees/${id}`, {data : requestPayload});
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= PUT Request Completed ======================== ")
+
+
+});
+
+
+test("Delete Created Entity", async () =>{
+
+    console.log(" ================= Delete Request Started ======================== ")
+
+    const response = await apiContext.delete(`http://localhost:9196/api/employees/${id}`);
+
+    const a = response.status();
+    console.log(a);
+
+
+    console.log(" ================= Delete Request Completed ======================== ")
+
+});
+
+========================================================================================================
+import { test } from '@playwright/test';
+
+test.beforeAll("Before All Block", async () =>{
+
+    console.log("Before All Block ....");
+});
+
+test.beforeEach("Before Each Block", async () =>{
+
+    console.log("Before Each Block...")
+});
+
+test("Test Cases 1", async () =>{
+    console.log("Test Cases 1");
+});
+
+
+test("Test Cases 2", async () =>{
+    console.log("Test Cases 2");
+});
+
+test("Test Cases 3", async () =>{
+    console.log("Test Cases 3");
+});
+
+test.afterEach("After Each Block", async () =>{
+
+    console.log("After Each block ...");
+});
+
+
+test.afterAll("After All Block", async () =>{
+    console.log("After All Block ...")
+});
+==============================================================================================================
+import { test } from '@playwright/test';
+
+test.beforeAll("Before All Block", async () =>{
+
+    console.log("Before All Block ....");
+});
+
+test.beforeEach("Before Each Block", async () =>{
+
+    console.log("Before Each Block...")
+});
+
+test("Test Cases 1", async () =>{
+    console.log("Test Cases 1");
+});
+
+
+test("Test Cases 2", async () =>{
+    console.log("Test Cases 2");
+});
+
+test("Test Cases 3", async () =>{
+    console.log("Test Cases 3");
+});
+
+test.afterEach("After Each Block", async () =>{
+
+    console.log("After Each block ...");
+});
+
+
+test.afterAll("After All Block", async () =>{
+    console.log("After All Block ...")
+});
+=======================================================================================================================
+How to generate dynamic test data ?
+	- we use faker library or dependency to generate dynamic test data or unique test data.
+	
+	- install faker library
+					npm install @faker-js/faker
+
+	- generate unique first name
+		
+					const fname = faker.person.firstName();
+
+	- generate unique last name
+
+					const lname = faker.person.lastName();
+
+	- generate unique full name
+
+					const fullName = faker.person.fullName();
+
+	- generate unique email id
+
+					const email = faker.internet.email();
+
+	- generate unique username
+
+					const username = faker.internet.username();
+
+	- generate unique passwword
+					const password = faker.internet.password();
+
+	- generate unique domain name
+
+					const domain = faker.internet.domain();
+
+	- generate unqiue city name
+
+					const city = faker.location.city();
+
+	- generate unqiue state name
+
+					const state = faker.location.state();
+
+
+	- generate unqiue country name
+
+					const country = faker.location.country();
+
+
+	etc..
+
+
+import { faker } from '@faker-js/faker';
+
+
+const fname = faker.person.firstName();
+console.log(fname);
+
+const lname = faker.person.lastName();
+console.log(lname);
+
+const fullName = faker.person.fullName();
+console.log(fullName);
+
+
+const email = faker.internet.email();
+console.log(email);
+
+const username = faker.internet.username();
+console.log(username);
+
+const password = faker.internet.password();
+console.log(password);
+
+const number = faker.number.int({ min: 100, max : 999 });
+console.log(number);
+
+====================================================================================
+import { test, request, expect, type APIRequestContext } from '@playwright/test';
+import { faker } from '@faker-js/faker';
+
+
+let id: number | string;
+let apiContext: APIRequestContext;
+
+test.beforeAll("get api context and set basic Authentication", async () =>{
+
+    const basicAuthentication = 
+    {
+        username : 'admin',
+        password : 'admin123'
+    };
+
+    apiContext = await request.newContext({ httpCredentials : basicAuthentication });
+
+});
+
+
+test("Create new Employee Entity", async () =>{
+    
+
+	const requestPayload = 
+		{
+			"firstName": faker.person.firstName(),
+			"lastName":  faker.person.lastName(),
+			"address": faker.location.city(),
+			"mobileNumber": faker.number.int({min:9090901111, max: 9090909999}),
+			"country": faker.location.country(),
+			"email": faker.internet.email()
+		};
+    
+    const response = await apiContext.post("http://localhost:9196/api/employees", {data : requestPayload });
+
+    const responsePayload: { id: number | string } = await response.json();
+    
+    id = responsePayload.id;
+    console.log("POST Request Response Payload -------------->> ")
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= POST Request Completed ======================== ")
+
+});
+
+
+test("Retrieve Created New Entity", async () =>{
+
+    console.log(" ================= GET Request Start Executing ======================== ")
+    
+    const response = await apiContext.get(`http://localhost:9196/api/employees/${id}`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= GET Request Completed ======================== ")
+
+});
+
+
+test("Updated Created Entity", async () =>{
+
+    console.log(" ================= PUT Request Started ======================== ")
+
+    const requestPayload = 
+    {
+    "firstName": faker.person.firstName(),
+    "lastName": faker.person.lastName(),
+    "address": faker.location.city(),
+    "mobileNumber": faker.number.int({min : 909090000, max : 9999999999}),
+    "country": faker.location.country(),
+    "email": faker.internet.email()
+    }
+
+    const response = await apiContext.put(`http://localhost:9196/api/employees/${id}`, {data : requestPayload});
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= PUT Request Completed ======================== ")
+
+
+});
+
+
+test("Delete Created Entity", async () =>{
+
+    console.log(" ================= Delete Request Started ======================== ")
+
+    const response = await apiContext.delete(`http://localhost:9196/api/employees/${id}`);
+
+    const a = response.status();
+    console.log(a);
+
+
+    console.log(" ================= Delete Request Completed ======================== ")
+
+});
+
+
+import { test, request, expect, type APIRequestContext } from '@playwright/test';
+import { faker } from '@faker-js/faker';
+
+
+let id: number | string;
+let apiContext: APIRequestContext;
+
+test.beforeAll("get api context and set basic Authentication", async () =>{
+
+    const basicAuthentication = 
+    {
+        username : 'admin',
+        password : 'admin123'
+    };
+
+    apiContext = await request.newContext({ httpCredentials : basicAuthentication });
+
+});
+
+
+test("Create newEmployee Resource", async () =>{
+    
+
+	const requestPayload = 
+		{
+			"firstName": faker.person.firstName(),
+			"lastName":  faker.person.lastName(),
+			"address": faker.location.city(),
+			"mobileNumber": faker.number.int({min:9090901111, max: 9090909999}),
+			"country": faker.location.country(),
+			"email": faker.internet.email()
+		};
+    
+    const response = await apiContext.post("http://localhost:9196/api/employees", {data : requestPayload });
+
+    const responsePayload: { id: number | string } = await response.json();
+    
+    id = responsePayload.id;
+    console.log("POST Request Response Payload -------------->> ")
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= POST Request Completed ======================== ")
+
+});
+
+
+test("Retrieve Created New Resource", async () =>{
+
+    console.log(" ================= GET Request Start Executing ======================== ")
+    
+    const response = await apiContext.get(`http://localhost:9196/api/employees/${id}`);
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= GET Request Completed ======================== ")
+
+});
+
+
+test("Updated Created Entity", async () =>{
+
+    console.log(" ================= PUT Request Started ======================== ")
+
+    const requestPayload = 
+    {
+    "firstName": faker.person.firstName(),
+    "lastName": faker.person.lastName(),
+    "address": faker.location.city(),
+    "mobileNumber": faker.number.int({min : 909090000, max : 9999999999}),
+    "country": faker.location.country(),
+    "email": faker.internet.email()
+    }
+
+    const response = await apiContext.put(`http://localhost:9196/api/employees/${id}`, {data : requestPayload});
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+    const a = response.status();
+    console.log(a);
+    
+
+    console.log(" ================= PUT Request Completed ======================== ")
+
+
+});
+
+
+test("Delete Created Entity", async () =>{
+
+    console.log(" ================= Delete Request Started ======================== ")
+
+    const response = await apiContext.delete(`http://localhost:9196/api/employees/${id}`);
+
+    const a = response.status();
+    console.log(a);
+
+
+    console.log(" ================= Delete Request Completed ======================== ")
+
+});
+
+===============================================================================================
+How to execute same test cases multiple times?
+
+	npx playwright test Demo1.spec.ts --repeat-each = 2
+
+
+===============================================================================================
+how to execute specific test cases?
+		or
+how to execute 10 test cases out of 100 test cases
+
+		- we mention command tagname for all 10 test cases and then we use this tagname in commands by using --grep followed by tagname
+
+	npx playwright test Demo1.spec.ts --grep '@tagname/commanName'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

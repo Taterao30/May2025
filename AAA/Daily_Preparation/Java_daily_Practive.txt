@@ -1,0 +1,1152 @@
+
+1)Find the min element of an array
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {5, 10, 30, 50, 40};
+
+        int min = Integer.MAX_VALUE;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+
+        System.out.println(min);
+    }
+}
+
+Output: 5
+
+***Using java 8
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {5, 10, 30, 50, 40};
+
+        int min = Arrays.stream(arr)
+                        .min()
+                        .getAsInt();
+
+        System.out.println(min);
+    }
+}
+============================================================================
+2)Find the second min array element
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {5, 10, 30, 50, 40};
+
+        int min = Integer.MAX_VALUE;
+        int sec_Min = Integer.MAX_VALUE;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] < min) {
+                sec_Min = min;
+                min = arr[i];
+            }
+            else if (arr[i] < sec_Min&&arr[i] > min) {
+                sec_Min = arr[i];
+            }
+        }
+
+        System.out.print(sec_Min);
+    }
+}
+
+***USING JAVA 8***
+
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {5, 10, 30, 50, 40};
+
+        int sec_Min = Arrays.stream(arr)
+                            .distinct()
+                            .sorted()
+                            .skip(1)
+                            .findFirst()
+                            .getAsInt();
+
+        System.out.println(sec_Min);
+    }
+}
+
+Output: 10
+
+================================================================================
+2)Find the maximum number using Java 8 Stream API
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {5, 10, 30, 50, 40};
+
+        int max = Integer.MIN_VALUE;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+
+        System.out.println(max);
+    }
+}
+
+****JAVA8***
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {5, 10, 30, 50, 40};
+
+        int max = Arrays.stream(arr)
+                        .max()
+                        .getAsInt();
+
+        System.out.println(max);
+    }
+}
+
+Second max
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {10, 50, 30, 40, 20};
+
+        int max = Integer.MIN_VALUE;
+        int sec_Max = Integer.MIN_VALUE;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] > max) {
+
+                sec_Max = max;
+                max = arr[i];
+
+            } else if (arr[i] > sec_Max && arr[i] < max) {
+
+                sec_Max = arr[i];
+            }
+        }
+
+        System.out.println(sec_Max);
+    }
+}
+================================================================================
+3)Find the sum of elements in an array in Java
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40, 50};
+
+        int sum = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            sum = sum + arr[i];
+        }
+
+        System.out.println(sum);
+    }
+}
+
+Output:150
+
+**Using java 8***
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40, 50};
+
+        int sum = Arrays.stream(arr).sum();
+
+        System.out.println(sum);
+    }
+}
+
+================================================================================
+
+4)Reverse an array
+
+
+int arr[] = {10, 20, 30, 40, 50};
+
+int reversed[] = new int[arr.length];
+
+for (int i = 0; i < arr.length; i++) {
+
+    reversed[i] = arr[arr.length - 1 - i];
+
+}
+
+System.out.println(Arrays.toString(reversed));
+
+OR
+
+import java.util.Arrays;
+
+public class Demo {
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 40, 50};
+        int[] newArr = new int[arr.length];
+
+        int j = 0;
+
+        for (int i = arr.length - 1; i >= 0; i--) {
+            newArr[j] = arr[i];
+            j++;
+        }
+
+        System.out.println(Arrays.toString(newArr));
+    }
+}
+
+import java.util.Arrays;
+import java.util.stream.IntStream;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40, 50};
+
+        int reversed[] = IntStream.range(0, arr.length)
+                .map(i -> arr[arr.length - 1 - i])
+                .toArray();
+
+        System.out.println(Arrays.toString(reversed));
+    }
+}
+
+Output:[50, 40, 30, 20, 10]
+
+================================================================================
+5)Print even and odd numbers from an array
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 3, 4};
+
+        System.out.print("Even: ");
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] % 2 == 0) {
+                System.out.print(arr[i] + " ");
+            }
+        }
+
+        System.out.print("\nOdd: ");
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] % 2 != 0) {
+                System.out.print(arr[i] + " ");
+            }
+        }
+    }
+}
+
+***
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 3, 4};
+
+        String even = "";
+        String odd = "";
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] % 2 == 0) {
+                even = even + arr[i] + " ";
+            } else {
+                odd = odd + arr[i] + " ";
+            }
+        }
+
+        System.out.println("Even: " + even);
+        System.out.println("Odd: " + odd);
+    }
+}
+***
+
+**USING JAVA8**
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 3, 4};
+
+        System.out.print("Even: ");
+
+        Arrays.stream(arr)
+              .filter(n -> n % 2 == 0)
+              .forEach(n -> System.out.print(n + " "));
+
+        System.out.print("\nOdd: ");
+
+        Arrays.stream(arr)
+              .filter(n -> n % 2 != 0)
+              .forEach(n -> System.out.print(n + " "));
+    }
+}
+
+Output:
+Even: 2 4
+Odd: 1 3
+
+===============================================================================
+6)Sort an array in ascending order without built-in methods
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {30, 10, 20};
+
+        for (int i = 0; i < arr.length; i++) {
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[i] > arr[j]) {
+
+                    int temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+
+        for (int n : arr) {
+            System.out.print(n + " ");
+        }
+    }
+}
+
+***Using java 8 
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {30, 10, 20};
+
+        int sorted[] = Arrays.stream(arr)
+                             .sorted()
+                             .toArray();
+
+        System.out.println(Arrays.toString(sorted));
+    }
+}
+
+==============================================================================
+7)Write logic in decending order
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {30, 10, 20};
+
+        for (int i = 0; i < arr.length; i++) {
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[i] < arr[j]) {
+
+                    int temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+
+        for (int n : arr) {
+            System.out.print(n + " ");
+        }
+    }
+}
+
+Output: 30 20 10
+
+***JAVA 8*
+
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {30, 10, 20};
+
+        int sorted[] = Arrays.stream(arr)
+                             .boxed()
+                             .sorted(Comparator.reverseOrder())
+                             .mapToInt(Integer::intValue)
+                             .toArray();
+
+        System.out.println(Arrays.toString(sorted));
+    }
+}
+--------------------------------------------------------------------------------
+
+==============================================================================
+2. Frequently asked logical programs
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 2, 3, 3};
+
+        List<Integer> duplicates = new ArrayList<>();
+
+        for (int i = 0; i < arr.length; i++) {
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[i] == arr[j] && duplicates.indexOf(arr[i]) == -1) {
+
+                    duplicates.add(arr[i]);
+                    break;
+                }
+            }
+        }
+
+        System.out.println(duplicates);
+    }
+}
+------------------------------------------------------------------------
+
+1)Find duplicate
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 2, 3, 3};
+
+        List<Integer> duplicates = new ArrayList<>();
+
+        for (int i = 0; i < arr.length; i++) {
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[i] == arr[j] && !duplicates.contains(arr[i])) {
+
+                    duplicates.add(arr[i]);
+                    break;
+                }
+            }
+        }
+
+        System.out.println(duplicates);
+    }
+}
+
+
+Output:
+
+[2, 3]
+
+
+
+
+Find duplicate elements using two for loops
+
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 2, 3, 3};
+
+        Set<Integer> unique = new HashSet<>();
+
+        int duplicates[] = Arrays.stream(arr)
+                                 .filter(n -> !unique.add(n))
+                                 .distinct()
+                                 .toArray();
+
+        System.out.println(Arrays.toString(duplicates));
+    }
+}
+
+
+==============================================================================
+2)Remove duplicates
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 2, 3, 3};
+
+        List<Integer> unique = new ArrayList<>();
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (unique.indexOf(arr[i]) == -1) {
+
+                unique.add(arr[i]);
+            }
+        }
+
+        System.out.println(unique);
+    }
+}
+
+***Using Java 8 Stream API
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 2, 3, 3};
+
+        int unique[] = Arrays.stream(arr)
+                             .distinct()
+                             .toArray();
+
+        System.out.println(Arrays.toString(unique));
+    }
+}
+
+output:
+
+[1, 2, 3]
+==============================================================================
+3)Find non duplicates
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 2, 3};
+
+        for (int i = 0; i < arr.length; i++) {
+
+            int count = 0;
+
+            for (int j = 0; j < arr.length; j++) {
+
+                if (arr[i] == arr[j]) {
+                    count++;
+                }
+            }
+
+            if (count == 1) {
+                System.out.print(arr[i] + " ");
+            }
+        }
+    }
+}
+
+output:1 3
+
+==============================================================================
+4)Without Java 8 using HashMap
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 2, 3};
+
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int n : arr) {
+
+            map.put(n, map.getOrDefault(n, 0) + 1);
+        }
+
+        System.out.println(map);
+    }
+}
+
+{1=1, 2=2, 3=1}
+
+==========================================================================
+5)Find the missing number in an array
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 4, 5};
+
+        int n = arr.length + 1;
+
+        int expectedSum = n * (n + 1) / 2;
+
+        int actualSum = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            actualSum = actualSum + arr[i];
+        }
+
+        int missing = expectedSum - actualSum;
+
+        System.out.println(missing);
+    }
+}
+
+Output:
+
+3
+
+
+***Using java 8***
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {1, 2, 4, 5};
+
+        int n = arr.length + 1;
+
+        int expectedSum = n * (n + 1) / 2;
+
+        int actualSum = Arrays.stream(arr).sum();
+
+        System.out.println(expectedSum - actualSum);
+    }
+}
+
+==========================================================================================
+6)Shift all zero to right
+
+package Dec_21;
+
+import java.util.Arrays;
+
+public class RemoveZeroToRight {
+
+    public static void main(String[] args) {
+
+        int arr[] = {0, 7, 4, 0, 1, 0};
+        int newArr[] = new int[arr.length];
+
+        int i = 0;
+
+        for (int value : arr) {
+
+            if (value != 0) {
+
+                newArr[i] = value;
+                i++;
+            }
+        }
+
+        System.out.println(Arrays.toString(newArr));
+    }
+}
+output:[7, 4, 1, 0, 0, 0]
+======================================================================================
+7)Shift all zero to left
+
+package Dec_21;
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {0, 7, 4, 0, 1, 0};
+
+        int newArr[] = new int[arr.length];
+
+        int index = arr.length - 1;
+
+        for (int i = arr.length - 1; i >= 0; i--) {
+
+            if (arr[i] != 0) {
+
+                newArr[index] = arr[i];
+                index--;
+            }
+        }
+
+        System.out.println(Arrays.toString(newArr));
+    }
+}
+output:[0, 0, 0, 7, 4, 1]
+
+======================================================================================
+8)Find common elements in two arrays
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr1[] = {1, 2, 3};
+        int arr2[] = {2, 3, 4};
+
+        List<Integer> common = new ArrayList<>();
+
+        for (int i = 0; i < arr1.length; i++) {
+
+            for (int j = 0; j < arr2.length; j++) {
+
+                if (arr1[i] == arr2[j] && common.indexOf(arr1[i]) == -1) {
+
+                    common.add(arr1[i]);
+                    break;
+                }
+            }
+        }
+
+        System.out.println(common);
+    }
+}
+
+output:[2, 3]
+======================================================================================
+9)Merge two arrays in Java
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr1[] = {1, 2};
+        int arr2[] = {3, 4};
+
+        int newArr[] = new int[arr1.length + arr2.length];
+
+        int index = 0;
+
+        for (int n : arr1) {
+
+            newArr[index] = n;
+            index++;
+        }
+
+        for (int n : arr2) {
+
+            newArr[index] = n;
+            index++;
+        }
+
+        System.out.println(Arrays.toString(newArr));
+    }
+}
+
+output:[1, 2, 3, 4]
+
+======================================================================================
+10)Find pairs with a given sum of 10
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {2, 8, 3, 7};
+
+        int target = 10;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[i] + arr[j] == target) {
+
+                    System.out.println("(" + arr[i] + ", " + arr[j] + ")");
+                }
+            }
+        }
+    }
+}
+
+output:
+
+(2, 8)
+(3, 7)
+
+======================================================================================
+11)Check whether two arrays are equal
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr1[] = {1, 2, 3};
+        int arr2[] = {1, 2, 3};
+
+        boolean isEqual = true;
+
+        if (arr1.length != arr2.length) {
+
+            isEqual = false;
+
+        } else {
+
+            for (int i = 0; i < arr1.length; i++) {
+
+                if (arr1[i] != arr2[i]) {
+
+                    isEqual = false;
+                    break;
+                }
+            }
+        }
+
+        System.out.println(isEqual);
+    }
+}
+
+output:true
+**USING Arrays.equall method
+
+import java.util.Arrays;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr1[] = {1, 2, 3};
+        int arr2[] = {1, 2, 3};
+
+        System.out.println(Arrays.equals(arr1, arr2));
+    }
+}
+
+
+======================================================================================
+
+12) Find the third max element of an array
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {10, 50, 30, 40};
+
+        int max = Integer.MIN_VALUE;
+        int sec_Max = Integer.MIN_VALUE;
+        int third_Max = Integer.MIN_VALUE;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] > max) {
+
+                third_Max = sec_Max;
+                sec_Max = max;
+                max = arr[i];
+
+            } else if (arr[i] > sec_Max && arr[i] < max) {
+
+                third_Max = sec_Max;
+                sec_Max = arr[i];
+
+            } else if (arr[i] > third_Max && arr[i] < sec_Max) {
+
+                third_Max = arr[i];
+            }
+        }
+
+        if (third_Max == Integer.MIN_VALUE) {
+            System.out.println("Third largest number does not exist");
+        } else {
+            System.out.println(third_Max);
+        }
+    }
+}
+output:30
+
+import java.util.Arrays;
+import java.util.Comparator;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {10, 50, 30, 40};
+
+        int third_Max = Arrays.stream(arr)
+                              .distinct()
+                              .boxed()
+                              .sorted(Comparator.reverseOrder())
+                              .skip(2)
+                              .findFirst()
+                              .get();
+
+        System.out.println(third_Max);
+    }
+}
+
+======================================================================================
+
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        int arr[] = {5, 2, 5, 3};
+
+        for (int i = 0; i < arr.length; i++) {
+
+            int count = 0;
+
+            for (int j = 0; j < arr.length; j++) {
+
+                if (arr[i] == arr[j]) {
+
+                    count++;
+                }
+            }
+
+            if (count == 1) {
+
+                System.out.println(arr[i]);
+                break;
+            }
+        }
+    }
+}
+
+output: 2
+
+======================================================================================
+1)Reverse only char
+
+Input: "ab12 cd@34ef"
+
+Output: "fe12 dc@34ba"
+
+public class Demo {
+    public static void main(String[] args) {
+
+        String str = "ab12 cd@34ef";
+        char[] arr = str.toCharArray();
+
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left < right) {
+
+            if (!Character.isLetter(arr[left])) {
+                left++;
+            }
+            else if (!Character.isLetter(arr[right])) {
+                right--;
+            }
+            else {
+                char temp = arr[left];
+                arr[left] = arr[right];
+                arr[right] = temp;
+
+                left++;
+                right--;
+            }
+        }
+
+        System.out.println(new String(arr));
+    }
+}
+
+Output:
+
+fe12 dc@34ba
+
+
+======================================================================================
+2)Find Duplicate Characters in a String
+
+package Dec_21;
+
+public class String1 {
+
+    public static void main(String[] args) {
+
+        String str = "programming";
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (str.indexOf(ch) != str.lastIndexOf(ch)
+                    && str.indexOf(ch) == i) {
+
+                System.out.print(ch + " ");
+            }
+        }
+    }
+}
+
+Output:
+
+r g m
+
+======================================================================================
+3)Remove duplicate elements from an array
+
+public class Demo {
+    public static void main(String[] args) {
+
+        String str = "programming";
+        String result = "";
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (result.indexOf(ch) == -1) {
+
+                result = result + ch;
+            }
+        }
+
+        System.out.println(result);
+    }
+}
+
+Output: progamin
+
+
+
+
+
+
+
+======================================================================================
+4)Occurance of characters from the string
+
+import java.util.Map;
+import java.util.LinkedHashMap;
+
+public class Demo {
+    public static void main(String[] args) {
+
+        String str = "apple";
+
+        Map<Character, Integer> map = new LinkedHashMap<>();
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        System.out.println(map);
+    }
+}
+
+Output:
+
+{a=1, p=2, l=1, e=1}
+
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+======================================================================================
+
+
+
+
+
+
+

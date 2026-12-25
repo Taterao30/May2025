@@ -1,0 +1,63 @@
+Feature: User login
+
+  Scenario: Log in with valid credentials
+    Given the user is on the login page
+    When the user enters username "standard_user" and password "secret_sauce"
+    And clicks the Login button
+    Then the Products page should be displayed
+
+
+=====================================================================
+
+import io.cucumber.java.After;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+
+import java.time.Duration;
+
+public class LoginSteps {
+
+    private WebDriver driver;
+
+    @Given("the user is on the login page")
+    public void openLoginPage() {
+        driver = new ChromeDriver();
+        driver.get("https://www.saucedemo.com/");
+    }
+
+    @When("the user enters username {string} and password {string}")
+    public void enterCredentials(String username, String password) {
+        driver.findElement(By.id("user-name")).sendKeys(username);
+        driver.findElement(By.id("password")).sendKeys(password);
+    }
+
+    @When("clicks the Login button")
+    public void clickLoginButton() {
+        driver.findElement(By.id("login-button")).click();
+    }
+
+    @Then("the Products page should be displayed")
+    public void verifyProductsPage() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        String heading = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.className("title"))
+        ).getText();
+
+        Assert.assertEquals(heading, "Products", "Unexpected page after login");
+    }
+
+    @After
+    public void closeBrowser() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

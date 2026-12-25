@@ -1,0 +1,122 @@
+1)String bubble sort program
+
+
+package tutorial1;
+
+public class Demo2 {
+
+    public static void main(String[] args) {
+        String[] arr = {"bob", "ashish", "amit"};
+
+        for (int i = 0; i < arr.length - 1; i++) {
+            for (int j = 0; j < arr.length - 1 - i; j++) {
+                String left = arr[j];
+                String right = arr[j + 1];
+
+                if (left.compareTo(right) > 0) {
+                    arr[j] = right;
+                    arr[j + 1] = left;
+                }
+            }
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
+    }
+}
+
+
+
+---------------------------------------------------------------------------------------
+
+
+package tutorial1;
+
+public class Demo2 {
+
+    public static void main(String[] args) {
+        String[] arr = {"bob", "ashish", "amit"};
+
+        for (int i = 0; i < arr.length - 1; i++) {
+            for (int j = 0; j < arr.length - 1 - i; j++) {
+                if (arr[j].compareTo(arr[j + 1]) > 0) {
+                    String temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
+    }
+}
+
+Output: amit
+ashish
+bob
+
+----------------
+if (arr[j].compareToIgnoreCase(arr[j + 1]) > 0) {
+
+if (arr[j].trim().compareToIgnoreCase(arr[j + 1].trim()) > 0) {
+
+==============================================================================
+2)Integer sort program
+
+package tutorial1;
+
+public class Demo2 {
+
+    public static void main(String[] args) {
+        int[] arr = {30, 10, 20, 5};
+
+        for (int i = 0; i < arr.length - 1; i++) {
+            for (int j = 0; j < arr.length - 1 - i; j++) {
+                int left = arr[j];
+                int right = arr[j + 1];
+
+                if (left > right) {
+                    arr[j] = right;
+                    arr[j + 1] = left;
+                }
+            }
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
+    }
+}
+-------------------------------------------------------
+
+OR
+
+package tutorial1;
+
+public class Demo2 {
+
+    public static void main(String[] args) {
+        int[] arr = {30, 10, 20, 5};
+
+        for (int i = 0; i < arr.length - 1; i++) {
+            for (int j = 0; j < arr.length - 1 - i; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
+    }
+}
+
+==============================================================================
+
+

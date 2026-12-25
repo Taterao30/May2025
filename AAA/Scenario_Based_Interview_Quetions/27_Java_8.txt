@@ -1,0 +1,133 @@
+1)Lamda Expression and Stream API
+A lambda expression is a short way to write a piece of code you want to pass to a method. The Stream API lets you process data from a collection.
+
+---------------------------------------------------------------------------
+
+
+Example — Print only the even numbers
+
+
+import java.util.Arrays;
+import java.util.List;
+
+public class StreamExample {
+    public static void main(String[] args) {
+        List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6);
+
+        numbers.stream()
+               .filter(number -> number % 2 == 0)
+               .forEach(number -> System.out.println(number));
+    }
+}
+
+
+=====================================================================================
+2)In Java 8, an interface can have abstract, default, and static methods. An abstract method has no body. A default method has a body and can be overridden by the implementing class. A static method also has a body, and we call it using the interface name.
+
+Java 8 interface with all three method types
+
+interface TestRunner {
+
+    // 1. Abstract method
+    void runTest();
+
+    // 2. Default method
+    default void logStart() {
+        System.out.println("Test started");
+    }
+
+    // 3. Static method
+    static void printFrameworkName() {
+        System.out.println("Framework: Selenium");
+    }
+}
+
+public class LoginTest implements TestRunner {
+
+    @Override
+    public void runTest() {
+        System.out.println("Running login test");
+    }
+
+    public static void main(String[] args) {
+        LoginTest test = new LoginTest();
+
+        TestRunner.printFrameworkName(); // Static method
+        test.logStart();                 // Inherited default method
+        test.runTest();                  // Implemented abstract method
+    }
+}
+
+=====================================================================================
+3)functional programming means passing a small piece of behavior to a method
+You give filter() the rule “keep even numbers”, and the Stream API applies it to the list.
+
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6);
+
+numbers.stream()
+       .filter(number -> number % 2 == 0)
+       .forEach(System.out::println);
+
+=====================================================================================
+4)We use stream API to process elements from a collection in a series of steps. You can use it to filter, transform, sort, or count elements.
+
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6);
+
+numbers.stream()
+       .filter(number -> number % 2 == 0)
+       .forEach(System.out::println);
+
+
+using stream API we can do the chain operation
+
+e chain operations like filter() and map(). In this example, I create a stream from a list, filter the even numbers, and print them using forEach().”
+
+=======================================================================================
+5)“Singleton is a creational design pattern that provides one shared instance of a class. In Java, I make the constructor private, store the instance in a static field, and expose it through getInstance(). In an automation framework, I can use it to let all tests read from the same configuration object.”
+
+
+public final class TestConfig {
+
+    private static final TestConfig INSTANCE = new TestConfig();
+
+    private TestConfig() {
+    }
+
+    public static TestConfig getInstance() {
+        return INSTANCE;
+    }
+
+    public String getBaseUrl() {
+        return "https://example.com";
+    }
+}
+
+JAVA:
+
+TestConfig config1 = TestConfig.getInstance();
+TestConfig config2 = TestConfig.getInstance();
+
+System.out.println(config1 == config2); // true, same object
+
+=============================================================================
+6)Stream API:
+
+In Java 8, forEach() performs an action on every element that reaches it. In your stream example, that action is printing each even number.
+
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6);
+
+numbers.stream()
+       .filter(number -> number % 2 == 0)
+       .forEach(number -> System.out.println(number));
+
+filter() lets 2, 4, and 6 through. forEach() then prints each of them on a separate line.
+
+OR
+
+List<String> names = Arrays.asList("Suraj", "Amit", "Zoya");
+
+names.stream().forEach(System.out::println);
+
+
+
+

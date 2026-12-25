@@ -1,0 +1,34 @@
+DEFECT ANALYSIS — SENIOR SDET INTERVIEW ANSWER
+
+What is defect analysis?
+
+Defect analysis is the process of investigating a bug to understand
+what went wrong, when it happens, and how it affects users.
+
+How to answer in the interview
+
+"When a defect is reported, I first reproduce it and compare the
+actual result with the expected result. Then I check which test data,
+user roles, or environments are affected.
+
+I review evidence such as logs, API responses, and Playwright traces
+to narrow down the issue. I document my findings in Jira and discuss
+the business impact and priority with the team.
+
+Once the fix is available, I retest the original scenario and run
+regression tests on related flows."
+
+Example
+
+"Suppose checkout fails when a customer applies a valid discount code.
+I test checkout with a percentage discount, a fixed-amount discount,
+and no discount. If only the percentage discount fails, I record the
+steps, test data, and API response in Jira.
+
+After the fix, I verify that checkout works with a percentage discount
+and retest the other two scenarios."
+
+Defect Analysis vs. Root Cause Analysis (RCA)
+
+Defect Analysis    - What went wrong, when does it happen, and who is affected?
+Root Cause Analysis - Why did it happen, and how can we prevent it from happening again?

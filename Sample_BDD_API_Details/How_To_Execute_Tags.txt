@@ -1,0 +1,7 @@
+What to execute	Command
+All feature files		mvn clean test -Denv=qa
+One tag				mvn clean test -Denv=qa "-Dcucumber.filter.tags=@bikePolicy"
+Either of two tags		mvn clean test -Denv=qa "-Dcucumber.filter.tags=@bikePolicy or @carPolicy"
+Scenarios containing both tags	mvn clean test -Denv=qa "-Dcucumber.filter.tags=@bikePolicy and @smoke"
+Exclude a tag			mvn clean test -Denv=qa "-Dcucumber.filter.tags=not @wip"
+One feature file by path	mvn clean test -Denv=qa "-Dcucumber.features=src/test/resources/features/bikePolicy.feature"

@@ -1,0 +1,119 @@
+pipeline
+{
+    agent
+    {
+        label 'windows'
+    }
+
+    options
+    {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 20, unit: 'MINUTES')
+    }
+
+    parameters
+    {
+        choice(
+            name: 'TEST_ENV',
+            choices: ['qa', 'dev', 'stage'],
+            description: 'Select the environment'
+        )
+
+        choice(
+            name: 'TEST_GROUP',
+            choices: ['all', 'contacts', 'bikePolicy', 'smoke'],
+            description: 'Select scenarios to execute'
+        )
+    }
+
+    stages
+    {
+        stage('Checkout')
+        {
+            steps
+            {
+                checkout scm
+            }
+        }
+
+        stage('Run API Tests')
+        {
+            steps
+            {
+                script
+                {
+                    def credentialsByEnvironment = [
+                        qa: 'contact-qa',
+                        dev: 'contact-dev',
+                        stage: 'contact-stage'
+                    ]
+
+                    def tagsByGroup = [
+                        all: '',
+                        contacts: '@contacts',
+                        bikePolicy: '@bikePolicy',
+                        smoke: '@smoke'
+                    ]
+
+                    def credentialId =
+                        credentialsByEnvironment[params.TEST_ENV]
+
+                    def selectedTag =
+                        tagsByGroup[params.TEST_GROUP]
+
+                    if (!credentialId || selectedTag == null)
+                    {
+                        error('Unsupported environment or test group')
+                    }
+
+                    withCredentials([
+                        usernamePassword(
+                            credentialsId: credentialId,
+                            usernameVariable: 'CONTACT_USERNAME',
+                            passwordVariable: 'CONTACT_PASSWORD'
+                        )
+                    ])
+                    {
+                        withEnv([
+                            "SELECTED_ENV=${params.TEST_ENV}",
+                            "SELECTED_TAG=${selectedTag}"
+                        ])
+                        {
+                            if (params.TEST_GROUP == 'all')
+                            {
+                                bat '''
+                                    @echo off
+                                    call mvn -B clean test -Denv=%SELECTED_ENV%
+                                '''
+                            }
+                            else
+                            {
+                                bat '''
+                                    @echo off
+                                    call mvn -B clean test -Denv=%SELECTED_ENV% "-Dcucumber.filter.tags=%SELECTED_TAG%"
+                                '''
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post
+    {
+        always
+        {
+            junit(
+                testResults: 'target/surefire-reports/TEST-*.xml',
+                allowEmptyResults: true
+            )
+
+            archiveArtifacts(
+                artifacts: 'target/cucumber-report.html,target/cucumber-report.json',
+                allowEmptyArchive: true
+            )
+        }
+    }
+}

@@ -1,0 +1,282 @@
+@contacts
+Feature: Contact CRUD operations using JSON payloads
+
+  Scenario: Create retrieve update and delete a contact
+
+    When I create a contact with payload
+      """
+      {
+        "firstName": "Suraj",
+        "lastName": "Practice",
+        "birthdate": "1993-02-15",
+        "email": "suraj.practice@example.com",
+        "phone": "9876543210",
+        "street1": "MG Road",
+        "street2": "Near Mall",
+        "city": "Pune",
+        "stateProvince": "MH",
+        "postalCode": "411001",
+        "country": "India"
+      }
+      """
+    Then the response status should be 201
+    And the contact ID should be generated
+    And the response should match schema "schema/contact-schema.json"
+    And response field "firstName" should equal "Suraj"
+
+    When I get the contact
+    Then the response status should be 200
+    And the response should contain the created contact ID
+    And the response should match schema "schema/contact-schema.json"
+    And response field "city" should equal "Pune"
+
+    When I update the contact with payload
+      """
+      {
+        "firstName": "Suraj Updated",
+        "lastName": "Practice",
+        "birthdate": "1993-02-15",
+        "email": "suraj.practice@example.com",
+        "phone": "9876543210",
+        "street1": "MG Road",
+        "street2": "Near Mall",
+        "city": "Mumbai",
+        "stateProvince": "MH",
+        "postalCode": "400001",
+        "country": "India"
+      }
+      """
+    Then the response status should be 200
+    And the response should match schema "schema/contact-schema.json"
+    And response field "firstName" should equal "Suraj Updated"
+
+    When I get the contact
+    Then the response status should be 200
+    And the response should match schema "schema/contact-schema.json"
+    And response field "city" should equal "Mumbai"
+    And response field "firstName" should equal "Suraj Updated"
+
+    When I update specific contact fields with payload
+      """
+      {
+        "firstName": "Suraj Patched"
+      }
+      """
+    Then the response status should be 200
+    And the response should match schema "schema/contact-schema.json"
+
+    When I get the contact
+    Then the response status should be 200
+    And the response should match schema "schema/contact-schema.json"
+    And response field "firstName" should equal "Suraj Patched"
+    And response field "city" should equal "Mumbai"
+
+    When I delete the contact
+    Then the response status should be 200
+
+    When I get the contact
+    Then the response status should be 404
+
+=================================================================================
+
+
+package steps;
+
+import static endpoints.ContactEndpoints.CONTACTS;
+import static endpoints.ContactEndpoints.CONTACT_BY_ID;
+import static utils.RequestSpecUtil.createRequest;
+
+import org.testng.Assert;
+
+import io.cucumber.java.After;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import io.restassured.response.Response;
+
+import utils.SchemaValidator;
+
+public class ContactSteps
+{
+    private String contactId;
+
+    private Response response;
+
+    private boolean contactDeleted;
+
+    private void checkContactId()
+    {
+        Assert.assertNotNull(
+                contactId,
+                "Created contact ID is missing"
+        );
+
+        Assert.assertFalse(
+                contactId.isBlank(),
+                "Contact ID must not be blank"
+        );
+    }
+
+    // POST: create a contact using the feature-file JSON payload.
+    @When("I create a contact with payload")
+    public void createContact(String requestPayload)
+    {
+        Assert.assertNull(
+                contactId,
+                "This scenario already has a created contact"
+        );
+
+        contactDeleted = false;
+
+        response = createRequest()
+                .body(requestPayload)
+                .post(CONTACTS);
+
+        // Capture the ID before assertions so cleanup remains possible.
+        if (response.statusCode() == 201)
+        {
+            contactId = response.jsonPath().getString("_id");
+        }
+    }
+
+    // GET: retrieve the contact created by this scenario.
+    @When("I get the contact")
+    public void getContact()
+    {
+        checkContactId();
+
+        response = createRequest()
+                .pathParam("id", contactId)
+                .get(CONTACT_BY_ID);
+    }
+
+    // PUT: update using a complete JSON payload.
+    @When("I update the contact with payload")
+    public void updateContact(String requestPayload)
+    {
+        checkContactId();
+
+        response = createRequest()
+                .pathParam("id", contactId)
+                .body(requestPayload)
+                .put(CONTACT_BY_ID);
+    }
+
+    // PATCH: update only the supplied fields.
+    @When("I update specific contact fields with payload")
+    public void updateSpecificContactFields(String requestPayload)
+    {
+        checkContactId();
+
+        response = createRequest()
+                .pathParam("id", contactId)
+                .body(requestPayload)
+                .patch(CONTACT_BY_ID);
+    }
+
+    // DELETE: remove the contact and track successful deletion.
+    @When("I delete the contact")
+    public void deleteContact()
+    {
+        checkContactId();
+
+        response = createRequest()
+                .pathParam("id", contactId)
+                .delete(CONTACT_BY_ID);
+
+        if (response.statusCode() == 200)
+        {
+            contactDeleted = true;
+        }
+
+        // Retain contactId for GET-after-delete verification.
+    }
+
+    @Then("the response status should be {int}")
+    public void responseStatus(int expectedStatus)
+    {
+        Assert.assertNotNull(
+                response,
+                "No response available"
+        );
+
+        Assert.assertEquals(
+                response.statusCode(),
+                expectedStatus,
+                "Unexpected HTTP status"
+        );
+    }
+
+    @Then("response field {string} should equal {string}")
+    public void responseField(String jsonPath, String expected)
+    {
+        Assert.assertNotNull(
+                response,
+                "No response available"
+        );
+
+        Assert.assertEquals(
+                response.jsonPath().getString(jsonPath),
+                expected,
+                "Unexpected value at: " + jsonPath
+        );
+    }
+
+    @Then("the contact ID should be generated")
+    public void contactIdShouldBeGenerated()
+    {
+        checkContactId();
+    }
+
+    @Then("the response should contain the created contact ID")
+    public void validateContactId()
+    {
+        checkContactId();
+
+        Assert.assertNotNull(
+                response,
+                "No response available"
+        );
+
+        Assert.assertEquals(
+                response.jsonPath().getString("_id"),
+                contactId,
+                "Contact ID does not match"
+        );
+    }
+
+    @Then("the response should match schema {string}")
+    public void validateResponseSchema(String schemaPath)
+    {
+        SchemaValidator.validateSchema(
+                response,
+                schemaPath
+        );
+    }
+
+    // Delete only when a created contact still needs cleanup.
+    @After("@contacts")
+    public void cleanup()
+    {
+        if (contactId == null
+                || contactId.isBlank()
+                || contactDeleted)
+        {
+            return;
+        }
+
+        Response cleanupResponse = createRequest()
+                .pathParam("id", contactId)
+                .delete(CONTACT_BY_ID);
+
+        int status = cleanupResponse.statusCode();
+
+        Assert.assertTrue(
+                status == 200 || status == 404,
+                "Cleanup failed. HTTP status: " + status
+        );
+
+        contactDeleted = true;
+        contactId = null;
+    }
+}

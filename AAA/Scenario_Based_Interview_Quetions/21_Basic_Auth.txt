@@ -1,0 +1,107 @@
+Given a GET endpoint /basic-auth/prachi/123 that requires Basic Authentication, how would you write a Cucumber feature file to verify that valid credentials return 200 OK and an incorrect password returns 401 Unauthorized?
+
+
+
+Feature: Basic authentication for a protected API
+
+  Scenario: Access the API with valid credentials
+    Given I use Basic Auth with username "prachi" and password "123"
+    When I send a GET request to "/basic-auth/prachi/123"
+    Then the response status code should be 200
+
+  Scenario: Access the API with an incorrect password
+    Given I use Basic Auth with username "prachi" and password "wrongPassword"
+    When I send a GET request to "/basic-auth/prachi/123"
+    Then the response status code should be 401
+
+----------------------------------------------
+
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
+
+public class BasicAuthSteps {
+
+    private String username;
+    private String password;
+    private Response response;
+
+    @Given("I use Basic Auth with username {string} and password {string}")
+    public void setBasicAuthCredentials(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    @When("I send a GET request to {string}")
+    public void sendGetRequest(String endpoint) {
+        response = given()
+                .baseUri("https://httpbin.org")
+                .auth().preemptive().basic(username, password)
+                .when()
+                .get(endpoint);
+    }
+
+    @Then("the response status code should be {int}")
+    public void verifyStatusCode(int expectedStatusCode) {
+        response.then().statusCode(expectedStatusCode);
+    }
+}
+
+=================================================================
+
+Negative scenario
+
+
+Feature: Basic authentication for a protected API
+
+  Scenario: Access the API with valid credentials
+    When I send a GET request to "/basic-auth/prachi/123" with Basic Auth username "prachi" and password "123"
+    Then the response status code should be 200
+
+  Scenario: Access the API with an incorrect password
+    When I send a GET request to "/basic-auth/prachi/123" with Basic Auth username "prachi" and password "wrongPassword"
+    Then the response status code should be 401
+
+  Scenario: Access the API without credentials
+    When I send a GET request to "/basic-auth/prachi/123"
+    Then the response status code should be 401
+
+-------------------------------------------------------------------
+
+
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+
+import static io.restassured.RestAssured.given;
+
+public class BasicAuthSteps {
+
+    private Response response;
+
+    @When("^I send a GET request to \"([^\"]+)\""
+            + "(?: with Basic Auth username \"([^\"]*)\" and password \"([^\"]*)\")?$")
+    public void sendGetRequest(String endpoint, String username, String password) {
+        RequestSpecification request = given()
+                .baseUri("https://httpbin.org");
+
+        if (username == null) {
+            request.auth().none();
+        } else {
+            request.auth().preemptive().basic(username, password);
+        }
+
+        response = request.get(endpoint);
+    }
+
+    @Then("the response status code should be {int}")
+    public void verifyStatusCode(int expectedStatusCode) {
+        response.then().statusCode(expectedStatusCode);
+    }
+}
+

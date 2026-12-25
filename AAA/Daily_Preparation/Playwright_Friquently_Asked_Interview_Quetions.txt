@@ -1,0 +1,112 @@
+Q.1: I have 1000 test cases I want to run 900 test cases parallel and 100 test cases in serial what I do?
+
+
+I would enable fullyParallel: true in the Playwright configuration file to execute the 900 independent test cases in parallel. For the remaining 100 dependent test cases, I would override the global configuration using test.describe.configure({ mode: 'serial' }). This allows me to achieve both parallel and serial execution within the same test suite while controlling concurrency using the workers property.
+
+
+Execute 900 test cases in parallel:
+
+
+import { test } from '@playwright/test';
+
+test('Test Case 1', async ({ page }) => {
+    // Test logic
+});
+
+test('Test Case 2', async ({ page }) => {
+    // Test logic
+});
+
+// Remaining 898 test cases
+
+-----------------------------------------------------------------
+
+Execute 100 test cases in serial
+serial.spec.ts:
+
+import { test } from '@playwright/test';
+
+test.describe.configure({ mode: 'serial' });
+
+test('Test Case 901', async ({ page }) => {
+    // Test logic
+});
+
+test('Test Case 902', async ({ page }) => {
+    // Test logic
+});
+
+// Remaining 98 test cases
+
+Run all 1,000 test cases
+
+npx playwright test
+
+***IN JENKINS***
+
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'npm ci'
+                bat 'npx playwright install'
+            }
+        }
+
+        stage('Run 900 Parallel Tests') {
+            steps {
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    bat 'npx playwright test tests/parallel --workers=5'
+                }
+            }
+        }
+
+        stage('Run 100 Serial Tests') {
+            steps {
+                bat 'npx playwright test tests/serial --workers=1'
+            }
+        }
+    }
+}
+
+===================================================================================
+Q.2:Fluent wait equivalent in Playwright
+
+We can use expect.poll() when we need custom polling intervals.
+
+await expect.poll(async () => {
+
+    return await page.locator('#status').textContent();
+
+}, {
+    timeout: 10000,
+    intervals: [500]
+}).toBe('Completed');
+
+- Maximum timeout: 10 seconds.
+- Polling interval: 500 milliseconds.
+- Expected value: Completed.
+
+
+Selenium vs Playwright waits
+Selenium Java	Playwright TypeScript
+Implicit Wait	No direct equivalent; built-in auto-waiting
+Explicit Wait	locator.waitFor(), expect()
+Fluent Wait	expect.poll()
+Thread.sleep()	page.waitForTimeout()
+Page Load Timeout	navigationTimeout
+
+
+
+
+

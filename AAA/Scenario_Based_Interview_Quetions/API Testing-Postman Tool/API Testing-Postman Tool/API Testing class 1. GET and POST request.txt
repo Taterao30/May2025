@@ -1,0 +1,261 @@
+What is API?
+	- API stands for Application Programming Interface.
+	- API used to communicate between 2 or more software components.
+	- API used to exchange data between front End layer and Database Layer.
+	- When we use any application like What ups, Facebook,  Instagram, Youtube, Phone Pay, Google Pay  etc we use API.
+
+
+What is API Testing.
+	- By using API Testing we verify business logic of functionality without front end applications. (UI / GUI).
+	- We perform API Testing on Message Layer or Business Logic Layer.
+	- API is lack of GUI means Graphical User interface is not present in API.
+	- We use swagger documentations to test the API.
+
+------------------------------------------------------------------------------------------------------------------------
+there are different types of tools present to test APIs.
+	1) postman tool
+	2) Rest Assured tool
+	3) Playwright tool
+	4) soap ui
+	5) Karate tool
+	6) Rest Pro tool
+	7) TOSCA tool
+	8) Cypress tool
+	9) HP- UFT tool
+	10) Para-soft tool
+		etc..
+------------------------------------------------------------------------------------------------------------------------
+- We test API using HTTP Requests.
+
+What are the different types of HTTP Request present in API?
+
+	there are different types of Request Present in API
+
+	1) GET Request
+	2) Delete Request
+	3) Post Request
+	4) Put Request
+	5) Patch Request
+	6) Option request
+	7) Head Request
+==================================================================================================
+What is status Code Series present in API?
+	
+
+	1** Series			--> 1** is nothing but Information Series ( It gives Information About API)
+	2** Series			--> 2** is nothing Successful Series ( We successful hit request )
+	3** Series			--> 3** is nothing but Navigation Series  ( It navigate from One API to Another API )
+	4** Series			--> 4** is nothing but client Series (We have select Wrong Request type, Wrong URL, Wrong Payload Body, duplicate email id/username, if skip compulsory 								fields, Wrong Request header, wrong Username and Password, expire access token, correct Credentials but we have  denied access for credentials (Role 								Based strategy), etc..)
+	5** Series			-->5** is nothing but Server Error (Mistake in Development Code)
+
+
+==================================================================================================
+Note:
+	- We never involve in Development part.
+	- We never start Development Start. (In Real time company we have don't access of Development server).
+==================================================================================================
+As class prespective We have start Development Sever.
+==================================================
+Start Development Server
+
+
+1) Unzip shared Development code file
+2) Open Spring Boot Application
+3) import shared unzip file to Spring Boot STS application
+4) create Database in MySQL DB.
+
+		create database employeemanagement;
+		use employeemanagement;
+		show tables;
+5) Open Spring Boot Application
+6) double click on imported project in Spring Boot Application
+7) double click on src/main/java
+8) double click on com.employee package
+9) double click on EmployeeManagementApplication.java
+10) Right click on Opened file ----> Go to Run As Options ---> Click on Spring Boot App.
+
+==================================================================================================
+API Tester
+
+Development team swagger URL
+			http://localhost:9191/swagger-ui/index.html
+
+==================================================================================================
+
+==================================================================================================
+1) Get Request
+		- GET Request used to retrieve test data from server.
+		- once we hit GET Request it return different information and we have verify this.		
+					i) status code								200
+					ii) Status Line								200 OK
+					iii) Response time							time in milliseconds
+					iv) Response size							size in byte
+					v) Response Payload / body					in JSON format / array Json Format
+					vi) Response Header							return key-value or more meta data information about API.
+
+	e.g.
+		- Development team share Swagger Documentations URL.
+		- in Swagger documentation development team mention Request Type, URL, Parameters etc..
+		
+			Request Type				GET Request
+			URL	:					http://localhost:9191/api/employees
+			Description					Get all Employee
+			--------------------------------------------------------------------------------------
+
+			Request Type				GET Request
+			URL	:					http://localhost:9191/api/employees/{id}
+			Path Parameter				{id}
+			Description					Get Employee as per employee id
+
+			--------------------------------------------------------------------------------------
+			Request Type				GET Request
+			URL	:					http://localhost:9191/api/employee/city
+			Query Parameter			city =Pune
+			Description					Get all Employee as per city name.
+
+		e.g.
+						http://localhost:9191/api/employees?city=Pune
+
+
+	- We test Api in Postman tool.
+	- Once we hit GET Request, it return different information and we have to verify it.
+
+					i) status code								200
+					ii) Status Line								200 OK
+					iii) Response time							time in milliseconds
+					iv) Response size							size in byte
+					v) Response Payload / body					in JSON format / array JSON Format
+					vi) Response Header						return key-value or more meta data information about API.
+
+
+
+
+
+==================================================================================================
+2) POST Request
+		- POST Request used to create new Entity in server or new user in server
+		- Once we hit POST Request, it return different information and we have to verify it.
+					i) status code								201
+					ii) Status Line								201 Created
+					iii) Response time							time in milliseconds
+					iv) Response size							size in byte
+					v) Response Payload / body					in JSON format / array Json Format
+					vi) Response Header						return key-value or more meta data information about API.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	e.g.
+		- Development team share Swagger Documentations URL.			
+													http://localhost:9191/swagger-ui/index.html
+
+
+		- in Swagger documentation development team mention Request Type, URL, Request Payload / Body etc.
+
+			Request Type				POST Request
+			URL						http://localhost:9191/api/employees
+			Description					Create new employee
+			Request Payload/ body
+										{
+											  "firstName": "string",
+											  "lastName": "string",
+											  "email": "string",
+											  "mobileNumber": 9007199254740991,
+											  "city": "string",
+											  "country": "string",
+											  "projectName": "string",
+											  "username": "string",
+											  "password": "string"
+										}
+
+
+	- We test Api in Postman tool.
+	- Once we hit POST Request, it return different information and we have to verify it.
+
+					i) status code								201
+					ii) Status Line								201 Created
+					iii) Response time							time in milliseconds
+					iv) Response size							size in byte
+					v) Response Payload / body					in JSON format / array Json Format
+					vi) Response Header						return key-value or more meta data information about API.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

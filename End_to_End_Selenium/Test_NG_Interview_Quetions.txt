@@ -1,0 +1,199 @@
+1)How to achive the parallel testing
+
+How to achieve Parallel Testing using @Parameters annotations?						VVVVVVVVIIIMMMPPPPPPPP
+
+	- We achieve the Parallel Testing in Selenium by using ThreadLocal class.
+	- we set WebDriver object in ThreadLocal class because WebDriver is non synchronized and we have convert non Synchronized WebDriver into the Synchronized WebDriver so it can run each and every Thread in private mode.
+	- once we declare ThreadLocal class is private then WebDriver can't see what is task is going on others threads.
+	- We set WebDriver object in ThreadLocal class by set() method and we get synchronized driver by using get() method.
+
+
+syntax:
+			private static ThreadLocal<WebDriver> td = new ThreadLocal<WebDriver>();
+
+			WebDriver driver =new ChromeDriver();
+
+			td.set(driver);
+
+			WebDriver synchronizedDriver = td.get();
+
+
+public class Demo2
+{
+	
+	private static ThreadLocal<WebDriver> threadLocal =new ThreadLocal<WebDriver>();
+
+	public WebDriver getDriver()
+	{
+		return threadLocal.get();
+	}
+
+	@Parameters("{browsername}")
+	@BeforeTest
+	public void setup(String browsername)
+	{
+		if(browsername.equals("chrome"))
+		{
+			WebDriver driver =new ChromeDriver();
+			threadLocal.set(driver);
+		}
+		else if(browsername.equals("edge"))
+		{
+			WebDriver driver =new EdgeDriver();
+			threadLocal.set(driver);
+		}
+		else
+		{
+				System.out.println("Please Enter valid browser name");
+		}
+
+	}
+
+
+	@Test
+	public void loginFunctionality()
+	{
+			getDriver().get("https://www.saucedemo.com/");
+			getDriver().manage().window().maximize();
+			getDriver().findElement(By.name("user-name")).sendKeys("standard_user");
+			getDriver().findElement(By.name("password")).sendKeys("secret_sauce");
+			getDriver().findElement(By.name("login-button")).click();
+	}
+
+
+}
+
+
+<suite name="project name" parallel="tests">
+
+	<test name="Test Case name1">
+		<parameter name="browsername" value="chrome"/>
+		<classes>
+				<class name="packageName.className"/>
+		</classes>
+	</test>
+
+	<test name="Test Case name2">
+		<parameter name="browsername" value="edge"/>
+		<classes>
+				<class name="packageName.className"/>
+		</classes>
+	</test>
+
+
+</suite>
+
+=====================================================================================================
+2)How to take screenshort for failed test cases in the selenium and java framework
+
+In Selenium Java with TestNG, use @AfterMethod to check the result after each test. If the test failed, take a screenshot before calling driver.quit().
+
+Add this to your BaseTest class. It uses the same driver that your test used.
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriverException;
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+
+// Add this method inside your BaseTest class
+@AfterMethod(alwaysRun = true)
+public void tearDown(ITestResult result) {
+    if (driver == null) {
+        return;
+    }
+
+    try {
+        if (result.getStatus() == ITestResult.FAILURE) {
+            Path folder = Files.createDirectories(Paths.get("screenshots"));
+            Path screenshot = Files.createTempFile(folder, result.getName() + "-", ".png");
+
+            byte[] image = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+            Files.write(screenshot, image);
+
+            System.out.println("Screenshot saved to " + screenshot.toAbsolutePath());
+        }
+    } catch (IOException | WebDriverException e) {
+        System.err.println("Could not save failure screenshot. " + e.getMessage());
+    } finally {
+        driver.quit();
+        driver = null;
+    }
+}
+-----------------------------------------------------------------------------------------------------
+package tutorial1;
+
+import org.testng.*;
+
+public 
+
+class ListenerUtils  implements ITestListener
+{
+	
+
+	public void onStart(ITestContext context)
+	{
+
+	}
+
+	public void onTestStart(ITestResult result)
+	{
+			String methodName = result.getMethod().getMethodName();
+
+	}
+
+	public void onTestSuccess(ITestResult result)
+	{
+			String methodName = result.getMethod().getMethodName();
+
+
+	}
+
+	public void onTestFailure(ITestResult result)
+	{
+			String methodName = result.getMethod().getMethodName();
+		     
+			 if( result.getStatus()==	ITestResult.FAILURE)
+			 {
+				 
+			 }
+
+	}
+
+	public void onTestSkipped(ITestResult result)
+	{
+			String methodName = result.getMethod().getMethodName();
+	}
+
+	public void onFinish(ITestContext context)
+	{
+
+	}
+
+}
+
+
+XML
+	
+	<suite name="project name">
+		<listeners>
+				<listener class-name="PackageName.className" />
+		</listeners>
+
+		<test name="test case name">
+			<classes>
+				<class name="packageName.classname"/>
+			</classes>
+		</test>
+	</suite>
+=====================================================================================================
+
+
+
+
+

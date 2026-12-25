@@ -1,0 +1,58 @@
+
+import { test, expect } from '@playwright/test';
+import Ajv from 'ajv';
+
+test('API Schema Validation', async ({ request }) => {
+
+    // Step 1: Create API request
+    const response = await request.get(
+        'https://jsonplaceholder.typicode.com/users/1'
+    );
+
+    // Step 2: Verify status code
+    expect(response.status()).toBe(200);
+
+    // Step 3: Get response body
+    const responseBody = await response.json();
+
+    // Step 4: Define JSON Schema
+    const schema = {
+        type: 'object',
+        properties: {
+            id: { type: 'number' },
+            name: { type: 'string' },
+            username: { type: 'string' },
+            email: { type: 'string' },
+            address: { type: 'object' },
+            phone: { type: 'string' },
+            website: { type: 'string' }
+        },
+        required: [
+            'id',
+            'name',
+            'username',
+            'email',
+            'address',
+            'phone',
+            'website'
+        ]
+    };
+
+    // Step 5: Create AJV object
+    const ajv = new Ajv();
+
+    // Step 6: Compile schema
+    const validate = ajv.compile(schema);
+
+    // Step 7: Validate API response
+    const isValid = validate(responseBody);
+
+    // Step 8: Assertion
+    expect(isValid).toBe(true);
+
+    console.log('Schema validation successful');
+
+    if (!isValid) {
+        console.log(validate.errors);
+    }
+});

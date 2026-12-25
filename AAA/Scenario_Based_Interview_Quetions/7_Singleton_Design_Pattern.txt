@@ -1,0 +1,23 @@
+public final class ConfigManager {
+
+    private static final ConfigManager INSTANCE = new ConfigManager();
+
+    private ConfigManager() {
+    }
+
+    public static ConfigManager getInstance() {
+        return INSTANCE;
+    }
+}
+
+
+
+- The private constructor prevents other classes from calling new ConfigManager().
+- The static field stores the single instance.
+- The public static getInstance() method returns that same instance every time.
+
+
+ConfigManager first = ConfigManager.getInstance();
+ConfigManager second = ConfigManager.getInstance();
+
+System.out.println(first == second); // true: both refer to the same object

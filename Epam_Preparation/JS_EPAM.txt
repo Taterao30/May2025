@@ -1,0 +1,784 @@
+1)What is a Callback Function in JavaScript?
+A callback function is a function that is passed as an argument to another function
+and which is executed when that function calls it.
+
+example:
+
+function greet(name, callback) {
+    console.log("Hello " + name);
+    callback();
+}
+
+function sayBye() {
+    console.log("Goodbye!");
+}
+
+greet("Rahul", sayBye);
+
+output:
+Hello Rahul
+Goodbye!
+
+Explanation:
+1. greet() is the main function.
+2. sayBye() is the callback function.
+3. We pass sayBye as an argument to greet().
+4. Inside greet(), callback() executes sayBye().
+
+2. Real-Time Example in Playwright
+
+page.on('dialog', async (dialog) => {
+    console.log(dialog.message());
+    await dialog.accept();
+});
+
+Explanation:
+- page.on() registers an event listener.
+- async (dialog) => { ... } is the callback function.
+- When a JavaScript alert appears, Playwright executes the callback.
+- The callback accepts the alert.
+
+=====================================================================================================
+2)What is Callback Hell in JavaScript?
+
+Callback Hell occurs when multiple callback functions are nested inside each other,
+making the code difficult to read, maintain, and debug.
+
+Remember:
+- Callback: A function passed to another function.
+- Callback Hell: Multiple deeply nested callbacks.
+- Solution: Promises and async/await.
+
+
+=====================================================================================================
+3)What is the promise in javascript?
+
+A Promise is a JavaScript object used to handle asynchronous operations.
+ It represents the eventual success or failure of an operation.
+ A Promise has three states: Pending, Fulfilled (Resolved), and Rejected.
+
+Three States
+1. Pending: The operation is still in progress.
+2. Fulfilled: The operation completed successfully using resolve().
+3. Rejected: The operation failed using reject().
+
+example:
+
+const promise = new Promise((resolve, reject) => {
+    let success = true;
+
+    if (success) {
+        resolve("Success");
+    } else {
+        reject("Failed");
+    }
+});
+
+promise
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+
+--What is the promise chaining in javscript:
+Promise chaining in JavaScript means connecting multiple .then() methods to perform asynchronous operations in sequence.
+Each .then() receives the result returned by the previous step.
+
+Promise.resolve(10)
+  .then((number) => {
+    console.log(number); // 10
+    return number * 2;
+  })
+  .then((number) => {
+    console.log(number); // 20
+    return number + 5;
+  })
+  .then((number) => {
+    console.log(number); // 25
+  })
+  .catch((error) => {
+    console.log("Error:", error);
+  });
+
+
+		
+		
+
+=====================================================================================================
+4)async and await
+"Async and await are JavaScript keywords used to handle asynchronous operations. 
+The async keyword makes a function return a Promise, and the await keyword
+waits for the Promise to settle before executing the next statement in that function. 
+They make asynchronous code easier to read and maintain.
+
+example:
+
+const promise = new Promise((resolve, reject) => {
+    let success = true;
+
+    if (success) {
+        resolve("Success");
+    } else {
+        reject("Failed");
+    }
+});
+
+promise
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+
+=====================================================================================================
+5)Higher Order Function:
+A higher-order function in JavaScript is a function that takes another function as an argument, returns a function, or does both.
+1. Passing a function to filter():
+				   Suppose you have a list of employees and want to keep only the QA employees.
+
+const employees = [
+  { name: "Suraj", role: "QA" },
+  { name: "Amit", role: "Developer" },
+  { name: "Priya", role: "QA" }
+];
+
+const qaEmployees = employees.filter(employee => employee.role === "QA");
+
+console.log(qaEmployees);
+// [{ name: "Suraj", role: "QA" }, { name: "Priya", role: "QA" }]
+
+
+- filter() is the higher-order function because it receives a function.
+- employee => employee.role === "QA" is the callback because filter() calls it for each employee.
+- When the callback returns true, filter() includes that employee in the new array.
+You can also define the callback separately and pass it by name.
+
+const isQA = employee => employee.role === "QA";
+
+const qaEmployees = employees.filter(isQA);
+
+Use filter(isQA) to pass the function itself. Writing isQA() would call it immediately.
+
+=====================================================================================================
+
+6)IIFE:
+	IIFE stands for Immediately Invoked Function Expression. It’s a function expression that runs immediately when JavaScript reaches it.
+	
+	(function greet() {
+ 	 console.log("Hi");
+	})();
+
+Output: Hi
+=====================================================================================================
+
+7)What is Type Coercion?
+
+Type coercion is when JavaScript automatically converts a value from one data type to another while evaluating an expression.
+
+console.log("5" + 2);   // "52"
+console.log("5" - 2);   // 3
+console.log("5" == 5);  // true
+console.log("5" === 5); // false
+
+=====================================================================================================
+8)Difference between map(), filter(), and reduce()?
+
+map() transforms each item, filter() keeps items that match a condition, and reduce() combines items into one result.
+
+const employees = [
+  { name: "Suraj", role: "QA", experience: 7 },
+  { name: "Amit", role: "Developer", experience: 5 },
+  { name: "Priya", role: "QA", experience: 4 }
+];
+
+const names = employees.map(employee => employee.name);
+// ["Suraj", "Amit", "Priya"]
+
+const qaEmployees = employees.filter(employee => employee.role === "QA");
+// The original employee objects for Suraj and Priya
+
+const totalExperience = employees.reduce(
+  (total, employee) => total + employee.experience,
+  0
+);
+// 16
+
+=====================================================================================================
+ 9)Difference between forEach() and map()?
+
+map() collects the value returned by each callback into a new array. forEach() calls the callback for each element, ignores the callback’s return value, and itself returns undefined. In API testing, I’d use map() to extract user IDs for an assertion and forEach() to log each user ID.”
+
+import { test, expect } from '@playwright/test';
+
+test('GET /users returns the expected user IDs', async ({ request }) => {
+  const response = await request.get('/users'); // Uses the configured baseURL
+  expect(response.status()).toBe(200);
+
+  // Example response: { "users": [{ "id": 101 }, { "id": 102 }] }
+  const body: { users: { id: number }[] } = await response.json();
+
+  // map() collects each user.id into a new array
+  const userIds = body.users.map(user => user.id);
+  // userIds is [101, 102]
+
+  // forEach() prints each ID before the assertion runs
+  userIds.forEach(id => {
+    console.log(`User ID: ${id}`);
+  });
+
+  // Compare the actual IDs with the expected IDs
+  expect(userIds).toEqual([101, 102]);
+});
+=====================================================================================================
+11)What is the spread operator in javscript give an example?
+The spread operator in JavaScript is written as three dots (...) and is used to expands the elements of an array or copies the properties of an object into a new object.
+
+*Practice it in short phrases*
+
+The spread operator in JavaScript / is written as three dots. / It expands the elements of an array / or copies the properties of an object / into a new object.
+
+Example 1 — Combine two arrays
+
+const smokeTests = ["Login", "Search"];
+const regressionTests = ["Checkout", "Payment"];
+
+const allTests = [...smokeTests, ...regressionTests];
+
+console.log(allTests);
+// ["Login", "Search", "Checkout", "Payment"]
+
+Example 2 — Update a field in test data
+
+const validUser = { name: "Suraj", email: "suraj@example.com" };
+
+const invalidUser = { ...validUser, email: "invalid-email" };
+
+console.log(invalidUser);
+// { name: "Suraj", email: "invalid-email" }
+
+
+**1)Spread in arrays:
+
+const numbers = [10, 20, 30];
+
+// Copy an array
+const copy = [...numbers];
+console.log(copy); // [10, 20, 30]
+
+// Combine two arrays
+const combined = [...numbers, ...[40, 50]];
+console.log(combined); // [10, 20, 30, 40, 50]
+
+// Add values before and after an array
+const updated = [0, ...numbers, 40];
+console.log(updated); // [0, 10, 20, 30, 40]
+
+// Expand a string into characters
+const letters = [..."QA"];
+console.log(letters); // ["Q", "A"]
+
+// Convert a Set back to an array after removing duplicates
+const unique = [...new Set([10, 20, 10])];
+console.log(unique); // [10, 20]
+
+2. Spread in function calls:
+
+const numbers = [10, 20, 30];
+
+console.log(Math.max(...numbers)); // 30
+console.log(Math.min(...numbers)); // 10
+
+function add(a, b, c) {
+  return a + b + c;
+}
+
+console.log(add(...numbers)); // 60
+
+3. Spread in objects
+
+const employee = { name: "Suraj", role: "QA" };
+const details = { experience: 7 };
+
+// Copy an object
+const copy = { ...employee };
+console.log(copy); // { name: "Suraj", role: "QA" }
+
+// Merge two objects
+const profile = { ...employee, ...details };
+console.log(profile); // { name: "Suraj", role: "QA", experience: 7 }
+
+// Update an existing property in a new object
+const updated = { ...employee, role: "Senior SDET" };
+console.log(updated); // { name: "Suraj", role: "Senior SDET" }
+
+// Add a property only when a condition is true
+const includeExperience = true;
+const result = {
+  ...employee,
+  ...(includeExperience ? details : {})
+};
+console.log(result); // { name: "Suraj", role: "QA", experience: 7 }
+
+Property order matters. When the same key appears more than once, the last value wins. { ...employee, role: "Senior SDET" } gives "Senior SDET", while { role: "Senior SDET", ...employee } gives "QA".
+
+4. Important interview follow-up on shallow copying
+
+const original = { name: "Suraj", skills: ["Playwright"] };
+const copy = { ...original };
+
+copy.skills.push("Selenium");
+
+console.log(original.skills); // ["Playwright", "Selenium"]
+
+Spread creates a new outer object, but both objects still share the same skills array. To copy that nested array too, use const copy = { ...original, skills: [...original.skills] };.
+
+
+=====================================================================================================
+
+
+12)Rest operator:
+
+The rest operator in JavaScript is written as three dots. It collects the remaining items into an array or an object. For example, in a function, it collects the remaining arguments into an array. In object destructuring, it collects the remaining properties into a new object.
+
+*Rest operator*
+
+The rest operator in JavaScript / is written as three dots. / It collects the remaining items / into an array or an object.
+
+function showScores(name, ...scores) {
+  console.log(name);
+  console.log(scores);
+}
+
+showScores("Suraj", 80, 90, 95);
+
+Suraj
+[80, 90, 95]
+
+--Response body
+
+const responseBody = { id: 101, name: "Suraj", role: "QA" };
+
+const { id, ...userDetails } = responseBody;
+
+console.log(id);          // 101
+console.log(userDetails); // { name: "Suraj", role: "QA" }
+
+*****
+
+1. Collect all function arguments
+
+function add(...numbers) {
+  return numbers.reduce((total, number) => total + number, 0);
+}
+
+console.log(add(10, 20, 30)); // 60
+console.log(add(5, 10));      // 15
+
+...numbers collects all the arguments into an array. In the first call, numbers is [10, 20, 30].
+
+2. Collect the remaining function arguments
+
+function showSkills(name, ...skills) {
+  console.log(name);
+  console.log(skills);
+}
+
+showSkills("Suraj", "Playwright", "Selenium", "Java");
+// Suraj
+// ["Playwright", "Selenium", "Java"]
+
+name gets the first argument, and ...skills collects the remaining arguments.
+
+3. Collect the remaining array elements
+
+const [first, second, ...remaining] = [10, 20, 30, 40];
+
+console.log(first);     // 10
+console.log(second);    // 20
+console.log(remaining); // [30, 40]
+
+4. Collect the remaining object properties
+
+const employee = {
+  name: "Suraj",
+  role: "SDET",
+  experience: 7
+};
+
+const { name, ...details } = employee;
+
+console.log(name);    // "Suraj"
+console.log(details); // { role: "SDET", experience: 7 }
+
+Quick rule
+The rest element or parameter must come last. [first, ...remaining] is valid. [...remaining, last] is a syntax error.
+
+=====================================================================================================
+13)Destructuring:
+	
+Destructuring in JavaScript is a way to take values from an array or properties from an object and assign them to variables in one statement. Array destructuring uses position, and object destructuring uses property names.
+
+1. Array destructuring:
+
+const skills = ["Playwright", "Selenium", "Java"];
+
+const [firstSkill, secondSkill] = skills;
+
+console.log(firstSkill);  // Playwright
+console.log(secondSkill); // Selenium
+
+firstSkill gets the first value, and secondSkill gets the second value.
+
+2. Object destructuring:
+
+const employee = { name: "Suraj", role: "SDET", experience: 7 };
+
+const { role, name } = employee;
+
+console.log(role); // SDET
+console.log(name); // Suraj
+
+3. Destructuring with the rest operator
+
+const [first, ...remaining] = [10, 20, 30];
+
+console.log(first);     // 10
+console.log(remaining); // [20, 30]
+
+***Function destructuring:
+
+function showEmployee({ name, role }) {
+  console.log(`${name} works as an ${role}.`);
+}
+
+const employee = { name: "Suraj", role: "SDET", experience: 7 };
+
+showEmployee(employee); // Suraj works as an SDET.
+
+
+=====================================================================================================
+14)Synchronous Programming in JavaScript:
+
+Synchronous programming means JavaScript executes operations one at a time. Each operation finishes before the next one starts. If a synchronous operation takes a long time, it blocks the code that follows.
+
+Simple example:
+
+function add(a, b) {
+  return a + b;
+}
+
+console.log("Start");
+const total = add(10, 20);
+console.log(total);
+console.log("End");
+
+Output:
+
+Start
+30
+End
+
+When JavaScript reaches add(10, 20), it runs the function and waits for it to return 30 before moving to console.log(total).
+What does “blocking” mean?
+If a large synchronous loop takes three seconds to finish, the statement after it also has to wait three seconds. In a browser, a long synchronous operation on the main thread can also delay clicks and screen updates.
+
+
+************Opetional reading************
+In synchronous programming, JavaScript executes code in a linear and sequential manner. Each line of code is executed one after the other, and JavaScript waits for the current task to finish before starting the next one. If a task takes too long, the page may stop responding to clicks or typing until the task finishes.
+
+15)Asynchronous Programming in JavaScript:
+
+Asynchronous programming lets JavaScript start an operation, such as an API request, and continue running other code while it waits for the result. We can handle that result using callbacks, promises, or async and await.
+
+Simple example:
+
+console.log("Start");
+
+setTimeout(() => {
+  console.log("Timer callback");
+}, 1000);
+
+console.log("End");
+Output
+Start
+End
+Timer callback
+
+
+***
+In asynchronous programming, JavaScript allows tasks to be started and continue in the background while the program executes other code.
+For example, when a web page asks a server for data, you can still click buttons or type while the page waits for the response. When the data arrives, JavaScript can display it on the page.
+=====================================================================================================
+
+
+ 1)Promise.all():
+		Promise.all() executes multiple asynchronous operations concurrently
+		 and waits for all Promises to fulfill. If any Promise rejects, it immediately rejects.
+
+const p1 = Promise.resolve("Login Success");
+const p2 = Promise.resolve("Account Fetched");
+const p3 = Promise.resolve("Balance Fetched");
+
+Promise.all([p1, p2, p3])
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+
+
+
+ output:	
+	 ["Login Success", "Account Fetched", "Balance Fetched"]
+
+2. Promise.race():
+			 Promise.race() returns the result of the first Promise that settles,
+			 whether it is fulfilled or rejected.
+example:
+	const p1 = new Promise(resolve =>
+    setTimeout(() => resolve("API 1"), 2000)
+);
+
+const p2 = new Promise(resolve =>
+    setTimeout(() => resolve("API 2"), 1000)
+);
+
+Promise.race([p1, p2])
+    .then(result => console.log(result));
+
+output:
+API 2
+
+3)Promise.allSettled():
+			 Promise.allSettled() waits for all Promises to finish, whether they succeed or fail.
+
+example:
+	
+const p1 = Promise.resolve("Login Success");
+const p2 = Promise.reject("Payment Failed");
+const p3 = Promise.resolve("Account Fetched");
+
+Promise.allSettled([p1, p2, p3])
+    .then(result => console.log(result));
+
+output:
+[
+  { status: "fulfilled", value: "Login Success" },
+  { status: "rejected", reason: "Payment Failed" },
+  { status: "fulfilled", value: "Account Fetched" }
+]
+
+4)Promise.any():
+		Promise.any() returns the first successfully fulfilled Promise. 
+		It ignores rejected Promises unless all Promises reject.
+Output:
+	
+const p1 = Promise.reject("API 1 Failed");
+const p2 = Promise.resolve("API 2 Success");
+const p3 = Promise.resolve("API 3 Success");
+
+Promise.any([p1, p2, p3])
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+output:
+API 2 Success
+
+=====================================================================================================
+
+PLAYWRIGHT 
+
+1)What is Locator Chaining in Playwright?
+Locator chaining in Playwright is a technique where we combine multiple locators to identify a specific element within a parent element.
+
+It helps us locate elements more accurately, especially when multiple elements have the same text, class, or attributes.
+example:
+	const form = page.locator('#loginForm');
+
+	await form.getByRole('button', { name: 'Login' }).click();
+
+
+=====================================================================================================
+
+2)what is strict mode violation exception in playwright OR what is strict mode in Playwright?
+-If locator strategies matches multiple elements and if we perform opeartion on it ,playwright throw strict mode violation exception.
+
+=====================================================================================================
+3)Difference Between locator() and locator.all() in Playwright?
+
+In Playwright with TypeScript, locator() is used to create a locator for one or more matching elements,
+ whereas locator.all() returns an array of locators for all elements currently matching the locator.
+
+locator.all() when we need to iterate over a stable collection of elements.
+
+Remember:
+- locator() → Returns a Locator.
+- locator.all() → Returns a Promise<Locator[]>.
+- locator.count() → Returns the number of currently matching elements.
+- locator.allTextContents() → Returns an array of text contents.
+
+const products = await page.locator('.product').all();
+
+for (const product of products) {
+    console.log(await product.innerText());
+}
+
+***
+
+With on-first-retry, Playwright captures the first retry of a failed test. To capture the original failed attempt, use retain-on-failure. It records every attempt and keeps traces for failed attempts.
+
+Record and open a trace locally
+
+npx playwright test login.spec.ts --trace on
+npx playwright show-trace path/to/trace.zip
+
+Practical example
+
+Suppose your login test clicks Sign in, but the Dashboard heading never appears. Open the trace, select the failed assertion, and inspect the page snapshot. Then check the login request in the Network tab. If it returned 401 and the page stayed on the login screen, the trace shows why the dashboard assertion timed out. Playwright
+
+======================================================================================================
+4)Tracing in playwright
+
+Tracing in Playwright records what happened during a test run. When a test fails locally or in CI, I open the trace in Trace Viewer and go through the test step by step. I can inspect the page before and after each action, check the locator, and review network requests and console errors to find the cause of the failure.
+
+Enable tracing in playwright.config.ts
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  retries: 1,
+  use: {
+    trace: 'on-first-retry',
+  },
+});
+
+
+
+
+======================================================================================================
+5)How to upload the file
+
+How to upload file in Playwright?
+
+		- We upload file by using setInputFiles() method by passing file path
+		- By using setInputFiles() method we can upload 1 file or multiples files.
+	
+	syntax:
+				await page.locator("").setInputFiles("file path");
+	
+				await page.locator("").setInputFiles([ "filepath1", "filePath2", "filePath3" ]);
+
+
+======================================================================================================
+5)how to download files?
+
+	- it will start listing download event before starting the file download by using waitForEvent('download')
+	
+			const downloadPromise = page.waitForEvent('download');
+
+	 - click on download file object
+			
+			await page.locator("//a[@id='downloadButton']").click();
+
+	- capture download file all information using await downloadPromise;
+
+			const download = await downloadPromise;
+
+	- capture downloaded file name using suggestedFilename();
+
+			const filename = await download.suggestedFilename();
+		
+	- store file in project locations
+
+OR
+
+	//this will capture downloaded all file information
+
+		const [download] = await Promise.all([
+			page.waitForEvent('download'),
+			page.locator("//a[@id='downloadButton").click()
+		]);
+
+	
+		const filename = await download.suggestedFilename();
+
+		await download.saveAs(`./${filename}`);
+
+
+======================================================================================================
+6)How to find all the broken link
+
+const {test, request} = require('@playwright/test');
+
+
+test("TC Name", async ({ page, request }) =>{
+
+	await page.goto("https://www.google.com");
+
+	const allLinks = await page.locator("//a").all();
+	
+	for(const link of allLinks)
+	{
+		const url = await link.getAttribute('href');
+	
+		if(url == null || ! url.startsWith("http"))
+		{
+			continue;
+		}
+
+		try
+		{
+		
+						const response = await request.get(url);
+	
+						const statusCode = await response.status();
+	
+						if(statusCode >= 400)
+						{
+								console.log(`Link is invalid ${url}`);
+						}
+						else
+						{
+								console.log(`Link is valid ${url}`);
+
+						}
+
+		}
+		catch(error)
+		{
+			console.log("Execution Occured and handle by the catch block in run time executions");
+		}	
+	
+	}
+	
+
+});
+
+======================================================================================================
+
+7)How to handle the calendor
+
+How to handle calendar in Playwright
+	
+	- click on calendar icon / object
+				await page.locator("").click();
+
+	- Iterate loop infinite so it will open next month calendar
+	
+	while(true)
+	{	
+
+				// capture displayed month and year using textContent() method
+
+						const displayedMonthYear = await page.locator("").textContent();
+
+				//compare captured displayed month and year with Expected Month and Year
+
+						if(displayedMonthYear == 'November 2026')
+						{
+							//locate all date and if expected date is present click on it
+								await page.locator("").filter({hasText : '20'}).click();
+
+							//break loop iteration
+								break;
+						}	
+						else
+						{
+							// click on next button
+								await page.locator("").click();
+						}
+
+	}
+
+======================================================================================================
+			

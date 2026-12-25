@@ -1,0 +1,4117 @@
+======================================================================
+TYPESCRIPT CODING INTERVIEW SOLUTIONS
+QA AUTOMATION / SDET | 5 YEARS OF EXPERIENCE
+======================================================================
+
+70 PROGRAMS: 25 STRING + 30 ARRAY + 15 OBJECT / REAL-TIME SDET
+
+HOW TO PRACTICE
+- Each approach is a complete standalone TypeScript example.
+- Copy one approach at a time into a .ts file and run it.
+- Output is plain text for strings and compact JSON for arrays, objects,
+  numbers and booleans. null means no result.
+- Use Node.js with TypeScript support or a TypeScript runner such as tsx.
+- Examples assume English/ASCII strings and finite numbers unless noted.
+- Clarify duplicates, empty data, order and mutations before coding.
+- Sample API/UI records are fictional; no live application is required.
+
+CONTENTS
+01. Reverse a string
+02. Check palindrome
+03. Find duplicate characters
+04. Count occurrences of each character
+05. Find first non-repeated character
+06. Find first repeated character
+07. Remove duplicate characters
+08. Reverse each word
+09. Reverse word order
+10. Check anagram
+11. Count vowels and consonants
+12. Separate alphabets and numbers
+13. Remove special characters
+14. Find longest word
+15. Count word occurrences
+16. Reverse string preserving space positions
+17. Find maximum occurring character
+18. Check string rotation
+19. String compression (run-length encoding)
+20. Longest substring without repeated characters
+21. Capitalize the first letter of each word
+22. Count uppercase and lowercase characters
+23. Find common characters between strings
+24. Check whether string contains only digits
+25. Count occurrences of a substring
+26. Reverse an array
+27. Find largest element
+28. Find smallest element
+29. Find second largest distinct element
+30. Find third largest distinct element
+31. Find duplicate elements
+32. Remove duplicates
+33. Find missing number in range 1 to n
+34. Sort ascending
+35. Sort descending
+36. Sum array elements
+37. Separate even and odd
+38. Move zeros to end
+39. Find common elements of two arrays
+40. Merge arrays without duplicates
+41. Check array equality (same values and order)
+42. Find distinct pairs with target sum
+43. Count element occurrences
+44. Rotate array right by k
+45. Rotate array left by k
+46. Find elements occurring exactly once
+47. Find array difference (first minus second)
+48. Flatten nested array
+49. Find maximum consecutive ones
+50. Find maximum contiguous subarray sum
+51. Merge two sorted arrays
+52. Find multiple missing numbers in a range
+53. Move negatives before non-negatives (stable)
+54. Find second smallest distinct element
+55. Split array into chunks
+56. Sort employee objects by salary
+57. Find second highest distinct employee salary
+58. Remove duplicate objects based on employee ID
+59. Filter employees with salary greater than 50000
+60. Extract selected properties from API response
+61. Group employees by department
+62. Compare UI table data with API response (order independent)
+63. Check all API response IDs are unique
+64. Count passed, failed and skipped tests
+65. Calculate total amount of successful transactions
+66. Find missing records between two API responses
+67. Validate whether API response is sorted ascending
+68. Find transactions with duplicate transaction IDs
+69. Convert array of objects into a Map
+70. Validate all orders have expected status
+
+======================================================================
+SECTION 1: STRING PROGRAMS (25)
+======================================================================
+
+----------------------------------------------------------------------
+PROGRAM 01/70: REVERSE A STRING
+----------------------------------------------------------------------
+APPROACH 1: Reverse loop
+
+function solve() {
+    const str: string = 'Hello';
+
+    let result = "";
+    for (let i = str.length - 1; i >= 0; i--) {
+        result += str[i];
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+olleH
+
+APPROACH 2: Built-in methods
+
+function solve() {
+    const str: string = 'Hello';
+
+    return str.split("").reverse().join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+olleH
+
+
+----------------------------------------------------------------------
+PROGRAM 02/70: CHECK PALINDROME
+----------------------------------------------------------------------
+APPROACH 1: Reverse loop
+
+function solve() {
+    const str: string = 'madam';
+
+    let result = "";
+    for (let i = str.length - 1; i >= 0; i--) {
+        result += str[i];
+    }
+    return str === result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: Built-in methods
+
+function solve() {
+    const str: string = 'madam';
+
+    return str === str.split("").reverse().join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 3: Two pointers
+
+function solve() {
+    const str: string = 'madam';
+
+    let left = 0, right = str.length - 1;
+    while (left < right) {
+        if (str[left] !== str[right]) return false;
+        left++;
+        right--;
+    }
+    return true;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+----------------------------------------------------------------------
+PROGRAM 03/70: FIND DUPLICATE CHARACTERS
+----------------------------------------------------------------------
+APPROACH 1: Map
+
+function solve() {
+    const str: string = 'programming';
+
+    const map = new Map<string, number>();
+    for (const ch of str) map.set(ch, (map.get(ch) ?? 0) + 1);
+    let result = "";
+    for (const [ch, count] of map) {
+        if (count > 1) result += ch;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+rgm
+
+APPROACH 2: Object
+
+function solve() {
+    const str: string = 'programming';
+
+    const counts: Record<string, number> = Object.create(null);
+    for (const ch of str) counts[ch] = (counts[ch] ?? 0) + 1;
+    return Object.keys(counts).filter(ch => counts[ch] > 1).join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+rgm
+
+APPROACH 3: Nested loops
+
+function solve() {
+    const str: string = 'programming';
+
+    let result = "";
+    for (let i = 0; i < str.length; i++) {
+        for (let j = i + 1; j < str.length; j++) {
+            if (str[i] === str[j]) {
+                if (!result.includes(str[i])) result += str[i];
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+rgm
+
+
+----------------------------------------------------------------------
+PROGRAM 04/70: COUNT OCCURRENCES OF EACH CHARACTER
+----------------------------------------------------------------------
+APPROACH 1: Map
+
+function solve() {
+    const str: string = 'hello';
+
+    const map = new Map<string, number>();
+    for (const ch of str) map.set(ch, (map.get(ch) ?? 0) + 1);
+    return Object.fromEntries(map);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"h":1,"e":1,"l":2,"o":1}
+
+APPROACH 2: Object
+
+function solve() {
+    const str: string = 'hello';
+
+    const counts: Record<string, number> = Object.create(null);
+    for (const ch of str) counts[ch] = (counts[ch] ?? 0) + 1;
+    return counts;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"h":1,"e":1,"l":2,"o":1}
+
+APPROACH 3: Map with forEach
+
+function solve() {
+    const str: string = 'hello';
+
+    const map = new Map<string, number>();
+    [...str].forEach(ch => map.set(ch, (map.get(ch) ?? 0) + 1));
+    const result: Record<string, number> = Object.create(null);
+    map.forEach((value, key) => { result[key] = value; });
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"h":1,"e":1,"l":2,"o":1}
+
+
+----------------------------------------------------------------------
+PROGRAM 05/70: FIND FIRST NON-REPEATED CHARACTER
+----------------------------------------------------------------------
+APPROACH 1: Map
+
+function solve() {
+    const str: string = 'swiss';
+
+    const map = new Map<string, number>();
+    for (const ch of str) map.set(ch, (map.get(ch) ?? 0) + 1);
+    for (const [ch, count] of map) {
+        if (count === 1) return ch;
+    }
+    return null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+w
+
+APPROACH 2: indexOf and lastIndexOf
+
+function solve() {
+    const str: string = 'swiss';
+
+    for (const ch of str) {
+        if (str.indexOf(ch) === str.lastIndexOf(ch)) return ch;
+    }
+    return null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+w
+
+APPROACH 3: find
+
+function solve() {
+    const str: string = 'swiss';
+
+    return [...str].find(ch => str.indexOf(ch) === str.lastIndexOf(ch)) ?? null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+w
+
+
+----------------------------------------------------------------------
+PROGRAM 06/70: FIND FIRST REPEATED CHARACTER
+----------------------------------------------------------------------
+Note: For 'abccba', Map/indexOf return a; Set returns c. Clarify the intended meaning.
+
+APPROACH 1: Map - first character in original order with count > 1
+
+function solve() {
+    const str: string = 'swiss';
+
+    const map = new Map<string, number>();
+    for (const ch of str) map.set(ch, (map.get(ch) ?? 0) + 1);
+    for (const [ch, count] of map) {
+        if (count > 1) return ch;
+    }
+    return null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+s
+
+APPROACH 2: Set - first character encountered twice
+
+function solve() {
+    const str: string = 'swiss';
+
+    const seen = new Set<string>();
+    for (const ch of str) {
+        if (seen.has(ch)) return ch;
+        seen.add(ch);
+    }
+    return null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+s
+
+APPROACH 3: indexOf and lastIndexOf
+
+function solve() {
+    const str: string = 'swiss';
+
+    for (const ch of str) {
+        if (str.indexOf(ch) !== str.lastIndexOf(ch)) return ch;
+    }
+    return null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+s
+
+
+----------------------------------------------------------------------
+PROGRAM 07/70: REMOVE DUPLICATE CHARACTERS
+----------------------------------------------------------------------
+APPROACH 1: Set
+
+function solve() {
+    const str: string = 'programming';
+
+    return [...new Set(str)].join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+progamin
+
+APPROACH 2: includes
+
+function solve() {
+    const str: string = 'programming';
+
+    let result = "";
+    for (const ch of str) {
+        if (!result.includes(ch)) result += ch;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+progamin
+
+APPROACH 3: Map keys
+
+function solve() {
+    const str: string = 'programming';
+
+    const map = new Map<string, number>();
+    for (const ch of str) map.set(ch, (map.get(ch) ?? 0) + 1);
+    return [...map.keys()].join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+progamin
+
+APPROACH 4: filter
+
+function solve() {
+    const str: string = 'programming';
+
+    return str.split("").filter((ch, i) => str.indexOf(ch) === i).join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+progamin
+
+
+----------------------------------------------------------------------
+PROGRAM 08/70: REVERSE EACH WORD
+----------------------------------------------------------------------
+APPROACH 1: map
+
+function solve() {
+    const str: string = 'Hello World';
+
+    return str.split(" ").map(word => word.split("").reverse().join("")).join(" ");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+olleH dlroW
+
+APPROACH 2: Nested loops
+
+function solve() {
+    const str: string = 'Hello World';
+
+    const result: string[] = [];
+    for (const word of str.split(" ")) {
+        let reversed = "";
+        for (let i = word.length - 1; i >= 0; i--) reversed += word[i];
+        result.push(reversed);
+    }
+    return result.join(" ");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+olleH dlroW
+
+APPROACH 3: for...of
+
+function solve() {
+    const str: string = 'Hello World';
+
+    const result: string[] = [];
+    for (const word of str.split(" ")) result.push(word.split("").reverse().join(""));
+    return result.join(" ");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+olleH dlroW
+
+
+----------------------------------------------------------------------
+PROGRAM 09/70: REVERSE WORD ORDER
+----------------------------------------------------------------------
+Note: For normalized whitespace use str.trim().split(/\s+/).
+
+APPROACH 1: Built-in methods
+
+function solve() {
+    const str: string = 'I love coding';
+
+    return str.split(" ").reverse().join(" ");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+coding love I
+
+APPROACH 2: Reverse loop
+
+function solve() {
+    const str: string = 'I love coding';
+
+    const words = str.split(" ");
+    const result: string[] = [];
+    for (let i = words.length - 1; i >= 0; i--) result.push(words[i]);
+    return result.join(" ");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+coding love I
+
+APPROACH 3: unshift
+
+function solve() {
+    const str: string = 'I love coding';
+
+    const result: string[] = [];
+    for (const word of str.split(" ")) result.unshift(word);
+    return result.join(" ");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+coding love I
+
+
+----------------------------------------------------------------------
+PROGRAM 10/70: CHECK ANAGRAM
+----------------------------------------------------------------------
+APPROACH 1: Sort
+
+function solve() {
+    const str1: string = 'listen';
+    const str2: string = 'silent';
+
+    return str1.split("").sort().join("") === str2.split("").sort().join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: Map frequency
+
+function solve() {
+    const str1: string = 'listen';
+    const str2: string = 'silent';
+
+    if (str1.length !== str2.length) return false;
+    const map = new Map<string, number>();
+    for (const ch of str1) map.set(ch, (map.get(ch) ?? 0) + 1);
+    for (const ch of str2) {
+        const count = map.get(ch) ?? 0;
+        if (count === 0) return false;
+        map.set(ch, count - 1);
+    }
+    return true;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 3: Remove matching characters
+
+function solve() {
+    const str1: string = 'listen';
+    const str2: string = 'silent';
+
+    if (str1.length !== str2.length) return false;
+    let remaining = str2;
+    for (const ch of str1) {
+        const index = remaining.indexOf(ch);
+        if (index === -1) return false;
+        remaining = remaining.slice(0, index) + remaining.slice(index + 1);
+    }
+    return remaining.length === 0;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+----------------------------------------------------------------------
+PROGRAM 11/70: COUNT VOWELS AND CONSONANTS
+----------------------------------------------------------------------
+APPROACH 1: includes
+
+function solve() {
+    const str: string = 'hello';
+
+    let vowels = 0, consonants = 0;
+    for (const ch of str.toLowerCase()) {
+        if (ch >= "a" && ch <= "z") {
+            if ("aeiou".includes(ch)) vowels++;
+            else consonants++;
+        }
+    }
+    return { vowels, consonants };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"vowels":2,"consonants":3}
+
+APPROACH 2: Logical OR
+
+function solve() {
+    const str: string = 'hello';
+
+    let vowels = 0, consonants = 0;
+    for (const ch of str.toLowerCase()) {
+        if (ch >= "a" && ch <= "z") {
+            if (ch === "a" || ch === "e" || ch === "i" || ch === "o" || ch === "u") vowels++;
+            else consonants++;
+        }
+    }
+    return { vowels, consonants };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"vowels":2,"consonants":3}
+
+APPROACH 3: Regex
+
+function solve() {
+    const str: string = 'hello';
+
+    return { vowels: str.match(/[aeiou]/gi)?.length ?? 0,
+             consonants: str.match(/[b-df-hj-np-tv-z]/gi)?.length ?? 0 };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"vowels":2,"consonants":3}
+
+
+----------------------------------------------------------------------
+PROGRAM 12/70: SEPARATE ALPHABETS AND NUMBERS
+----------------------------------------------------------------------
+APPROACH 1: Loop
+
+function solve() {
+    const str: string = 'abc123xyz';
+
+    let alphabets = "", numbers = "";
+    for (const ch of str) {
+        if ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z")) alphabets += ch;
+        else if (ch >= "0" && ch <= "9") numbers += ch;
+    }
+    return { alphabets, numbers };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"alphabets":"abcxyz","numbers":"123"}
+
+APPROACH 2: replace
+
+function solve() {
+    const str: string = 'abc123xyz';
+
+    return { alphabets: str.replace(/[^a-zA-Z]/g, ""),
+             numbers: str.replace(/[^0-9]/g, "") };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"alphabets":"abcxyz","numbers":"123"}
+
+APPROACH 3: filter
+
+function solve() {
+    const str: string = 'abc123xyz';
+
+    return { alphabets: [...str].filter(ch => /[a-zA-Z]/.test(ch)).join(""),
+             numbers: [...str].filter(ch => /[0-9]/.test(ch)).join("") };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"alphabets":"abcxyz","numbers":"123"}
+
+
+----------------------------------------------------------------------
+PROGRAM 13/70: REMOVE SPECIAL CHARACTERS
+----------------------------------------------------------------------
+Note: To keep ordinary spaces use /[^a-zA-Z0-9 ]/g.
+
+APPROACH 1: replace
+
+function solve() {
+    const str: string = 'He@ll#o!';
+
+    return str.replace(/[^a-zA-Z0-9]/g, "");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+Hello
+
+APPROACH 2: Loop
+
+function solve() {
+    const str: string = 'He@ll#o!';
+
+    let result = "";
+    for (const ch of str) {
+        if ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z") || (ch >= "0" && ch <= "9")) result += ch;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+Hello
+
+APPROACH 3: filter
+
+function solve() {
+    const str: string = 'He@ll#o!';
+
+    return [...str].filter(ch => /[a-zA-Z0-9]/.test(ch)).join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+Hello
+
+
+----------------------------------------------------------------------
+PROGRAM 14/70: FIND LONGEST WORD
+----------------------------------------------------------------------
+Note: On a tie keep the first longest word. Use trim and split(/\s+/) for normalized whitespace.
+
+APPROACH 1: Loop
+
+function solve() {
+    const str: string = 'I love automation';
+
+    let longest = "";
+    for (const word of str.split(" ")) {
+        if (word.length > longest.length) longest = word;
+    }
+    return longest;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+automation
+
+APPROACH 2: reduce
+
+function solve() {
+    const str: string = 'I love automation';
+
+    return str.split(" ").reduce((a, b) => a.length >= b.length ? a : b, "");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+automation
+
+APPROACH 3: Sort
+
+function solve() {
+    const str: string = 'I love automation';
+
+    return str.split(" ").sort((a, b) => b.length - a.length)[0] ?? "";
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+automation
+
+
+----------------------------------------------------------------------
+PROGRAM 15/70: COUNT WORD OCCURRENCES
+----------------------------------------------------------------------
+APPROACH 1: Map
+
+function solve() {
+    const str: string = 'Java TS Java';
+
+    const map = new Map<string, number>();
+    for (const word of str.trim().split(/\s+/)) {
+        if (word) map.set(word, (map.get(word) ?? 0) + 1);
+    }
+    return Object.fromEntries(map);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"Java":2,"TS":1}
+
+APPROACH 2: Object
+
+function solve() {
+    const str: string = 'Java TS Java';
+
+    const counts: Record<string, number> = Object.create(null);
+    for (const word of str.trim().split(/\s+/)) {
+        if (word) counts[word] = (counts[word] ?? 0) + 1;
+    }
+    return counts;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"Java":2,"TS":1}
+
+APPROACH 3: reduce
+
+function solve() {
+    const str: string = 'Java TS Java';
+
+    const map = str.trim().split(/\s+/).filter(Boolean).reduce((acc, word) => {
+        acc.set(word, (acc.get(word) ?? 0) + 1);
+        return acc;
+    }, new Map<string, number>());
+    return Object.fromEntries(map);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"Java":2,"TS":1}
+
+
+----------------------------------------------------------------------
+PROGRAM 16/70: REVERSE STRING PRESERVING SPACE POSITIONS
+----------------------------------------------------------------------
+Note: Preserves ordinary spaces exactly; to preserve digits instead, test /[0-9]/.
+
+APPROACH 1: Two pointers
+
+function solve() {
+    const str: string = 'ab cd';
+
+    const arr = str.split("");
+    let left = 0, right = arr.length - 1;
+    while (left < right) {
+        if (arr[left] === " ") left++;
+        else if (arr[right] === " ") right--;
+        else {
+            [arr[left], arr[right]] = [arr[right], arr[left]];
+            left++;
+            right--;
+        }
+    }
+    return arr.join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+dc ba
+
+APPROACH 2: Reverse non-space characters
+
+function solve() {
+    const str: string = 'ab cd';
+
+    const reversed = str.replace(/ /g, "").split("").reverse().join("");
+    let result = "", index = 0;
+    for (const ch of str) result += ch === " " ? " " : reversed[index++];
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+dc ba
+
+APPROACH 3: Backward pointer
+
+function solve() {
+    const str: string = 'ab cd';
+
+    let result = "", j = str.length - 1;
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === " ") result += " ";
+        else {
+            while (str[j] === " ") j--;
+            result += str[j--];
+        }
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+dc ba
+
+
+----------------------------------------------------------------------
+PROGRAM 17/70: FIND MAXIMUM OCCURRING CHARACTER
+----------------------------------------------------------------------
+APPROACH 1: Map
+
+function solve() {
+    const str: string = 'banana';
+
+    const map = new Map<string, number>();
+    for (const ch of str) map.set(ch, (map.get(ch) ?? 0) + 1);
+    let character = "", count = 0;
+    for (const [ch, n] of map) {
+        if (n > count) { character = ch; count = n; }
+    }
+    return { character, count };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"character":"a","count":3}
+
+APPROACH 2: Nested loops
+
+function solve() {
+    const str: string = 'banana';
+
+    let character = "", count = 0;
+    for (const ch of str) {
+        let n = 0;
+        for (const other of str) if (ch === other) n++;
+        if (n > count) { character = ch; count = n; }
+    }
+    return { character, count };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"character":"a","count":3}
+
+APPROACH 3: Map with sort
+
+function solve() {
+    const str: string = 'banana';
+
+    const map = new Map<string, number>();
+    for (const ch of str) map.set(ch, (map.get(ch) ?? 0) + 1);
+    const [character, count] = [...map].sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
+    return { character, count };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"character":"a","count":3}
+
+
+----------------------------------------------------------------------
+PROGRAM 18/70: CHECK STRING ROTATION
+----------------------------------------------------------------------
+APPROACH 1: Concatenation and includes
+
+function solve() {
+    const str1: string = 'ABCD';
+    const str2: string = 'CDAB';
+
+    return str1.length === str2.length && (str1 + str1).includes(str2);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: Generate rotations
+
+function solve() {
+    const str1: string = 'ABCD';
+    const str2: string = 'CDAB';
+
+    if (str1.length !== str2.length) return false;
+    if (str1 === str2) return true;
+    for (let i = 0; i < str1.length; i++) {
+        if (str1.substring(i) + str1.substring(0, i) === str2) return true;
+    }
+    return false;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 3: indexOf
+
+function solve() {
+    const str1: string = 'ABCD';
+    const str2: string = 'CDAB';
+
+    return str1.length === str2.length && (str1 + str1).indexOf(str2) !== -1;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+----------------------------------------------------------------------
+PROGRAM 19/70: STRING COMPRESSION (RUN-LENGTH ENCODING)
+----------------------------------------------------------------------
+Note: For aaabbbaa, RLE returns a3b3a2; Map frequency returns a5b3, which is different.
+
+APPROACH 1: for loop
+
+function solve() {
+    const str: string = 'aaabbcc';
+
+    let result = "", count = 1;
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === str[i + 1]) count++;
+        else { result += str[i] + count; count = 1; }
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+a3b2c2
+
+APPROACH 2: while loop
+
+function solve() {
+    const str: string = 'aaabbcc';
+
+    let result = "", i = 0;
+    while (i < str.length) {
+        const ch = str[i];
+        let count = 0;
+        while (i < str.length && str[i] === ch) { count++; i++; }
+        result += ch + count;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+a3b2c2
+
+APPROACH 3: Regex
+
+function solve() {
+    const str: string = 'aaabbcc';
+
+    return str.replace(/(.)\1*/gs, match => match[0] + match.length);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+a3b2c2
+
+
+----------------------------------------------------------------------
+PROGRAM 20/70: LONGEST SUBSTRING WITHOUT REPEATED CHARACTERS
+----------------------------------------------------------------------
+APPROACH 1: Nested loops
+
+function solve() {
+    const str: string = 'abcabcbb';
+
+    let longest = "";
+    for (let i = 0; i < str.length; i++) {
+        let current = "";
+        for (let j = i; j < str.length; j++) {
+            if (current.includes(str[j])) break;
+            current += str[j];
+        }
+        if (current.length > longest.length) longest = current;
+    }
+    return { substring: longest, length: longest.length };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"substring":"abc","length":3}
+
+APPROACH 2: Sliding window with Set
+
+function solve() {
+    const str: string = 'abcabcbb';
+
+    const set = new Set<string>();
+    let left = 0, start = 0, maxLength = 0;
+    for (let right = 0; right < str.length; right++) {
+        while (set.has(str[right])) set.delete(str[left++]);
+        set.add(str[right]);
+        if (right - left + 1 > maxLength) {
+            maxLength = right - left + 1;
+            start = left;
+        }
+    }
+    return { substring: str.substring(start, start + maxLength), length: maxLength };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"substring":"abc","length":3}
+
+APPROACH 3: Sliding window with Map of last indexes
+
+function solve() {
+    const str: string = 'abcabcbb';
+
+    const last = new Map<string, number>();
+    let left = 0, start = 0, maxLength = 0;
+    for (let right = 0; right < str.length; right++) {
+        left = Math.max(left, (last.get(str[right]) ?? -1) + 1);
+        last.set(str[right], right);
+        if (right - left + 1 > maxLength) {
+            maxLength = right - left + 1; start = left;
+        }
+    }
+    return { substring: str.slice(start, start + maxLength), length: maxLength };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"substring":"abc","length":3}
+
+
+----------------------------------------------------------------------
+PROGRAM 21/70: CAPITALIZE THE FIRST LETTER OF EACH WORD
+----------------------------------------------------------------------
+Note: To normalize mixed case, call str.toLowerCase() first.
+
+APPROACH 1: map
+
+function solve() {
+    const str: string = 'hello world';
+
+    return str.split(" ").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+Hello World
+
+APPROACH 2: for...of
+
+function solve() {
+    const str: string = 'hello world';
+
+    const result: string[] = [];
+    for (const word of str.split(" ")) result.push(word.charAt(0).toUpperCase() + word.slice(1));
+    return result.join(" ");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+Hello World
+
+APPROACH 3: Regex
+
+function solve() {
+    const str: string = 'hello world';
+
+    return str.replace(/(^| )([a-z])/g, (_, space: string, ch: string) => space + ch.toUpperCase());
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+Hello World
+
+
+----------------------------------------------------------------------
+PROGRAM 22/70: COUNT UPPERCASE AND LOWERCASE CHARACTERS
+----------------------------------------------------------------------
+APPROACH 1: Loop
+
+function solve() {
+    const str: string = 'HeLLo';
+
+    let upper = 0, lower = 0;
+    for (const ch of str) {
+        if (ch >= "A" && ch <= "Z") upper++;
+        else if (ch >= "a" && ch <= "z") lower++;
+    }
+    return { upper, lower };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"upper":3,"lower":2}
+
+APPROACH 2: Regex
+
+function solve() {
+    const str: string = 'HeLLo';
+
+    return { upper: str.match(/[A-Z]/g)?.length ?? 0, lower: str.match(/[a-z]/g)?.length ?? 0 };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"upper":3,"lower":2}
+
+APPROACH 3: filter
+
+function solve() {
+    const str: string = 'HeLLo';
+
+    return { upper: [...str].filter(ch => ch >= "A" && ch <= "Z").length,
+             lower: [...str].filter(ch => ch >= "a" && ch <= "z").length };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"upper":3,"lower":2}
+
+
+----------------------------------------------------------------------
+PROGRAM 23/70: FIND COMMON CHARACTERS BETWEEN STRINGS
+----------------------------------------------------------------------
+APPROACH 1: includes
+
+function solve() {
+    const str1: string = 'abc';
+    const str2: string = 'bcd';
+
+    let result = "";
+    for (const ch of str1) {
+        if (str2.includes(ch) && !result.includes(ch)) result += ch;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+bc
+
+APPROACH 2: Set
+
+function solve() {
+    const str1: string = 'abc';
+    const str2: string = 'bcd';
+
+    const lookup = new Set(str2);
+    const result = new Set<string>();
+    for (const ch of str1) if (lookup.has(ch)) result.add(ch);
+    return [...result].join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+bc
+
+APPROACH 3: filter
+
+function solve() {
+    const str1: string = 'abc';
+    const str2: string = 'bcd';
+
+    return [...new Set(str1)].filter(ch => str2.includes(ch)).join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+bc
+
+APPROACH 4: indexOf
+
+function solve() {
+    const str1: string = 'abc';
+    const str2: string = 'bcd';
+
+    let result = "";
+    for (const ch of str1) {
+        if (str2.indexOf(ch) !== -1 && result.indexOf(ch) === -1) result += ch;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+bc
+
+
+----------------------------------------------------------------------
+PROGRAM 24/70: CHECK WHETHER STRING CONTAINS ONLY DIGITS
+----------------------------------------------------------------------
+Note: Numeric conversion is not enough: Number('1e3'), Number(''), Number('-12') are valid numbers but not digits-only strings.
+
+APPROACH 1: Loop
+
+function solve() {
+    const str: string = '12345';
+
+    if (str.length === 0) return false;
+    for (const ch of str) if (ch < "0" || ch > "9") return false;
+    return true;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: Regex
+
+function solve() {
+    const str: string = '12345';
+
+    return /^[0-9]+$/.test(str);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 3: every
+
+function solve() {
+    const str: string = '12345';
+
+    return str.length > 0 && [...str].every(ch => ch >= "0" && ch <= "9");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+----------------------------------------------------------------------
+PROGRAM 25/70: COUNT OCCURRENCES OF A SUBSTRING
+----------------------------------------------------------------------
+Note: Non-overlapping matches. For overlapping matches, advance by 1 instead of sub.length. For aaaa and aa, counts are 2 and 3 respectively.
+
+APPROACH 1: indexOf
+
+function solve() {
+    const str: string = 'ababab';
+    const sub: string = 'ab';
+
+    if (!sub) return 0;
+    let count = 0, index = 0;
+    while ((index = str.indexOf(sub, index)) !== -1) {
+        count++;
+        index += sub.length;
+    }
+    return count;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+APPROACH 2: split
+
+function solve() {
+    const str: string = 'ababab';
+    const sub: string = 'ab';
+
+    return sub.length > 0 ? str.split(sub).length - 1 : 0;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+APPROACH 3: substring
+
+function solve() {
+    const str: string = 'ababab';
+    const sub: string = 'ab';
+
+    if (!sub) return 0;
+    let count = 0;
+    for (let i = 0; i <= str.length - sub.length; i++) {
+        if (str.substring(i, i + sub.length) === sub) {
+            count++; i += sub.length - 1;
+        }
+    }
+    return count;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+
+======================================================================
+SECTION 2: ARRAY PROGRAMS (30)
+======================================================================
+
+----------------------------------------------------------------------
+PROGRAM 26/70: REVERSE AN ARRAY
+----------------------------------------------------------------------
+Note: reverse() mutates its receiver; spreading first preserves the input.
+
+APPROACH 1: Backward loop
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+
+    const result: number[] = [];
+    for (let i = arr.length - 1; i >= 0; i--) result.push(arr[i]);
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[4,3,2,1]
+
+APPROACH 2: reverse
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+
+    return [...arr].reverse();
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[4,3,2,1]
+
+APPROACH 3: Two pointers
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+
+    const result = [...arr];
+    let left = 0, right = result.length - 1;
+    while (left < right) {
+        [result[left], result[right]] = [result[right], result[left]];
+        left++; right--;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[4,3,2,1]
+
+
+----------------------------------------------------------------------
+PROGRAM 27/70: FIND LARGEST ELEMENT
+----------------------------------------------------------------------
+APPROACH 1: Loop
+
+function solve() {
+    const arr: number[] = [10,50,20];
+
+    if (!arr.length) return null;
+    let max = arr[0];
+    for (const n of arr) if (n > max) max = n;
+    return max;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+50
+
+APPROACH 2: Math.max
+
+function solve() {
+    const arr: number[] = [10,50,20];
+
+    return arr.length ? Math.max(...arr) : null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+50
+
+APPROACH 3: reduce
+
+function solve() {
+    const arr: number[] = [10,50,20];
+
+    return arr.length ? arr.reduce((a, b) => a > b ? a : b) : null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+50
+
+
+----------------------------------------------------------------------
+PROGRAM 28/70: FIND SMALLEST ELEMENT
+----------------------------------------------------------------------
+APPROACH 1: Loop
+
+function solve() {
+    const arr: number[] = [10,50,20];
+
+    if (!arr.length) return null;
+    let min = arr[0];
+    for (const n of arr) if (n < min) min = n;
+    return min;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+10
+
+APPROACH 2: Math.min
+
+function solve() {
+    const arr: number[] = [10,50,20];
+
+    return arr.length ? Math.min(...arr) : null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+10
+
+APPROACH 3: reduce
+
+function solve() {
+    const arr: number[] = [10,50,20];
+
+    return arr.length ? arr.reduce((a, b) => a < b ? a : b) : null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+10
+
+
+----------------------------------------------------------------------
+PROGRAM 29/70: FIND SECOND LARGEST DISTINCT ELEMENT
+----------------------------------------------------------------------
+Note: Assume finite numbers; return null when fewer than two distinct values exist.
+
+APPROACH 1: Two variables
+
+function solve() {
+    const arr: number[] = [10,50,50,20];
+
+    let first = -Infinity, second = -Infinity;
+    for (const n of arr) {
+        if (n > first) { second = first; first = n; }
+        else if (n < first && n > second) second = n;
+    }
+    return second === -Infinity ? null : second;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+20
+
+APPROACH 2: Set and sort
+
+function solve() {
+    const arr: number[] = [10,50,50,20];
+
+    return [...new Set(arr)].sort((a,b) => b-a)[1] ?? null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+20
+
+APPROACH 3: Two passes
+
+function solve() {
+    const arr: number[] = [10,50,50,20];
+
+    if (!arr.length) return null;
+    const max = Math.max(...arr);
+    const remaining = arr.filter(n => n < max);
+    return remaining.length ? Math.max(...remaining) : null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+20
+
+
+----------------------------------------------------------------------
+PROGRAM 30/70: FIND THIRD LARGEST DISTINCT ELEMENT
+----------------------------------------------------------------------
+Note: Assume finite numbers.
+
+APPROACH 1: Three variables
+
+function solve() {
+    const arr: number[] = [10,40,30,20];
+
+    let first = -Infinity, second = -Infinity, third = -Infinity;
+    for (const n of arr) {
+        if (n > first) { third = second; second = first; first = n; }
+        else if (n < first && n > second) { third = second; second = n; }
+        else if (n < second && n > third) third = n;
+    }
+    return third === -Infinity ? null : third;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+20
+
+APPROACH 2: Set and sort
+
+function solve() {
+    const arr: number[] = [10,40,30,20];
+
+    return [...new Set(arr)].sort((a,b) => b-a)[2] ?? null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+20
+
+
+----------------------------------------------------------------------
+PROGRAM 31/70: FIND DUPLICATE ELEMENTS
+----------------------------------------------------------------------
+APPROACH 1: Map frequency
+
+function solve() {
+    const arr: number[] = [1,2,3,2,3];
+
+    const counts = new Map<number, number>();
+    for (const n of arr) counts.set(n, (counts.get(n) ?? 0) + 1);
+    return [...counts].filter(([,count]) => count > 1).map(([n]) => n);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3]
+
+APPROACH 2: Set and filter
+
+function solve() {
+    const arr: number[] = [1,2,3,2,3];
+
+    const seen = new Set<number>();
+    const duplicates = new Set<number>();
+    for (const n of arr) {
+        if (seen.has(n)) duplicates.add(n);
+        seen.add(n);
+    }
+    return [...new Set(arr)].filter(n => duplicates.has(n));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3]
+
+APPROACH 3: Nested loops
+
+function solve() {
+    const arr: number[] = [1,2,3,2,3];
+
+    const result: number[] = [];
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i+1; j < arr.length; j++) {
+            if (arr[i] === arr[j] && !result.includes(arr[i])) result.push(arr[i]);
+        }
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3]
+
+
+----------------------------------------------------------------------
+PROGRAM 32/70: REMOVE DUPLICATES
+----------------------------------------------------------------------
+APPROACH 1: Set
+
+function solve() {
+    const arr: number[] = [1,2,2,3];
+
+    return [...new Set(arr)];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3]
+
+APPROACH 2: Loop and includes
+
+function solve() {
+    const arr: number[] = [1,2,2,3];
+
+    const result: number[] = [];
+    for (const n of arr) if (!result.includes(n)) result.push(n);
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3]
+
+APPROACH 3: filter
+
+function solve() {
+    const arr: number[] = [1,2,2,3];
+
+    return arr.filter((n,i) => arr.indexOf(n) === i);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3]
+
+
+----------------------------------------------------------------------
+PROGRAM 33/70: FIND MISSING NUMBER IN RANGE 1 TO N
+----------------------------------------------------------------------
+Note: Exactly one missing value, no duplicates; XOR applies to 32-bit integers.
+
+APPROACH 1: Sum formula
+
+function solve() {
+    const arr: number[] = [1,2,4,5];
+    const n: number = 5;
+
+    let sum = 0;
+    for (const value of arr) sum += value;
+    return n*(n+1)/2 - sum;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+APPROACH 2: Set lookup
+
+function solve() {
+    const arr: number[] = [1,2,4,5];
+    const n: number = 5;
+
+    const set = new Set(arr);
+    for (let i = 1; i <= n; i++) if (!set.has(i)) return i;
+    return null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+APPROACH 3: XOR
+
+function solve() {
+    const arr: number[] = [1,2,4,5];
+    const n: number = 5;
+
+    let missing = 0;
+    for (let i = 1; i <= n; i++) missing ^= i;
+    for (const value of arr) missing ^= value;
+    return missing;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+
+----------------------------------------------------------------------
+PROGRAM 34/70: SORT ASCENDING
+----------------------------------------------------------------------
+APPROACH 1: Bubble sort
+
+function solve() {
+    const arr: number[] = [5,2,1,4];
+
+    const a = [...arr];
+    for (let i = 0; i < a.length-1; i++) {
+        for (let j = 0; j < a.length-1-i; j++) {
+            if (a[j] > a[j+1]) [a[j],a[j+1]] = [a[j+1],a[j]];
+        }
+    }
+    return a;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,4,5]
+
+APPROACH 2: Selection sort
+
+function solve() {
+    const arr: number[] = [5,2,1,4];
+
+    const a = [...arr];
+    for (let i = 0; i < a.length-1; i++) {
+        let min = i;
+        for (let j = i+1; j < a.length; j++) if (a[j] < a[min]) min = j;
+        [a[i],a[min]] = [a[min],a[i]];
+    }
+    return a;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,4,5]
+
+APPROACH 3: Numeric sort
+
+function solve() {
+    const arr: number[] = [5,2,1,4];
+
+    return [...arr].sort((a,b) => a-b);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,4,5]
+
+
+----------------------------------------------------------------------
+PROGRAM 35/70: SORT DESCENDING
+----------------------------------------------------------------------
+Note: sort() without a comparator sorts numbers lexicographically.
+
+APPROACH 1: Bubble sort
+
+function solve() {
+    const arr: number[] = [5,2,1,4];
+
+    const a = [...arr];
+    for (let i = 0; i < a.length-1; i++) {
+        for (let j = 0; j < a.length-1-i; j++) {
+            if (a[j] < a[j+1]) [a[j],a[j+1]] = [a[j+1],a[j]];
+        }
+    }
+    return a;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[5,4,2,1]
+
+APPROACH 2: Selection sort
+
+function solve() {
+    const arr: number[] = [5,2,1,4];
+
+    const a = [...arr];
+    for (let i = 0; i < a.length-1; i++) {
+        let max = i;
+        for (let j = i+1; j < a.length; j++) if (a[j] > a[max]) max = j;
+        [a[i],a[max]] = [a[max],a[i]];
+    }
+    return a;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[5,4,2,1]
+
+APPROACH 3: Numeric sort
+
+function solve() {
+    const arr: number[] = [5,2,1,4];
+
+    return [...arr].sort((a,b) => b-a);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[5,4,2,1]
+
+
+----------------------------------------------------------------------
+PROGRAM 36/70: SUM ARRAY ELEMENTS
+----------------------------------------------------------------------
+APPROACH 1: Loop
+
+function solve() {
+    const arr: number[] = [10,20,30];
+
+    let sum = 0;
+    for (const n of arr) sum += n;
+    return sum;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+60
+
+APPROACH 2: reduce
+
+function solve() {
+    const arr: number[] = [10,20,30];
+
+    return arr.reduce((sum,n) => sum+n,0);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+60
+
+APPROACH 3: forEach
+
+function solve() {
+    const arr: number[] = [10,20,30];
+
+    let sum = 0;
+    arr.forEach(n => { sum += n; });
+    return sum;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+60
+
+
+----------------------------------------------------------------------
+PROGRAM 37/70: SEPARATE EVEN AND ODD
+----------------------------------------------------------------------
+APPROACH 1: Loop
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+
+    const even: number[] = [], odd: number[] = [];
+    for (const n of arr) (n % 2 === 0 ? even : odd).push(n);
+    return { even, odd };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"even":[2,4],"odd":[1,3]}
+
+APPROACH 2: filter
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+
+    return { even: arr.filter(n => n%2 === 0), odd: arr.filter(n => n%2 !== 0) };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"even":[2,4],"odd":[1,3]}
+
+
+----------------------------------------------------------------------
+PROGRAM 38/70: MOVE ZEROS TO END
+----------------------------------------------------------------------
+Note: Preserve order of non-zero elements.
+
+APPROACH 1: Write pointer
+
+function solve() {
+    const arr: number[] = [0,1,0,3,5];
+
+    const a = [...arr];
+    let index = 0;
+    for (const n of a) if (n !== 0) a[index++] = n;
+    while (index < a.length) a[index++] = 0;
+    return a;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,3,5,0,0]
+
+APPROACH 2: filter and concat
+
+function solve() {
+    const arr: number[] = [0,1,0,3,5];
+
+    return arr.filter(n => n !== 0).concat(arr.filter(n => n === 0));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,3,5,0,0]
+
+APPROACH 3: Two pointers and swap
+
+function solve() {
+    const arr: number[] = [0,1,0,3,5];
+
+    const a = [...arr];
+    let write = 0;
+    for (let read = 0; read < a.length; read++) {
+        if (a[read] !== 0) {
+            [a[write],a[read]] = [a[read],a[write]];
+            write++;
+        }
+    }
+    return a;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,3,5,0,0]
+
+
+----------------------------------------------------------------------
+PROGRAM 39/70: FIND COMMON ELEMENTS OF TWO ARRAYS
+----------------------------------------------------------------------
+APPROACH 1: Set lookup
+
+function solve() {
+    const a: number[] = [1,2,3];
+    const b: number[] = [2,3,4];
+
+    const lookup = new Set(b);
+    return [...new Set(a)].filter(n => lookup.has(n));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3]
+
+APPROACH 2: Nested loops
+
+function solve() {
+    const a: number[] = [1,2,3];
+    const b: number[] = [2,3,4];
+
+    const result: number[] = [];
+    for (const x of a) {
+        for (const y of b) if (x === y && !result.includes(x)) result.push(x);
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3]
+
+APPROACH 3: filter/includes
+
+function solve() {
+    const a: number[] = [1,2,3];
+    const b: number[] = [2,3,4];
+
+    return [...new Set(a.filter(n => b.includes(n)))];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3]
+
+
+----------------------------------------------------------------------
+PROGRAM 40/70: MERGE ARRAYS WITHOUT DUPLICATES
+----------------------------------------------------------------------
+APPROACH 1: Set and spread
+
+function solve() {
+    const a: number[] = [1,2];
+    const b: number[] = [2,3];
+
+    return [...new Set([...a,...b])];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3]
+
+APPROACH 2: Loop
+
+function solve() {
+    const a: number[] = [1,2];
+    const b: number[] = [2,3];
+
+    const result: number[] = [];
+    for (const n of [...a,...b]) if (!result.includes(n)) result.push(n);
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3]
+
+APPROACH 3: concat and filter
+
+function solve() {
+    const a: number[] = [1,2];
+    const b: number[] = [2,3];
+
+    const merged = a.concat(b);
+    return merged.filter((n,i) => merged.indexOf(n) === i);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3]
+
+
+----------------------------------------------------------------------
+PROGRAM 41/70: CHECK ARRAY EQUALITY (SAME VALUES AND ORDER)
+----------------------------------------------------------------------
+Note: For finite primitive numbers. Reference equality a === b compares identity, not contents.
+
+APPROACH 1: Loop
+
+function solve() {
+    const a: number[] = [1,2];
+    const b: number[] = [1,2];
+
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: every
+
+function solve() {
+    const a: number[] = [1,2];
+    const b: number[] = [1,2];
+
+    return a.length === b.length && a.every((n,i) => n === b[i]);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+----------------------------------------------------------------------
+PROGRAM 42/70: FIND DISTINCT PAIRS WITH TARGET SUM
+----------------------------------------------------------------------
+APPROACH 1: Nested loops
+
+function solve() {
+    const arr: number[] = [1,2,3,4,5];
+    const target: number = 6;
+
+    const pairs = new Map<string, number[]>();
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i+1; j < arr.length; j++) {
+            if (arr[i]+arr[j] === target) {
+                const pair = [arr[i],arr[j]].sort((a,b) => a-b);
+                pairs.set(pair.join(","),pair);
+            }
+        }
+    }
+    return [...pairs.values()].sort((a,b) => a[0]-b[0]);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,5],[2,4]]
+
+APPROACH 2: Set complement
+
+function solve() {
+    const arr: number[] = [1,2,3,4,5];
+    const target: number = 6;
+
+    const seen = new Set<number>();
+    const pairs = new Map<string, number[]>();
+    for (const n of arr) {
+        const other = target-n;
+        if (seen.has(other)) {
+            const pair = [other,n].sort((a,b) => a-b);
+            pairs.set(pair.join(","),pair);
+        }
+        seen.add(n);
+    }
+    return [...pairs.values()].sort((a,b) => a[0]-b[0]);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,5],[2,4]]
+
+APPROACH 3: Sorted two pointers
+
+function solve() {
+    const arr: number[] = [1,2,3,4,5];
+    const target: number = 6;
+
+    const a = [...arr].sort((x,y) => x-y);
+    const result: number[][] = [];
+    let l = 0, r = a.length-1;
+    while (l < r) {
+        const sum = a[l]+a[r];
+        if (sum === target) {
+            result.push([a[l],a[r]]);
+            const x = a[l], y = a[r];
+            while (l < r && a[l] === x) l++;
+            while (l < r && a[r] === y) r--;
+        } else if (sum < target) l++;
+        else r--;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,5],[2,4]]
+
+
+----------------------------------------------------------------------
+PROGRAM 43/70: COUNT ELEMENT OCCURRENCES
+----------------------------------------------------------------------
+APPROACH 1: Map
+
+function solve() {
+    const arr: number[] = [1,2,2,3];
+
+    const map = new Map<number,number>();
+    for (const n of arr) map.set(n,(map.get(n) ?? 0)+1);
+    return Object.fromEntries(map);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"1":1,"2":2,"3":1}
+
+APPROACH 2: Object
+
+function solve() {
+    const arr: number[] = [1,2,2,3];
+
+    const counts: Record<number,number> = {};
+    for (const n of arr) counts[n] = (counts[n] ?? 0)+1;
+    return counts;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"1":1,"2":2,"3":1}
+
+APPROACH 3: reduce
+
+function solve() {
+    const arr: number[] = [1,2,2,3];
+
+    return arr.reduce<Record<number,number>>((acc,n) => {
+        acc[n] = (acc[n] ?? 0)+1;
+        return acc;
+    },{});
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"1":1,"2":2,"3":1}
+
+
+----------------------------------------------------------------------
+PROGRAM 44/70: ROTATE ARRAY RIGHT BY K
+----------------------------------------------------------------------
+APPROACH 1: slice
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+    const k: number = 2;
+
+    if (!arr.length) return [];
+    const shift = ((k%arr.length)+arr.length)%arr.length;
+    return arr.slice(arr.length-shift).concat(arr.slice(0,arr.length-shift));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[3,4,1,2]
+
+APPROACH 2: Index mapping
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+    const k: number = 2;
+
+    if (!arr.length) return [];
+    const shift = ((k%arr.length)+arr.length)%arr.length;
+    const result: number[] = [];
+    for (let i = 0; i < arr.length; i++) result[(i+shift)%arr.length] = arr[i];
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[3,4,1,2]
+
+APPROACH 3: Reversal
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+    const k: number = 2;
+
+    const a = [...arr];
+    if (!a.length) return a;
+    const shift = ((k%a.length)+a.length)%a.length;
+    function reverse(l: number,r: number): void {
+        while(l<r) { [a[l],a[r]]=[a[r],a[l]]; l++; r--; }
+    }
+    reverse(0,a.length-1);
+    reverse(0,shift-1);
+    reverse(shift,a.length-1);
+    return a;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[3,4,1,2]
+
+
+----------------------------------------------------------------------
+PROGRAM 45/70: ROTATE ARRAY LEFT BY K
+----------------------------------------------------------------------
+APPROACH 1: slice
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+    const k: number = 1;
+
+    if (!arr.length) return [];
+    const shift = ((k%arr.length)+arr.length)%arr.length;
+    return arr.slice(shift).concat(arr.slice(0,shift));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3,4,1]
+
+APPROACH 2: Index mapping
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+    const k: number = 1;
+
+    if (!arr.length) return [];
+    const shift = ((k%arr.length)+arr.length)%arr.length;
+    return arr.map((_,i) => arr[(i+shift)%arr.length]);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3,4,1]
+
+APPROACH 3: Reversal
+
+function solve() {
+    const arr: number[] = [1,2,3,4];
+    const k: number = 1;
+
+    const a = [...arr];
+    if (!a.length) return a;
+    const shift = ((k%a.length)+a.length)%a.length;
+    function reverse(l: number,r: number): void {
+        while(l<r) { [a[l],a[r]]=[a[r],a[l]]; l++; r--; }
+    }
+    reverse(0,shift-1);
+    reverse(shift,a.length-1);
+    reverse(0,a.length-1);
+    return a;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,3,4,1]
+
+
+----------------------------------------------------------------------
+PROGRAM 46/70: FIND ELEMENTS OCCURRING EXACTLY ONCE
+----------------------------------------------------------------------
+APPROACH 1: Frequency Map
+
+function solve() {
+    const arr: number[] = [1,2,2,3,3];
+
+    const map = new Map<number,number>();
+    for (const n of arr) map.set(n,(map.get(n) ?? 0)+1);
+    return [...map].filter(([,count]) => count === 1).map(([n]) => n);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1]
+
+APPROACH 2: indexOf and lastIndexOf
+
+function solve() {
+    const arr: number[] = [1,2,2,3,3];
+
+    return arr.filter(n => arr.indexOf(n) === arr.lastIndexOf(n));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1]
+
+APPROACH 3: Nested loops
+
+function solve() {
+    const arr: number[] = [1,2,2,3,3];
+
+    const result: number[] = [];
+    for (const n of arr) {
+        let count = 0;
+        for (const x of arr) if (n === x) count++;
+        if (count === 1) result.push(n);
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1]
+
+
+----------------------------------------------------------------------
+PROGRAM 47/70: FIND ARRAY DIFFERENCE (FIRST MINUS SECOND)
+----------------------------------------------------------------------
+APPROACH 1: filter/includes
+
+function solve() {
+    const a: number[] = [1,2,3];
+    const b: number[] = [2,3];
+
+    return [...new Set(a.filter(n => !b.includes(n)))];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1]
+
+APPROACH 2: Set lookup
+
+function solve() {
+    const a: number[] = [1,2,3];
+    const b: number[] = [2,3];
+
+    const lookup = new Set(b);
+    return [...new Set(a)].filter(n => !lookup.has(n));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1]
+
+APPROACH 3: Nested loops
+
+function solve() {
+    const a: number[] = [1,2,3];
+    const b: number[] = [2,3];
+
+    const result: number[] = [];
+    for (const x of a) {
+        let found = false;
+        for (const y of b) if (x === y) { found = true; break; }
+        if (!found && !result.includes(x)) result.push(x);
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1]
+
+
+----------------------------------------------------------------------
+PROGRAM 48/70: FLATTEN NESTED ARRAY
+----------------------------------------------------------------------
+APPROACH 1: flat
+
+function solve() {
+    type Nested = number | Nested[];
+    const arr: Nested[] = [1,[2,[3,4]]];
+
+    return arr.flat(Infinity) as number[];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3,4]
+
+APPROACH 2: Recursive loop
+
+function solve() {
+    type Nested = number | Nested[];
+    const arr: Nested[] = [1,[2,[3,4]]];
+
+    function flatten(items: Nested[]): number[] {
+        const result: number[] = [];
+        for (const item of items) {
+            if (Array.isArray(item)) result.push(...flatten(item));
+            else result.push(item);
+        }
+        return result;
+    }
+    return flatten(arr);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3,4]
+
+APPROACH 3: Stack
+
+function solve() {
+    type Nested = number | Nested[];
+    const arr: Nested[] = [1,[2,[3,4]]];
+
+    const stack: Nested[] = [...arr].reverse();
+    const result: number[] = [];
+    while (stack.length) {
+        const item = stack.pop()!;
+        if (Array.isArray(item)) stack.push(...[...item].reverse());
+        else result.push(item);
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3,4]
+
+
+----------------------------------------------------------------------
+PROGRAM 49/70: FIND MAXIMUM CONSECUTIVE ONES
+----------------------------------------------------------------------
+APPROACH 1: Loop
+
+function solve() {
+    const arr: number[] = [1,1,0,1,1,1];
+
+    let current = 0, max = 0;
+    for (const n of arr) {
+        current = n === 1 ? current+1 : 0;
+        max = Math.max(max,current);
+    }
+    return max;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+APPROACH 2: reduce
+
+function solve() {
+    const arr: number[] = [1,1,0,1,1,1];
+
+    return arr.reduce((acc,n) => {
+        acc.current = n === 1 ? acc.current+1 : 0;
+        acc.max = Math.max(acc.max,acc.current);
+        return acc;
+    },{current:0,max:0}).max;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+
+----------------------------------------------------------------------
+PROGRAM 50/70: FIND MAXIMUM CONTIGUOUS SUBARRAY SUM
+----------------------------------------------------------------------
+Note: Contiguous subarray [4,-1,2,1] sums to 6. Handles all-negative arrays.
+
+APPROACH 1: Kadane's algorithm
+
+function solve() {
+    const arr: number[] = [-2,1,-3,4,-1,2,1];
+
+    if (!arr.length) return null;
+    let current = arr[0], max = arr[0];
+    for (let i = 1; i < arr.length; i++) {
+        current = Math.max(arr[i],current+arr[i]);
+        max = Math.max(max,current);
+    }
+    return max;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+6
+
+APPROACH 2: Nested loops
+
+function solve() {
+    const arr: number[] = [-2,1,-3,4,-1,2,1];
+
+    if (!arr.length) return null;
+    let max = -Infinity;
+    for (let i = 0; i < arr.length; i++) {
+        let sum = 0;
+        for (let j = i; j < arr.length; j++) {
+            sum += arr[j];
+            max = Math.max(max,sum);
+        }
+    }
+    return max;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+6
+
+
+----------------------------------------------------------------------
+PROGRAM 51/70: MERGE TWO SORTED ARRAYS
+----------------------------------------------------------------------
+APPROACH 1: Two pointers
+
+function solve() {
+    const a: number[] = [1,3,5];
+    const b: number[] = [2,4,6];
+
+    const result: number[] = [];
+    let i = 0, j = 0;
+    while (i < a.length && j < b.length) {
+        if (a[i] <= b[j]) result.push(a[i++]);
+        else result.push(b[j++]);
+    }
+    return result.concat(a.slice(i),b.slice(j));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3,4,5,6]
+
+APPROACH 2: Spread and sort
+
+function solve() {
+    const a: number[] = [1,3,5];
+    const b: number[] = [2,4,6];
+
+    return [...a,...b].sort((x,y) => x-y);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[1,2,3,4,5,6]
+
+
+----------------------------------------------------------------------
+PROGRAM 52/70: FIND MULTIPLE MISSING NUMBERS IN A RANGE
+----------------------------------------------------------------------
+APPROACH 1: Set lookup
+
+function solve() {
+    const arr: number[] = [1,3,5,7];
+    const start: number = 1, end: number = 7;
+
+    const set = new Set(arr);
+    const result: number[] = [];
+    for (let n = start; n <= end; n++) if (!set.has(n)) result.push(n);
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,4,6]
+
+APPROACH 2: Array.from and filter
+
+function solve() {
+    const arr: number[] = [1,3,5,7];
+    const start: number = 1, end: number = 7;
+
+    return Array.from({length:Math.max(0,end-start+1)},(_,i)=>start+i)
+        .filter(n => !arr.includes(n));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[2,4,6]
+
+
+----------------------------------------------------------------------
+PROGRAM 53/70: MOVE NEGATIVES BEFORE NON-NEGATIVES (STABLE)
+----------------------------------------------------------------------
+Note: Zero belongs to the non-negative group; preserve relative order.
+
+APPROACH 1: Two arrays
+
+function solve() {
+    const arr: number[] = [1,-2,3,-4];
+
+    const negative: number[] = [], other: number[] = [];
+    for (const n of arr) (n < 0 ? negative : other).push(n);
+    return [...negative,...other];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[-2,-4,1,3]
+
+APPROACH 2: filter
+
+function solve() {
+    const arr: number[] = [1,-2,3,-4];
+
+    return arr.filter(n=>n<0).concat(arr.filter(n=>n>=0));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[-2,-4,1,3]
+
+APPROACH 3: Stable sort by sign
+
+function solve() {
+    const arr: number[] = [1,-2,3,-4];
+
+    return [...arr].sort((a,b) => Number(a>=0)-Number(b>=0));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[-2,-4,1,3]
+
+
+----------------------------------------------------------------------
+PROGRAM 54/70: FIND SECOND SMALLEST DISTINCT ELEMENT
+----------------------------------------------------------------------
+Note: Assume finite numbers.
+
+APPROACH 1: Two variables
+
+function solve() {
+    const arr: number[] = [10,20,30,40];
+
+    let first = Infinity, second = Infinity;
+    for (const n of arr) {
+        if (n < first) { second = first; first = n; }
+        else if (n > first && n < second) second = n;
+    }
+    return second === Infinity ? null : second;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+20
+
+APPROACH 2: Set and sort
+
+function solve() {
+    const arr: number[] = [10,20,30,40];
+
+    return [...new Set(arr)].sort((a,b)=>a-b)[1] ?? null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+20
+
+APPROACH 3: Two passes
+
+function solve() {
+    const arr: number[] = [10,20,30,40];
+
+    if (!arr.length) return null;
+    const min = Math.min(...arr);
+    const rest = arr.filter(n=>n>min);
+    return rest.length ? Math.min(...rest) : null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+20
+
+
+----------------------------------------------------------------------
+PROGRAM 55/70: SPLIT ARRAY INTO CHUNKS
+----------------------------------------------------------------------
+APPROACH 1: Loop and slice
+
+function solve() {
+    const arr: number[] = [1,2,3,4,5];
+    const size: number = 2;
+
+    if (!Number.isInteger(size) || size <= 0) throw new Error("Invalid chunk size");
+    const result: number[][] = [];
+    for (let i = 0; i < arr.length; i += size) result.push(arr.slice(i,i+size));
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,2],[3,4],[5]]
+
+APPROACH 2: Array.from
+
+function solve() {
+    const arr: number[] = [1,2,3,4,5];
+    const size: number = 2;
+
+    if (!Number.isInteger(size) || size <= 0) throw new Error("Invalid chunk size");
+    return Array.from({length:Math.ceil(arr.length/size)},(_,i)=>arr.slice(i*size,(i+1)*size));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,2],[3,4],[5]]
+
+APPROACH 3: reduce
+
+function solve() {
+    const arr: number[] = [1,2,3,4,5];
+    const size: number = 2;
+
+    if (!Number.isInteger(size) || size <= 0) throw new Error("Invalid chunk size");
+    return arr.reduce<number[][]>((chunks,n,i)=>{
+        if (i%size === 0) chunks.push([]);
+        chunks[chunks.length-1].push(n);
+        return chunks;
+    },[]);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,2],[3,4],[5]]
+
+
+======================================================================
+SECTION 3: OBJECT / REAL-TIME SDET PROGRAMS (15)
+======================================================================
+
+----------------------------------------------------------------------
+PROGRAM 56/70: SORT EMPLOYEE OBJECTS BY SALARY
+----------------------------------------------------------------------
+APPROACH 1: sort comparator
+
+function solve() {
+    type Employee = { id: number; name: string; salary: number };
+    const employees: Employee[] = [{id:1,name:'Asha',salary:60000},{id:2,name:'Ravi',salary:40000},{id:3,name:'Neha',salary:50000}];
+
+    return [...employees].sort((a,b)=>a.salary-b.salary);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":2,"name":"Ravi","salary":40000},{"id":3,"name":"Neha","salary":50000},{"id":1,"name":"Asha","salary":60000}]
+
+APPROACH 2: Bubble sort
+
+function solve() {
+    type Employee = { id: number; name: string; salary: number };
+    const employees: Employee[] = [{id:1,name:'Asha',salary:60000},{id:2,name:'Ravi',salary:40000},{id:3,name:'Neha',salary:50000}];
+
+    const result = [...employees];
+    for(let i=0;i<result.length-1;i++){
+        for(let j=0;j<result.length-1-i;j++){
+            if(result[j].salary>result[j+1].salary)
+                [result[j],result[j+1]]=[result[j+1],result[j]];
+        }
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":2,"name":"Ravi","salary":40000},{"id":3,"name":"Neha","salary":50000},{"id":1,"name":"Asha","salary":60000}]
+
+
+----------------------------------------------------------------------
+PROGRAM 57/70: FIND SECOND HIGHEST DISTINCT EMPLOYEE SALARY
+----------------------------------------------------------------------
+Note: If interviewer asks for employee details, filter employees by the second highest salary.
+
+APPROACH 1: map, Set and sort
+
+function solve() {
+    const employees = [{name:'Asha',salary:60000},{name:'Ravi',salary:40000},{name:'Neha',salary:60000},{name:'Dev',salary:50000}];
+
+    return [...new Set(employees.map(e=>e.salary))].sort((a,b)=>b-a)[1] ?? null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+50000
+
+APPROACH 2: Single loop
+
+function solve() {
+    const employees = [{name:'Asha',salary:60000},{name:'Ravi',salary:40000},{name:'Neha',salary:60000},{name:'Dev',salary:50000}];
+
+    let first=-Infinity,second=-Infinity;
+    for(const e of employees){
+        const n=e.salary;
+        if(n>first){second=first;first=n;}
+        else if(n<first && n>second) second=n;
+    }
+    return second===-Infinity?null:second;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+50000
+
+APPROACH 3: Two passes
+
+function solve() {
+    const employees = [{name:'Asha',salary:60000},{name:'Ravi',salary:40000},{name:'Neha',salary:60000},{name:'Dev',salary:50000}];
+
+    if(!employees.length)return null;
+    const max=Math.max(...employees.map(e=>e.salary));
+    const salaries=employees.filter(e=>e.salary<max).map(e=>e.salary);
+    return salaries.length?Math.max(...salaries):null;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+50000
+
+
+----------------------------------------------------------------------
+PROGRAM 58/70: REMOVE DUPLICATE OBJECTS BASED ON EMPLOYEE ID
+----------------------------------------------------------------------
+Note: For last-wins, use new Map(employees.map(e => [e.id,e])).
+
+APPROACH 1: Set with filter (keep first)
+
+function solve() {
+    type Employee = {id:number;name:string};
+    const employees: Employee[] = [{id:1,name:'Asha'},{id:2,name:'Ravi'},{id:1,name:'Asha Updated'}];
+
+    const seen=new Set<number>();
+    return employees.filter(e=>{
+        if(seen.has(e.id))return false;
+        seen.add(e.id);
+        return true;
+    });
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":1,"name":"Asha"},{"id":2,"name":"Ravi"}]
+
+APPROACH 2: Map (keep first)
+
+function solve() {
+    type Employee = {id:number;name:string};
+    const employees: Employee[] = [{id:1,name:'Asha'},{id:2,name:'Ravi'},{id:1,name:'Asha Updated'}];
+
+    const map=new Map<number,Employee>();
+    for(const e of employees)if(!map.has(e.id))map.set(e.id,e);
+    return [...map.values()];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":1,"name":"Asha"},{"id":2,"name":"Ravi"}]
+
+APPROACH 3: findIndex
+
+function solve() {
+    type Employee = {id:number;name:string};
+    const employees: Employee[] = [{id:1,name:'Asha'},{id:2,name:'Ravi'},{id:1,name:'Asha Updated'}];
+
+    return employees.filter((e,i)=>employees.findIndex(x=>x.id===e.id)===i);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":1,"name":"Asha"},{"id":2,"name":"Ravi"}]
+
+
+----------------------------------------------------------------------
+PROGRAM 59/70: FILTER EMPLOYEES WITH SALARY GREATER THAN 50000
+----------------------------------------------------------------------
+APPROACH 1: filter
+
+function solve() {
+    const employees = [{name:'Asha',salary:60000},{name:'Ravi',salary:40000},{name:'Neha',salary:50000},{name:'Dev',salary:75000}];
+
+    return employees.filter(e=>e.salary>50000);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"name":"Asha","salary":60000},{"name":"Dev","salary":75000}]
+
+APPROACH 2: Loop
+
+function solve() {
+    const employees = [{name:'Asha',salary:60000},{name:'Ravi',salary:40000},{name:'Neha',salary:50000},{name:'Dev',salary:75000}];
+
+    const result: typeof employees=[];
+    for(const employee of employees)if(employee.salary>50000)result.push(employee);
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"name":"Asha","salary":60000},{"name":"Dev","salary":75000}]
+
+
+----------------------------------------------------------------------
+PROGRAM 60/70: EXTRACT SELECTED PROPERTIES FROM API RESPONSE
+----------------------------------------------------------------------
+Note: In Playwright replace sample response with await response.json(), after checking status and validating the runtime schema. Type assertions alone do not validate runtime data.
+
+APPROACH 1: map and destructure
+
+function solve() {
+    type User={id:number;name:string;email:string};
+    const response:{data:User[]}={data:[{id:1,name:'Asha',email:'asha@example.test'},{id:2,name:'Ravi',email:'ravi@example.test'}]};
+
+    return response.data.map(({id,name})=>({id,name}));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":1,"name":"Asha"},{"id":2,"name":"Ravi"}]
+
+APPROACH 2: Loop
+
+function solve() {
+    type User={id:number;name:string;email:string};
+    const response:{data:User[]}={data:[{id:1,name:'Asha',email:'asha@example.test'},{id:2,name:'Ravi',email:'ravi@example.test'}]};
+
+    const result:{id:number;name:string}[]=[];
+    for(const user of response.data)result.push({id:user.id,name:user.name});
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":1,"name":"Asha"},{"id":2,"name":"Ravi"}]
+
+
+----------------------------------------------------------------------
+PROGRAM 61/70: GROUP EMPLOYEES BY DEPARTMENT
+----------------------------------------------------------------------
+APPROACH 1: Map
+
+function solve() {
+    type Employee={name:string;department:string};
+    const employees:Employee[]=[{name:'Asha',department:'QA'},{name:'Ravi',department:'Dev'},{name:'Neha',department:'QA'}];
+
+    const map=new Map<string,Employee[]>();
+    for(const e of employees){
+        if(!map.has(e.department))map.set(e.department,[]);
+        map.get(e.department)!.push(e);
+    }
+    return Object.fromEntries(map);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"QA":[{"name":"Asha","department":"QA"},{"name":"Neha","department":"QA"}],"Dev":[{"name":"Ravi","department":"Dev"}]}
+
+APPROACH 2: reduce
+
+function solve() {
+    type Employee={name:string;department:string};
+    const employees:Employee[]=[{name:'Asha',department:'QA'},{name:'Ravi',department:'Dev'},{name:'Neha',department:'QA'}];
+
+    return employees.reduce<Record<string,Employee[]>>((acc,e)=>{
+        (acc[e.department] ??= []).push(e);
+        return acc;
+    },Object.create(null));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"QA":[{"name":"Asha","department":"QA"},{"name":"Neha","department":"QA"}],"Dev":[{"name":"Ravi","department":"Dev"}]}
+
+
+----------------------------------------------------------------------
+PROGRAM 62/70: COMPARE UI TABLE DATA WITH API RESPONSE (ORDER INDEPENDENT)
+----------------------------------------------------------------------
+Note: Assumes IDs must be unique. In Playwright, obtain actual rows from locators, normalize text/types if specified, then expect(comparison).toBe(true). Also assert row count and pagination.
+
+APPROACH 1: Sort and compare all required fields
+
+function solve() {
+    type Row={id:number;name:string;status:string};
+    const ui:Row[]=[{id:2,name:'Ravi',status:'ACTIVE'},{id:1,name:'Asha',status:'ACTIVE'}];
+    const api:Row[]=[{id:1,name:'Asha',status:'ACTIVE'},{id:2,name:'Ravi',status:'ACTIVE'}];
+
+    if(ui.length!==api.length)return false;
+    const a=[...ui].sort((x,y)=>x.id-y.id);
+    const b=[...api].sort((x,y)=>x.id-y.id);
+    if(new Set(a.map(x=>x.id)).size!==a.length || new Set(b.map(x=>x.id)).size!==b.length)return false;
+    return a.every((row,i)=>row.id===b[i].id && row.name===b[i].name && row.status===b[i].status);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: Map by unique ID
+
+function solve() {
+    type Row={id:number;name:string;status:string};
+    const ui:Row[]=[{id:2,name:'Ravi',status:'ACTIVE'},{id:1,name:'Asha',status:'ACTIVE'}];
+    const api:Row[]=[{id:1,name:'Asha',status:'ACTIVE'},{id:2,name:'Ravi',status:'ACTIVE'}];
+
+    if(ui.length!==api.length)return false;
+    const map=new Map(api.map(row=>[row.id,row]));
+    if(map.size!==api.length || new Set(ui.map(x=>x.id)).size!==ui.length)return false;
+    return ui.every(row=>{
+        const expected=map.get(row.id);
+        return expected!==undefined && row.name===expected.name && row.status===expected.status;
+    });
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+----------------------------------------------------------------------
+PROGRAM 63/70: CHECK ALL API RESPONSE IDS ARE UNIQUE
+----------------------------------------------------------------------
+Note: Also validate ID presence and type; empty arrays are vacuously unique.
+
+APPROACH 1: Set size
+
+function solve() {
+    const response={data:[{id:101},{id:102},{id:103}]};
+
+    const ids=response.data.map(row=>row.id);
+    return new Set(ids).size===ids.length;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: Set with loop
+
+function solve() {
+    const response={data:[{id:101},{id:102},{id:103}]};
+
+    const seen=new Set<number>();
+    for(const row of response.data){
+        if(seen.has(row.id))return false;
+        seen.add(row.id);
+    }
+    return true;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 3: Map frequency
+
+function solve() {
+    const response={data:[{id:101},{id:102},{id:103}]};
+
+    const counts=new Map<number,number>();
+    for(const row of response.data)counts.set(row.id,(counts.get(row.id)??0)+1);
+    return [...counts.values()].every(n=>n===1);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+----------------------------------------------------------------------
+PROGRAM 64/70: COUNT PASSED, FAILED AND SKIPPED TESTS
+----------------------------------------------------------------------
+APPROACH 1: Object with loop
+
+function solve() {
+    type Status='PASSED'|'FAILED'|'SKIPPED';
+    const statuses:Status[]=['PASSED','FAILED','PASSED','SKIPPED','PASSED','FAILED'];
+
+    const counts:Record<Status,number>={PASSED:0,FAILED:0,SKIPPED:0};
+    for(const status of statuses)counts[status]++;
+    return counts;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"PASSED":3,"FAILED":2,"SKIPPED":1}
+
+APPROACH 2: reduce
+
+function solve() {
+    type Status='PASSED'|'FAILED'|'SKIPPED';
+    const statuses:Status[]=['PASSED','FAILED','PASSED','SKIPPED','PASSED','FAILED'];
+
+    return statuses.reduce<Record<Status,number>>((acc,status)=>{
+        acc[status]++;
+        return acc;
+    },{PASSED:0,FAILED:0,SKIPPED:0});
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"PASSED":3,"FAILED":2,"SKIPPED":1}
+
+APPROACH 3: filter
+
+function solve() {
+    type Status='PASSED'|'FAILED'|'SKIPPED';
+    const statuses:Status[]=['PASSED','FAILED','PASSED','SKIPPED','PASSED','FAILED'];
+
+    return {PASSED:statuses.filter(s=>s==='PASSED').length,
+            FAILED:statuses.filter(s=>s==='FAILED').length,
+            SKIPPED:statuses.filter(s=>s==='SKIPPED').length};
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"PASSED":3,"FAILED":2,"SKIPPED":1}
+
+
+----------------------------------------------------------------------
+PROGRAM 65/70: CALCULATE TOTAL AMOUNT OF SUCCESSFUL TRANSACTIONS
+----------------------------------------------------------------------
+Note: For monetary precision, use integer minor units or a decimal library and validate currency; example uses whole amounts.
+
+APPROACH 1: filter and reduce
+
+function solve() {
+    const transactions=[{id:1,amount:1000,status:'SUCCESS'},{id:2,amount:500,status:'FAILED'},{id:3,amount:250,status:'SUCCESS'}];
+
+    return transactions.filter(t=>t.status==='SUCCESS').reduce((sum,t)=>sum+t.amount,0);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+1250
+
+APPROACH 2: Loop
+
+function solve() {
+    const transactions=[{id:1,amount:1000,status:'SUCCESS'},{id:2,amount:500,status:'FAILED'},{id:3,amount:250,status:'SUCCESS'}];
+
+    let total=0;
+    for(const t of transactions)if(t.status==='SUCCESS')total+=t.amount;
+    return total;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+1250
+
+APPROACH 3: Single reduce
+
+function solve() {
+    const transactions=[{id:1,amount:1000,status:'SUCCESS'},{id:2,amount:500,status:'FAILED'},{id:3,amount:250,status:'SUCCESS'}];
+
+    return transactions.reduce((sum,t)=>sum+(t.status==='SUCCESS'?t.amount:0),0);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+1250
+
+
+----------------------------------------------------------------------
+PROGRAM 66/70: FIND MISSING RECORDS BETWEEN TWO API RESPONSES
+----------------------------------------------------------------------
+Note: This detects missing expected IDs only. Check the reverse difference for unexpected records and compare fields separately.
+
+APPROACH 1: Set of actual IDs
+
+function solve() {
+    type Row={id:number;name:string};
+    const expected:Row[]=[{id:1,name:'Asha'},{id:2,name:'Ravi'},{id:3,name:'Neha'}];
+    const actual:Row[]=[{id:1,name:'Asha'},{id:3,name:'Neha'}];
+
+    const ids=new Set(actual.map(row=>row.id));
+    return expected.filter(row=>!ids.has(row.id));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":2,"name":"Ravi"}]
+
+APPROACH 2: filter and some
+
+function solve() {
+    type Row={id:number;name:string};
+    const expected:Row[]=[{id:1,name:'Asha'},{id:2,name:'Ravi'},{id:3,name:'Neha'}];
+    const actual:Row[]=[{id:1,name:'Asha'},{id:3,name:'Neha'}];
+
+    return expected.filter(row=>!actual.some(other=>other.id===row.id));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":2,"name":"Ravi"}]
+
+APPROACH 3: Map lookup
+
+function solve() {
+    type Row={id:number;name:string};
+    const expected:Row[]=[{id:1,name:'Asha'},{id:2,name:'Ravi'},{id:3,name:'Neha'}];
+    const actual:Row[]=[{id:1,name:'Asha'},{id:3,name:'Neha'}];
+
+    const map=new Map(actual.map(row=>[row.id,row]));
+    return expected.filter(row=>!map.has(row.id));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":2,"name":"Ravi"}]
+
+
+----------------------------------------------------------------------
+PROGRAM 67/70: VALIDATE WHETHER API RESPONSE IS SORTED ASCENDING
+----------------------------------------------------------------------
+Note: For descending use >=; for strictly increasing use < and reject equal values. Validate the field type first.
+
+APPROACH 1: Adjacent comparison
+
+function solve() {
+    const response={data:[{id:1,price:100},{id:2,price:200},{id:3,price:200},{id:4,price:500}]};
+
+    const rows=response.data;
+    for(let i=1;i<rows.length;i++)if(rows[i-1].price>rows[i].price)return false;
+    return true;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: every
+
+function solve() {
+    const response={data:[{id:1,price:100},{id:2,price:200},{id:3,price:200},{id:4,price:500}]};
+
+    return response.data.every((row,i,rows)=>i===0 || rows[i-1].price<=row.price);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 3: Sort a copy and compare
+
+function solve() {
+    const response={data:[{id:1,price:100},{id:2,price:200},{id:3,price:200},{id:4,price:500}]};
+
+    const values=response.data.map(row=>row.price);
+    const sorted=[...values].sort((a,b)=>a-b);
+    return values.every((n,i)=>n===sorted[i]);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+----------------------------------------------------------------------
+PROGRAM 68/70: FIND TRANSACTIONS WITH DUPLICATE TRANSACTION IDS
+----------------------------------------------------------------------
+Note: Returns all records participating in a duplicate ID, not only the later record.
+
+APPROACH 1: Map frequency and filter
+
+function solve() {
+    type Tx={id:string;amount:number};
+    const transactions:Tx[]=[{id:'TX1',amount:100},{id:'TX2',amount:200},{id:'TX1',amount:100}];
+
+    const map=new Map<string,number>();
+    for(const t of transactions)map.set(t.id,(map.get(t.id)??0)+1);
+    return transactions.filter(t=>(map.get(t.id)??0)>1);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":"TX1","amount":100},{"id":"TX1","amount":100}]
+
+APPROACH 2: Set of duplicate IDs
+
+function solve() {
+    type Tx={id:string;amount:number};
+    const transactions:Tx[]=[{id:'TX1',amount:100},{id:'TX2',amount:200},{id:'TX1',amount:100}];
+
+    const seen=new Set<string>(), duplicates=new Set<string>();
+    for(const t of transactions){
+        if(seen.has(t.id))duplicates.add(t.id);
+        seen.add(t.id);
+    }
+    return transactions.filter(t=>duplicates.has(t.id));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":"TX1","amount":100},{"id":"TX1","amount":100}]
+
+APPROACH 3: Nested search
+
+function solve() {
+    type Tx={id:string;amount:number};
+    const transactions:Tx[]=[{id:'TX1',amount:100},{id:'TX2',amount:200},{id:'TX1',amount:100}];
+
+    return transactions.filter((t,i)=>transactions.some((other,j)=>i!==j && other.id===t.id));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[{"id":"TX1","amount":100},{"id":"TX1","amount":100}]
+
+
+----------------------------------------------------------------------
+PROGRAM 69/70: CONVERT ARRAY OF OBJECTS INTO A MAP
+----------------------------------------------------------------------
+Note: Map entries are returned for readable JSON output; in actual framework use return map. Duplicate IDs use last value unless explicitly prevented.
+
+APPROACH 1: Map constructor
+
+function solve() {
+    type Employee={id:number;name:string};
+    const employees:Employee[]=[{id:1,name:'Asha'},{id:2,name:'Ravi'}];
+
+    const map=new Map<number,Employee>(employees.map(e=>[e.id,e]));
+    return [...map.entries()];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,{"id":1,"name":"Asha"}],[2,{"id":2,"name":"Ravi"}]]
+
+APPROACH 2: for...of
+
+function solve() {
+    type Employee={id:number;name:string};
+    const employees:Employee[]=[{id:1,name:'Asha'},{id:2,name:'Ravi'}];
+
+    const map=new Map<number,Employee>();
+    for(const e of employees)map.set(e.id,e);
+    return [...map.entries()];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,{"id":1,"name":"Asha"}],[2,{"id":2,"name":"Ravi"}]]
+
+APPROACH 3: reduce
+
+function solve() {
+    type Employee={id:number;name:string};
+    const employees:Employee[]=[{id:1,name:'Asha'},{id:2,name:'Ravi'}];
+
+    const map=employees.reduce((acc,e)=>acc.set(e.id,e),new Map<number,Employee>());
+    return [...map.entries()];
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+[[1,{"id":1,"name":"Asha"}],[2,{"id":2,"name":"Ravi"}]]
+
+
+----------------------------------------------------------------------
+PROGRAM 70/70: VALIDATE ALL ORDERS HAVE EXPECTED STATUS
+----------------------------------------------------------------------
+Note: Require at least one order to avoid a false pass. In Playwright assert expected order count and include mismatching IDs in failure messages.
+
+APPROACH 1: every
+
+function solve() {
+    const orders=[{id:1,status:'COMPLETED'},{id:2,status:'COMPLETED'}];
+    const expected: string='COMPLETED';
+
+    return orders.length>0 && orders.every(order=>order.status===expected);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 2: Loop
+
+function solve() {
+    const orders=[{id:1,status:'COMPLETED'},{id:2,status:'COMPLETED'}];
+    const expected: string='COMPLETED';
+
+    if(!orders.length)return false;
+    for(const order of orders)if(order.status!==expected)return false;
+    return true;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+APPROACH 3: filter mismatches
+
+function solve() {
+    const orders=[{id:1,status:'COMPLETED'},{id:2,status:'COMPLETED'}];
+    const expected: string='COMPLETED';
+
+    const failures=orders.filter(order=>order.status!==expected);
+    return orders.length>0 && failures.length===0;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+true
+
+
+======================================================================
+QUICK REVISION
+======================================================================
+Map frequency: map.set(key, (map.get(key) ?? 0) + 1);
+value > 1 = duplicates; value === 1 = non-repeated values.
+Set: uniqueness and membership (has/add/delete).
+Map: lookup, frequency, grouped records (get/set/has/entries).
+filter: matching elements; map: transform; reduce: accumulate.
+every: all match (true on empty array); some: at least one matches.
+sort mutates its receiver. For numbers use (a,b)=>a-b or (a,b)=>b-a.
+Two pointers: reverse, merge, rotate, pair sums.
+Sliding window: contiguous substring/subarray problems.
+
+Typical complexity (assuming efficient Map/Set lookups):
+- Frequency Map / Set deduplication: O(n) time, O(k) space.
+- Bubble/selection sort: O(n^2) time; sorting a copy uses O(n) space.
+- Comparison-based sort: typically O(n log n) time.
+- Sliding window with index tracking: O(n) time, O(k) space.
+- Kadane's algorithm: O(n) time, O(1) auxiliary space.
+- Two-pointer sorted merge: O(n+m) time and output space.
+- Repeated includes/indexOf or nested loops may be quadratic or worse.
+- Avoid spreading huge arrays into Math.max/min (argument limit).
+
+Total: 70 programs and 199 approaches.
+======================================================================
+
+
+======================================================================
+BONUS: STRING FOLLOW-UP / REAL-TIME PRACTICE EXAMPLES
+======================================================================
+
+BONUS 1: Separate letters, digits and special characters
+
+function solve() {
+    const str: string = "abc@123#xyz!";
+    let alphabets = "", numbers = "", special = "";
+    for (const ch of str) {
+        if (/[a-zA-Z]/.test(ch)) alphabets += ch;
+        else if (/[0-9]/.test(ch)) numbers += ch;
+        else special += ch;
+    }
+    return { alphabets, numbers, special };
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"alphabets":"abcxyz","numbers":"123","special":"@#!"}
+
+BONUS 2: Reverse letters while keeping digits in original positions
+
+function solve() {
+    const str: string = "a34utomatio5n";
+    const reverse = str.replace(/[0-9]/g, "").split("").reverse().join("");
+    let result = "", i = 0;
+    for (const ch of str) result += /[0-9]/.test(ch) ? ch : reverse[i++];
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+n34oitamotu5a
+
+BONUS 3: Find shortest word
+
+function solve() {
+    const words = "I love automation".split(" ").filter(Boolean);
+    return words.reduce((a,b)=>a.length<=b.length?a:b);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+I
+
+BONUS 4: Find all longest words of equal length
+
+function solve() {
+    const words = "Java Test Code".split(" ");
+    const max = Math.max(...words.map(w=>w.length));
+    return words.filter(w=>w.length===max);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+["Java","Test","Code"]
+
+BONUS 5: Find duplicate words
+
+function solve() {
+    const words = "Java TS Java Python TS Java".split(" ");
+    const counts=new Map<string,number>();
+    for(const w of words)counts.set(w,(counts.get(w)??0)+1);
+    return [...counts].filter(([,count])=>count>1).map(([w])=>w);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+["Java","TS"]
+
+BONUS 6: Find most frequent word
+
+function solve() {
+    const words = "Java TS Java Python TS Java".split(" ");
+    const counts=new Map<string,number>();
+    for(const w of words)counts.set(w,(counts.get(w)??0)+1);
+    let word="", count=0;
+    for(const [key,value] of counts) if(value>count){word=key;count=value;}
+    return {word,count};
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+{"word":"Java","count":3}
+
+BONUS 7: Find all maximum-frequency characters
+
+function solve() {
+    const str = "aabbcccddd";
+    const counts=new Map<string,number>();
+    for(const ch of str)counts.set(ch,(counts.get(ch)??0)+1);
+    const max=Math.max(...counts.values());
+    return [...counts].filter(([,count])=>count===max).map(([ch])=>ch);
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+["c","d"]
+
+BONUS 8: Toggle case
+
+function solve() {
+    const str = "HeLLo";
+    let result="";
+    for(const ch of str){
+        if(ch>="A" && ch<="Z")result+=ch.toLowerCase();
+        else if(ch>="a" && ch<="z")result+=ch.toUpperCase();
+        else result+=ch;
+    }
+    return result;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+hEllO
+
+BONUS 9: Find uncommon characters (symmetric difference)
+
+function solve() {
+    const a="abc",b="bcd";
+    return [...new Set([...a,...b])].filter(ch=>a.includes(ch)!==b.includes(ch)).join("");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+ad
+
+BONUS 10: Count overlapping substring occurrences
+
+function solve() {
+    const str="aaaa", sub="aa";
+    let index=0,count=0;
+    while((index=str.indexOf(sub,index))!==-1){count++;index++;}
+    return count;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3
+
+BONUS 11: Extract numeric UI order ID
+
+function solve() {
+    const orderId="ORD12345";
+    return orderId.replace(/[^0-9]/g,"");
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+12345
+
+BONUS 12: Normalize UI price to numeric value
+
+function solve() {
+    const text="₹25,000.50";
+    return Number(text.replace(/[₹,]/g,""));
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+25000.5
+
+BONUS 13: Count ERROR entries in sample logs
+
+function solve() {
+    const logs="INFO: Start\nERROR: Payment failed\nERROR: Timeout\nERROR: Transaction failed";
+    return logs.split("ERROR:").length-1;
+}
+
+const answer = solve();
+console.log(typeof answer === "string" ? answer : JSON.stringify(answer));
+
+OUTPUT:
+3

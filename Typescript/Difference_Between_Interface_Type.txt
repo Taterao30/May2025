@@ -1,0 +1,5 @@
+Both interface and type are used to define types in TypeScript. Both can describe an object’s structure.
+
+An interface can be extended using extends. It also supports declaration merging, which means two interfaces with the same name are combined.
+
+A type alias is more flexible because it can represent objects, unions, and tuples. We can combine object types using &, but we cannot declare the same type alias name twice.

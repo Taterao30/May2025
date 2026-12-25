@@ -1,0 +1,64 @@
+QUESTION 5
+
+You have 15 statuses in your test steps. How would you validate them
+Write the test cases.
+
+
+INTERVIEW ANSWER
+
+First, I check the requirements to understand which action changes
+each status and which transitions are allowed.
+
+For each test case, I record the starting status, perform the action,
+and verify that the application shows the expected status. I refresh
+the page to confirm that the status was saved.
+
+I also test what happens when required data is missing, when a user
+tries to skip a status, or when a user lacks permission to change it.
+
+
+EXAMPLE LOAN APPLICATION WORKFLOW WITH 15 STATUSES
+
+Test case format Starting status  Action  Expected status
+
+TC01  No application           Create and save        Draft
+TC02  Draft                    Complete and submit    Submitted
+TC03  Submitted                Start review           Under Review
+TC04  Under Review             Request documents      Documents Requested
+TC05  Documents Requested      Submit documents       Documents Received
+TC06  Documents Received       Start verification     Verification In Progress
+TC07  Verification In Progress Pass verification      Verified
+TC08  Verified                 Send for credit review Credit Review
+TC09  Credit Review            Recommend approval     Pending Approval
+TC10  Pending Approval         Approve the loan       Approved
+TC11  Approved                 Send the agreement     Agreement Sent
+TC12  Agreement Sent           Sign the agreement     Agreement Signed
+TC13  Agreement Signed         Schedule the payment   Disbursement Scheduled
+TC14  Disbursement Scheduled   Confirm payment        Disbursed
+TC15  Disbursed                Close the application  Closed
+
+
+NEGATIVE TEST CASES
+
+TC16 Submit a draft with required fields missing.
+Expected A validation message appears and the status stays Draft.
+
+TC17 Try to move directly from Draft to Approved.
+Expected The transition is blocked and the status stays Draft.
+
+TC18 Try to approve the loan as a user without approval permission.
+Expected The action is unavailable or rejected, and the status
+stays Pending Approval.
+
+
+HOW I WOULD AUTOMATE IT IN PLAYWRIGHT
+
+1. Run one end-to-end test with a single loan application. Assert
+   the exact status after each action across the full workflow.
+
+2. Create independent, data-driven tests from the table. Prepare
+   each application in its required starting status so a failure
+   in one transition does not block testing the remaining transitions.
+
+3. If a status updates asynchronously, use a retrying Playwright
+   assertion such as expect(statusLocator).toHaveText(expectedStatus).

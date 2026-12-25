@@ -1,0 +1,24 @@
+- Playwright Framework Development
+- TypeScript / JavaScript
+- Page Object Model, Fixtures, and Data-Driven Testing
+- UI, End-to-End, Cross-Browser, and Responsive Testing
+- Smoke, Functional, and Regression Testing
+- Locator Strategies, Auto-Waiting, and Network Interception
+- Playwright Tracing, Visual Testing, and Parallel Execution
+- Flaky Test Debugging and Root Cause Analysis
+- Model Context Protocol (MCP) and Playwright MCP Server
+- BMAD or Comparable Agentic Frameworks
+- AI-Assisted Test Generation, Exploratory Testing, and Locator Self-Healing
+- Prompt Engineering, Agent Instructions, and Context Files
+- AI Governance, Data Handling, and Human Review
+- REST API Testing using Playwright, Postman, or REST Assured
+- GraphQL Testing (preferred)
+- SQL and Backend Data Validation
+- CI/CD using Jenkins, GitHub Actions, or Azure DevOps
+- Playwright HTML Reporter, Allure, and Quality Gates
+- Git and Code Reviews
+- Agile, Test Design, and Risk-Based Testing
+- Test Planning, Coverage Analysis, and Quality Metrics
+- Test Data Management and Release Sign-Off
+- Stakeholder Collaboration and QA Mentoring
+- Playwright with Python or Java (plus)

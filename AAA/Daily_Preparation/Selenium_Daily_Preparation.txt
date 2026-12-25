@@ -1,0 +1,516 @@
+1)How to upload file  in selenium using sendKeys and robot class
+
+
+package mytests;
+
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FileUpload {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        driver.get("https://www.foundit.in/upload");
+
+        driver.manage().window().maximize();
+
+        driver.findElement(By.xpath("//div[contains(text(),'Upload Resume')]")).click();
+
+        Thread.sleep(3000);
+
+        // Using sendKeys() method
+        driver.findElement(By.xpath("//input[@id='file-upload']"))
+              .sendKeys("C:\\Automation\\Resume.pdf");
+
+    }
+}
+
+
+
+==================================================================================
+
+2)Selenium Java – File Upload Using Robot Class
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+
+js.executeScript("arguments[0].click();",
+        driver.findElement(By.xpath("//input[@id='file-upload']")));
+
+// 1) Copy the file path into clipboard (Ctrl+C)
+
+StringSelection filePathSelection = new StringSelection(
+        "C:\\Automation\\automationFiles\\Test1.txt");
+
+Toolkit.getDefaultToolkit().getSystemClipboard()
+        .setContents(filePathSelection, null);
+
+Thread.sleep(3000);
+
+// 2) Paste the file path (Ctrl+V)
+
+Robot rb = new Robot();
+
+rb.keyPress(KeyEvent.VK_CONTROL);
+rb.keyPress(KeyEvent.VK_V);
+rb.keyRelease(KeyEvent.VK_V);
+rb.keyRelease(KeyEvent.VK_CONTROL);
+
+Thread.sleep(3000);
+
+// 3) Click on Enter key
+
+rb.keyPress(KeyEvent.VK_ENTER);
+rb.keyRelease(KeyEvent.VK_ENTER);
+
+Thread.sleep(3000);
+
+Required imports
+
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+
+==================================================================================
+3)What is a Tooltip in Selenium?
+
+A tooltip is a small informational message that appears when a user hovers the mouse over a web element, such as a button, link, icon or text field.
+
+It provides additional information about that element without clicking on it.
+How to validate a tooltip in Selenium with Java?
+There are two common approaches:
+Tooltip type	Selenium approach
+HTML title attribute tooltip	"getAttribute(""title"")"
+Dynamic or custom tooltip	Actions.moveToElement() and getText()
+
+
+1. Using getAttribute("title"):
+
+As per your screenshot:
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class FaceBookTooltip {
+
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.manage().window().maximize();
+
+        driver.get("https://www.facebook.com/");
+
+        String actualToolTip = driver.findElement(
+                By.xpath("//a[@href='/reg/']"))
+                .getAttribute("title");
+
+        String expectedToolTip = "Sign up for Facebook";
+
+        if (expectedToolTip.equals(actualToolTip)) {
+            System.out.println("Test Passed");
+        } else {
+            System.out.println("Test Failed");
+        }
+
+        driver.quit();
+    }
+}
+
+
+2. Using Actions class for dynamic tooltips
+
+If the tooltip is dynamically displayed when hovering over an element and does not use the title attribute, we use the Actions class.
+
+
+WebElement element = driver.findElement(By.id("helpIcon"));
+
+Actions actions = new Actions(driver);
+
+actions.moveToElement(element).perform();
+
+WebDriverWait wait = new WebDriverWait(
+        driver, Duration.ofSeconds(10));
+
+String actualToolTip = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//*[@role='tooltip']")))
+        .getText();
+
+Assert.assertEquals(actualToolTip, "Need Help?");
+
+
+
+
+==================================================================================
+3.How to handle the hidden elements in selenium
+
+package dpack;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class Demo {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        WebDriverManager.chromedriver().setup();
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.manage().window().maximize();
+
+        driver.get("https://learn.letskodeit.com/p/practice");
+
+        driver.findElement(By.id("hide-textbox")).click();
+
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+
+        jse.executeScript("document.getElementById('displayed-text').value='Arun Motoori';");
+
+    }
+}
+
+==================================================================================
+4.Javascript Executor
+1. Scroll to a specific element
+
+
+WebElement element = driver.findElement(By.id("submit"));
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+
+js.executeScript("arguments[0].scrollIntoView(true);", element);
+
+
+2. Scroll to the center of the screen (Recommended)
+
+js.executeScript(
+    "arguments[0].scrollIntoView({block: 'center'});", element);
+
+3.Scroll down till end of the page
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+
+js.executeScript("window.scrollTo(0, document.body.scrollHeight)");
+
+
+4. Apply background color
+
+WebElement element = driver.findElement(By.id("username"));
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+
+js.executeScript("arguments[0].style.backgroundColor = 'yellow';", element);
+
+5.Apply text color
+
+js.executeScript("arguments[0].style.color = 'red';", element);
+
+6.Apply border color
+
+
+js.executeScript("arguments[0].style.border = '3px solid red';", element);
+
+7.Apply multiple CSS properties
+
+js.executeScript(
+    "arguments[0].style.backgroundColor = 'yellow';" +
+    "arguments[0].style.border = '3px solid red';" +
+    "arguments[0].style.color = 'blue';", element);
+
+***Reusable method in an automation framework
+
+public void highlightElement(WebElement element) {
+
+    JavascriptExecutor js = (JavascriptExecutor) driver;
+
+    js.executeScript(
+        "arguments[0].style.border = '3px solid red';", element);
+}
+
+==================================================================================
+
+5)What is StaleElementReferenceException in Selenium?
+
+StaleElementReferenceException occurs when a previously located WebElement is no longer attached to the current DOM.
+
+Selenium has a reference to the old element, but that reference is no longer valid because the DOM has changed.
+
+When does it occur?
+- When the page is refreshed.
+- When the page is reloaded.
+- When AJAX dynamically updates an element.
+- When an element is removed and recreated in the DOM.
+- When we navigate to another page and then return.
+
+Example of StaleElementReferenceException
+
+WebElement element = driver.findElement(By.id("username"));
+
+driver.navigate().refresh();
+
+element.sendKeys("Admin"); // StaleElementReferenceException
+
+How to handle StaleElementReferenceException?
+
+1. Re-locate the WebElement
+
+WebElement element = driver.findElement(By.id("username"));
+
+driver.navigate().refresh();
+
+element = driver.findElement(By.id("username"));
+
+element.sendKeys("Admin");
+
+2. Using explicit wait with refreshed() — Recommended
+
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+WebElement element = wait.until(
+    ExpectedConditions.refreshed(
+        ExpectedConditions.elementToBeClickable(By.id("login"))
+    )
+);
+
+element.click();
+
+3. Using try-catch
+
+By locator = By.id("login");
+
+try {
+    driver.findElement(locator).click();
+} catch (StaleElementReferenceException e) {
+    driver.findElement(locator).click();
+}
+
+If the exception occurs, locate the element again and retry the operation.
+
+4. Using FluentWait
+
+Wait<WebDriver> wait = new FluentWait<>(driver)
+        .withTimeout(Duration.ofSeconds(10))
+        .pollingEvery(Duration.ofMillis(500))
+        .ignoring(StaleElementReferenceException.class)
+        .ignoring(NoSuchElementException.class);
+
+wait.until(d -> {
+    d.findElement(By.id("login")).click();
+    return true;
+});
+
+5. Using stalenessOf()
+
+WebElement element = driver.findElement(By.id("login"));
+
+driver.navigate().refresh();
+
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+wait.until(ExpectedConditions.stalenessOf(element));
+
+driver.findElement(By.id("login")).click();
+
+==================================================================================
+
+6)What is Fluent Wait in Selenium?
+
+Fluent Wait is a dynamic wait in Selenium that allows us to define the maximum waiting time, polling interval and exceptions to ignore while waiting for a specific condition to be satisfied.
+
+Why do we use Fluent Wait?
+- To handle dynamically loaded web elements.
+- To handle elements that take an unpredictable amount of time to load.
+- To customize the polling interval.
+- To ignore specific exceptions during the waiting period.
+- To avoid unnecessary hard waits (Thread.sleep()).
+
+
+example:
+
+Wait<WebDriver> wait = new FluentWait<>(driver)
+        .withTimeout(Duration.ofSeconds(10))
+        .pollingEvery(Duration.ofMillis(500))
+        .ignoring(NoSuchElementException.class)
+        .ignoring(StaleElementReferenceException.class);
+
+WebElement element = wait.until(
+    ExpectedConditions.elementToBeClickable(By.id("login"))
+);
+
+element.click();
+
+Explanation
+Method		Description
+withTimeout()	Maximum waiting time of 10 seconds.
+pollingEvery()	Checks the condition every 500 milliseconds (0.5 seconds).
+ignoring()	Ignores specified exceptions while retrying the condition.
+until()		Waits until the specified condition is satisfied.
+
+
+***
+
+Fluent Wait is a dynamic wait in Selenium that allows us to customize the maximum timeout, polling interval and exceptions to ignore. In real-time automation frameworks, we use Fluent Wait to handle dynamically loaded elements and intermittent exceptions, thereby improving test stability and reducing unnecessary waiting time.
+
+***
+
+==================================================================================
+7)Broken link program
+
+Find broken link  in Web Page?									VVVVVVVVVIIIIIIMMMPPPPPPPPPPPPP
+		or	
+Find valid and invalid link in Web Page?						VVVVVVVVVIIIIIIMMMPPPPPPPPPPPPP
+
+
+step 1) find all link in web page 
+			List<WebElement> listLink = driver.findElements(By.tagName("a"));
+
+
+step 2) Iterate List of all Link values
+			for(WebElement links: listLink)
+				{
+
+					step 3: capture actual link address by using getAttribute() method and by passing href keyword
+
+							String link  = links.getAttribute("href");
+
+					step 4: convert link address into URL by create object of URL class by passing link address url
+			
+							URL url =new URL(link);
+
+
+					step 5: create connection to URL by using openConnection() method
+						
+						URLConnction urlconnection = url.openConnection();
+
+					step 4: convert URLConnection object into HttpURLConnection object 
+				
+						HttpURLConnection httpConnection = (HttpURLConnection)urlconnection;
+
+					step 5: connect to the HTTP URL
+		
+						httpConnection.connect();
+
+					step 6: capture response code
+						int responseCode = httpConnection.getResponseCode();
+
+					// if response code is equal and above 400 then we call link is invalid
+				
+						if(responseCode>=400)
+						{
+							System.err.println("Link is invalid :: "+link);
+						}
+
+
+
+********************************
+
+
+List<WebElement> linkList = driver.findElements(By.tagName("a"));
+
+for (WebElement element : linkList) {
+
+    String url = element.getAttribute("href");
+
+    if (url == null || url.isEmpty() || !url.startsWith("http")) {
+        continue;
+    }
+
+    try {
+        URL urlLink = new URI(url).toURL();
+
+        HttpURLConnection huc =
+                (HttpURLConnection) urlLink.openConnection();
+
+        huc.setRequestMethod("HEAD");
+        huc.setConnectTimeout(5000);
+        huc.setReadTimeout(5000);
+        huc.connect();
+
+        int resCode = huc.getResponseCode();
+
+        if (resCode >= 400) {
+            System.out.println(url + " --> Broken link: " + resCode);
+        } else {
+            System.out.println(url + " --> Valid link: " + resCode);
+        }
+
+        huc.disconnect();
+
+    } catch (Exception e) {
+        System.out.println(url + " --> Unable to verify");
+    }
+}
+
+
+						else
+						{
+							System.out.println("Link is valid :: "+link);
+						}
+				
+				}
+
+
+
+*******************************************************
+==================================================================================
+8)How to use DataProvider
+
+
+@DataProvider
+public Object[][] getLoginData() {
+
+    return new Object[][] {
+        {"admin", "admin123"},
+        {"admin", "admin456"},
+        {"admin", "wrongPassword"},
+        {"admin", ""},
+        {"admin", "Admin@123"}
+    };
+}
+
+@Test(dataProvider = "getLoginData")
+public void loginTest(String username, String password) {
+
+    driver.findElement(By.id("username")).sendKeys(username);
+    driver.findElement(By.id("password")).sendKeys(password);
+    driver.findElement(By.id("login")).click();
+}
+
+*****
+@DataProvider(name = "loginData")
+public Object[][] getLoginData() {
+
+    return new Object[][] {
+        {"admin", "admin123"},
+        {"admin", "admin456"},
+        {"admin", "wrongPassword"},
+        {"admin", ""},
+        {"admin", "Admin@123"}
+    };
+}
+
+@Test(dataProvider = "loginData")
+public void loginTest(String username, String password) {
+
+    driver.findElement(By.id("username")).sendKeys(username);
+    driver.findElement(By.id("password")).sendKeys(password);
+    driver.findElement(By.id("login")).click();
+}
+==================================================================================
+
+

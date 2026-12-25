@@ -1,0 +1,346 @@
+1)
+	We have create new Entity
+	 by entering first name, last name, mobile number, gender, country, username and password,
+	but  we have username, password, email id is compulsory others are optional
+	and if skip first name fields in request payload what is status code and line we will get in response.
+
+
+	201 Created
+-----------------------------------------------------------------------------------------------------------------------------------
+2)
+	We have create new Entity
+	 by entering first name, last name, mobile number, gender, country, username and password,
+	but  we have username, password, email id is compulsory others are optional
+	and if skip email id in request payload what is status code and line we will get in response.
+
+	400 Bad Request
+-----------------------------------------------------------------------------------------------------------------------------------
+3)
+	We have create new Entity
+	 by entering first name, last name, mobile number, gender, country, username and password,
+	but  we have username, password, email id is compulsory others are optional
+	and if mention duplicate email id in request payload what is status code and line we will get in response.
+
+	409 Conflict 
+
+-----------------------------------------------------------------------------------------------------------------------------------
+4)
+	We have create new Entity
+	 by entering first name, last name, mobile number, gender, country, username and password,
+	but  we have username, password, email id is compulsory others are optional
+	and if mention email id above 100 character  in request payload what is status code and line we will get in response.
+	
+	422 Unprocessable entity
+
+-----------------------------------------------------------------------------------------------------------------------------------
+4)
+	We have create new Entity
+	 by entering first name, last name, mobile number, gender, country, username and password,
+	but  we have username, password, email id is compulsory others are optional
+	and if mentioned in request payload in JSON format but there is spelling mistake in Request Header  what is status code and line we will get in response.
+
+	415 Unsupported Media type
+
+-----------------------------------------------------------------------------------------------------------------------------------
+5)
+	We have create new Entity
+	 by entering first name, last name, mobile number, gender, country, username and password,
+	but  we have username, password, email id is compulsory others are optional
+	and if mentioned hitting 1000 request within the 1 min but dev team have given rate limit is 100  what is status code and line we will get in response.
+
+	429 Too Many Request
+
+-----------------------------------------------------------------------------------------------------------------------------------
+6) We are trying to delete entity but entity or resource id is not exist in server/db what is status we will get
+
+	404 Not Found
+
+-----------------------------------------------------------------------------------------------------------------------------------
+7) We are trying to delete entity but entity or resource id is  exist in server/db what is status we will get
+		
+	204 No Content
+
+-----------------------------------------------------------------------------------------------------------------------------------
+8) Development has down/stopped the server but we are hitting request with valid information  what is status code we will get?
+
+	503 Service Unavailable
+
+-----------------------------------------------------------------------------------------------------------------------------------
+9)  if Enter expiry access token with valid information what is status code we will get?
+	
+	401 Unauthorized
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+10)  if Enter expiry access token but also we don't have permission to access this Resources and we have entered other valid information what is status code we will get?
+
+	401 Unauthorized
+
+-----------------------------------------------------------------------------------------------------------------------------------
+11)  if Enter valid access token but also we don't have permission to access this Resources and we have entered other valid information what is status code we will get?
+	
+	403 Forbidden
+
+-----------------------------------------------------------------------------------------------------------------------------------
+12) Development code is under construction and still we hitting the request what is status code we will get?
+
+	501 Not Implemented
+
+
+-----------------------------------------------------------------------------------------------------------------------------------
+13) Database connectivity is discounted and we are hitting the valid request what is status code we will get?
+
+	500 Internal Server Error
+
+-----------------------------------------------------------------------------------------------------------------------------------
+14) Development code throws exception in backend and we are hitting the valid request what is status code we will get?
+
+		500 Internal Server Error
+
+-----------------------------------------------------------------------------------------------------------------------------------
+15) Authorization/upstream server taking more time to send Response what is status code we will get?
+
+		504 Gateway Timeout
+
+-----------------------------------------------------------------------------------------------------------------------------------
+16) Authorization/upstream server send invalid response payload to client server, what is status code we will get?
+
+		502 Bad Gateway
+
+-----------------------------------------------------------------------------------------------------------------------------------
+17) we have selected wrong HTTP version , what is status code we will get?
+
+		505 HTTP Version not Supported
+
+-----------------------------------------------------------------------------------------------------------------------------------
+18) When we get 200 Status code
+	
+		- GET / PUT / PATCH
+-----------------------------------------------------------------------------------------------------------------------------------
+19) When we get 202 Status code
+		
+		- Request is accepted by server but is in process.
+
+-----------------------------------------------------------------------------------------------------------------------------------
+20) When we get 204 Status code
+
+		 - Delete Request
+====================================================================================================
+Request Content-Type header means we are sending request payload in application/json format
+Request Content-Type header means we are sending request payload in application/xml format
+Request Content-Type header means we are sending request payload in plain/text format
+Request Content-Type header means we are sending request payload in  multipart/form-data format
+
+	
+====================================================================================================
+HTTP Request types 
+	1) POST
+	2) GET
+	3) PUT
+	4) PATCH
+	5) DELETE
+	6)  HEAD 
+	7) OPTION
+
+1) POST
+		- POST Request used to create new entity or resources
+		- POST Request is an secure request
+		- POST Request we can't bookmark.
+		- POST Request it create entity and it return new id in response payload.
+		- in POST Request compulsory we have to send Request Content-Type header 
+		- in POST Request compulsory we have to send Request Payload / Body
+		- POST Request return 201 Status code and 201 Created Status Line.
+		- POST Request it return status code, status line, response time, response size, response payload, response headers
+
+2) PUT Request
+		- PUT Request used to update Whole existing entity or resources as per ID
+		- PUT Request is an secure request
+		- PUT Request we can't bookmark.
+		- in PUT Request compulsory we have to send Request Content-Type header 
+		- in PUT Request compulsory we have to send Request Payload / Body
+		- PUT Request return 200 Status code and 200 OK Status Line.
+		- PUT Request it return status code, status line, response time, response size, response payload, response headers
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+can we create new entity by using PUT Request?				VVVVVVVVIIIMMMPPPPPPPPPPPPPPPPPPPP
+	- Yes we can create new entity by using PUT Request but development team should have to written code in backed or server.	
+	But in my current Organization we are using POST Request to create entity and PUT Request to Update the Entity.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+3) PATCH Request
+		- PATCH Request used to update partial existing entity or resources as per ID
+		- PATCH Request is an secure request
+		- PATCH Request we can't bookmark.
+		- in PATCH Request compulsory we have to send Request Content-Type header 
+		- in PATCH Request compulsory we have to send Request Payload / Body
+		- PATCH Request return 200 Status code and 200 OK Status Line.
+		- PATCH Request it return status code, status line, response time, response size, response payload, response headers
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+4) GET Request
+		- GET Request used to retrieve entity or Resources
+		- GET Request is an not secure request
+		- GET Request we can bookmark.
+		- GET Request return 200 Status code and 200 OK Status Line.
+		- GET Request it return status code, status line, response time, response size, response payload, response headers
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+5) DELETE Request
+		- DELETE Request used to delete entity or Resources as per ID
+		- DELETE Request is an secure request
+		- DELETE Request we can't bookmark.
+		- DELETE Request return 204 Status code and 204 No Content Status Line.
+		- DELETE Request it return status code, status line, response time, response size, response headers
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+6) HEAD Request
+		- HEAD Request used to retrieve entity or Resources
+		- HEAD Request is an not secure request
+		- HEAD Request we can bookmark.
+		- HEAD Request return 200 Status code and 200 OK Status Line.
+		- HEAD Request it return status code, status line, response time, response size, response headers
+
+	HEAD request is same Like GET Request but it does not return response Payload
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+7) OPTIONS Request
+		- OPTIONS Request is used to find which types of HTTP Request types we can hit on Resources URL or endpoints.
+		- OPTIONS Request it return status code, status line, response time, response size, response payload, response headers
+		- on Response HEADER it return HTTP Request Types Name
+
+======================================================================================================
+Data Driven Testing
+	- Data Driven Testing we store test data in different locations and we write test script in different locations
+	- Data Driven Testing we separate test data and test scripts
+	- Data Driven Testing we store test data in CSV/JSON File and We write Scripts in postman tool
+	-in Data Driven Testing, we can hit same request multiple times with different test data.
+	- We map data driven testing store test data files key name with request payloads value by using curly bracket symbol.
+
+
+employeeTestData.json
+[
+		{
+			  "firstName": "Ashwini",
+			  "lastName": "Shinde",
+			  "address": "Pune",
+			  "a": "9090901122",
+			  "b": "India",
+			  "c": "ashwini@gmail.com"
+		}
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+4) PATCH Request
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+	
+
+	
+
+
+
+
+
+
+
+
+
+
+
+

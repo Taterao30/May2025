@@ -1,0 +1,26 @@
+-An interface in TypeScript defines the structure of an object. It specifies which properties and methods the object must have.
+
+interface User {
+    name: string;
+    age: number;
+    login(): void;
+}
+
+const user: User = {
+    name: "Suraj",
+    age: 30,
+
+    login(): void {
+        console.log(this.name + " logged in");
+    }
+};
+
+console.log(user.name); // Suraj
+user.login();          // Suraj logged in
+
+
+Explanation:
+- User is the interface.
+- The object must provide name, age, and login().
+- TypeScript reports an error if a required member is missing or has the wrong type.
+Remember: An interface is a contract checked during development. It is removed when TypeScript is converted to JavaScript.

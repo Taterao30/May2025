@@ -1,0 +1,1734 @@
+
+#SECTION 1: TYPESCRIPT FUNDAMENTALS
+
+1)What is TypeScript, and why is it used in automation testing?
+
+TypeScript is a superset of JavaScript developed by Microsoft. It adds static typing, interfaces, generics, and other features to JavaScript.
+
+TypeScript code is converted into JavaScript before execution.
+
+Why is TypeScript used in automation testing?
+- Type safety: Helps detect type-related errors at compile time.
+- Early error detection: Identifies coding errors before test execution.
+- Code reusability: Supports classes, interfaces, inheritance and reusable methods.
+- Maintainability: Makes large automation frameworks easier to maintain.
+- IDE support: Provides better autocomplete, IntelliSense and code navigation.
+- Framework support: Playwright supports TypeScript out of the box.
+- Readability: Makes automation code more structured and understandable.
+
+========================================================================================================
+2)Difference between JavaScript and TypeScript?
+
+The major difference between JavaScript and TypeScript is that JavaScript is a dynamically typed language, whereas TypeScript is a statically typed superset of JavaScript.
+
+TypeScript provides additional features such as static typing, interfaces and generics, which help us identify type-related errors at compile time.
+
+In my Playwright automation framework, I prefer TypeScript because it improves code quality, reusability, scalability and maintainability.
+========================================================================================================
+
+3)Data Types in TypeScript
+
+TypeScript supports primitive, object and special data types.
+
+1. Primitive Data Types
+Data type		Description	Example
+string			Stores text	"let name: string = ""Suraj"";"
+number			Stores integers and decimals	let salary: number = 25000;
+Boolean			Stores true or false	let isActive: boolean = true;
+null			Represents an intentional absence of value	let data: null = null;
+undefined		Represents an undefined value	let data: undefined;
+bigint			Stores large integers	let amount: bigint = 123456789n;
+symbol			Represents a unique value	"let id: symbol = Symbol(""id"");"
+
+========================================================================================================
+4)What is Type Inference in TypeScript?
+
+Type inference is a feature of TypeScript that automatically determines the data type of a variable based on its assigned value, without explicitly declaring the data type.
+
+Example 1: Without Type Inference (Explicit Typing)
+
+let name: string = "Suraj";
+let age: number = 31;
+let isActive: boolean = true;
+
+Here, we explicitly declare the data types.
+
+Example 2: With Type Inference
+
+let name = "Suraj";
+let age = 31;
+let isActive = true;
+
+========================================================================================================
+
+5) What is the difference between any, unknown and never?
+
+Easy way to remember:
+- any — Accept anything, without type checking.
+- unknown — Accept anything, but check before using.
+- never — No possible value.
+
+unknown:
+
+let value: unknown = "Suraj";
+
+if (typeof value === "string") {
+    console.log(value.toUpperCase());
+}
+
+Output:
+SURAJ
+
+Without type checking:
+
+let value: unknown = "Suraj";
+
+console.log(value.toUpperCase()); // Compile-time error
+
+function throwError(): never {
+    throw new Error("Test case failed");
+}
+
+========================================================================================================
+6)What is the difference between any and undefined?
+
+any is a TypeScript data type that allows us to assign any type of value and disables type checking, whereas undefined represents a variable or property that does not have a defined value.
+
+Example of any
+
+let data: any;
+
+data = "Suraj";
+data = 100;
+data = true;
+data = undefined;
+
+example:
+
+const response = await request.get("/employees/101");
+
+const responseBody: any = await response.json();
+
+console.log(responseBody.name);
+console.log(responseBody.salary);
+
+All assignments are valid.
+
+Example of undefined
+
+let data: undefined;
+
+console.log(data); // undefined
+
+data = 100; // Compile-time error
+
+
+We generally use undefined with a union type.
+
+let data: number | undefined;
+
+console.log(data); // undefined
+
+data = 100;
+
+console.log(data); // 100
+
+========================================================================================================
+
+7)How do you avoid unnecessary usage of any in an automation framework?
+
+In a Playwright TypeScript automation framework, we can avoid unnecessary usage of any by using explicit data types, interfaces, type inference, union types, generics and unknown.
+
+1. Use Explicit Data Types
+Instead of:
+
+let username: any = "admin";
+let statusCode: any = 200;
+
+Use:
+
+let username: string = "admin";
+let statusCode: number = 200;
+
+2. Use Playwright Built-in Types
+Instead of:
+
+Use:
+
+import { Page, Locator } from '@playwright/test';
+
+private page: Page;
+private loginButton: Locator;
+
+3. Use Interfaces for API Responses
+
+Instead of:
+
+const body: any = await response.json();
+
+Use:
+
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const body: Employee = await response.json();
+
+console.log(body.name);
+
+Note: An interface provides compile-time type checking but does not validate the actual API response at runtime. We can use AJV or Zod for runtime validation.
+
+4. Use Union Types:
+
+When a variable accepts multiple known data types.
+
+Instead of:
+
+let employeeId: any;
+
+Use:
+
+
+let employeeId: string | number;
+
+employeeId = 101;
+employeeId = "EMP101";
+
+5. Use Type Inference
+
+Instead of:
+
+const loginButton: any = page.getByRole('button', {
+    name: 'Login'
+});
+
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV:
+
+
+8. Enable Strict Type Checking
+In the tsconfig.json file:
+
+
+{
+    "compilerOptions": {
+        "strict": true,
+        "noImplicitAny": true
+    }
+}
+
+
+**********GENERIC IN TYPESCRIPT******************VVVVVVVVVVVVVVIMP
+What are Generics in TypeScript?
+Generics in TypeScript allow us to create reusable functions, classes, and interfaces that work with different data types while maintaining type safety.
+Instead of specifying a fixed data type, we use a type parameter such as T.
+
+
+1. Without Generics (Using any)
+
+function getData(data: any): any {
+    return data;
+}
+
+let result = getData("Suraj");
+Here, TypeScript does not check the actual return type because we are using any.
+2. With Generics
+function getData<T>(data: T): T {
+    return data;
+}
+
+console.log(getData<string>("Suraj"));
+console.log(getData<number>(100));
+console.log(getData<boolean>(true));
+Output:
+Suraj
+100
+true
+What does T mean?
+T stands for Type. It is a placeholder for a data type.
+function getData<T>(data: T): T
+Syntax	Explanation
+getData<T>	Declares a generic type parameter
+data: T	Input parameter of type T
+: T	Return value of type T
+When we call:
+getData<string>("Suraj");
+TypeScript treats it like:
+function getData(data: string): string {
+    return data;
+}
+3. How Generics Maintain Type Safety
+getData<string>("Suraj"); // Valid
+
+getData<number>(100);     // Valid
+
+getData<string>(100);     // Compile-time error
+4. Real-time Playwright API Framework Example
+async function getResponse<T>(
+    response: APIResponse
+): Promise<T> {
+    return await response.json();
+}
+Define an interface:
+interface Employee {
+    id: number;
+    name: string;
+}
+Call the reusable method:
+const body = await getResponse<Employee>(response);
+
+console.log(body.id);
+console.log(body.name);
+The same method can be reused for Employee, Customer, Product or other API response types.
+
+Note: Generics provide compile-time type safety, but they do not validate the actual API response structure at runtime.
+Difference between any and Generics
+Feature	any	Generics (T)
+Supports multiple data types	Yes	Yes
+Code reusability	Yes	Yes
+Type safety	No	Yes
+Preserves type information	No	Yes
+Compile-time type checking	Disabled	Enabled
+Interview Answer
+Generics are a feature of TypeScript that allows us to create reusable functions, classes and interfaces that work with different data types without losing type safety. In automation frameworks, we can use generics to create reusable API response handlers, test data readers and utility methods.
+
+
+************VVVVVVVVVVVVVVVVVVIIIIIIIIIIIIIIIIIIIIIIIIIIIIIMMMMMMMMMMMMMMMMMMMMMMMMMMMMPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP*************************
+
+In a real-time Playwright TypeScript automation framework, we mainly use Generics in reusable utility methods, particularly when working with different types of test data and API responses.
+
+1. API Response Utility
+File: utils/ApiUtils.ts
+
+Usage in test class:
+
+interface User {
+    id: number;
+    name: string;
+}
+
+const response = await request.get('/users/1');
+
+const user = await ApiUtils.getResponse<User>(response);
+
+console.log(user.name);
+
+Benefit: We can reuse the same method for user, product, order and payment API responses.
+
+2. JSON Test Data Utility
+File: utils/JsonUtils.ts
+
+import * as fs from 'fs';
+
+export class JsonUtils {
+
+    static readData<T>(filePath: string): T {
+        return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    }
+}
+
+Usage:
+
+interface LoginData {
+    username: string;
+    password: string;
+}
+
+const data = JsonUtils.readData<LoginData>('login.json');
+
+await loginPage.login(data.username, data.password);
+
+Benefit: We can read login, registration, search and product test data using the same reusable method.
+
+
+
+========================================================================================================
+8)Generic in typescript
+
+Generics are a feature of TypeScript that allows us to create reusable functions, classes and interfaces that work with different data types while maintaining type safety.
+
+
+
+1. Without Generics (Using any)
+
+function getData(data: any): any {
+    return data;
+}
+
+let result = getData("Suraj");
+Here, TypeScript does not check the actual return type because we are using any.
+
+How does it work?
+- data: any — The function accepts a value of any type.
+- : any — The function can return a value of any type.
+- return data — Returns the received value.
+- result — TypeScript infers its type as any.
+
+You can also pass different data types:
+
+console.log(getData("Suraj")); // Suraj
+console.log(getData(100));     // 100
+console.log(getData(true));    // true
+
+2. With Generics:
+
+function getData<T>(data: T): T {
+    return data;
+}
+
+console.log(getData<string>("Suraj"));
+console.log(getData<number>(100));
+console.log(getData<boolean>(true));
+
+Output:
+
+Suraj
+100
+true
+
+What does T mean?
+
+T stands for Type. It is a placeholder for a data type.
+
+function getData<T>(data: T): T
+
+
+
+
+
+
+Syntax		Explanation
+getData<T>	Declares a generic type parameter
+data:T		Input parameter of type T
+: T		Return value of type T
+
+When we call:
+
+
+getData<string>("Suraj");
+
+TypeScript treats it like:
+
+function getData(data: string): string {
+    return data;
+}
+
+3. How Generics Maintain Type Safety
+
+getData<string>("Suraj"); // Valid
+
+getData<number>(100);     // Valid
+
+getData<string>(100);     // Compile-time error
+
+4. Real-time Playwright API Framework Example
+
+async function getResponse<T>(
+    response: APIResponse
+): Promise<T> {
+    return await response.json();
+}
+
+Define an interface:
+
+interface Employee {
+    id: number;
+    name: string;
+}
+
+Call the reusable method:
+
+const body = await getResponse<Employee>(response);
+
+console.log(body.id);
+console.log(body.name);
+
+
+***why we passed Employee under the getRequest
+const body = await getResponse<Employee>(response);
+
+We pass Employee inside angle brackets (<>) to tell the generic function which data type we expect it to return.
+
+*** Access the Response
+
+console.log(body.id);   // Valid
+console.log(body.name); // Valid
+console.log(body.age);  // Compile-time error
+
+****Since age is not declared in the Employee interface, TypeScript identifies the error.
+
+Why use Generics?
+
+Suppose we have multiple API responses:
+
+const employee = await getResponse<Employee>(response1);
+
+const customer = await getResponse<Customer>(response2);
+
+const product = await getResponse<Product>(response3);
+
+========================================================================================================
+9) What is the difference between an array and a tuple?
+  
+Array: Collection of elements
+
+Tuple: Collection of elements with predefined types and positions
+
+Array: 	Usually dynamic
+
+Tuple: 	Predefined length at the type level
+
+1. Array Example:
+
+An array stores multiple values and allows us to add or remove elements.
+
+let browsers: string[] = ["Chrome", "Firefox"];
+
+browsers.push("Edge");
+
+console.log(browsers);
+
+Output:
+
+["Chrome", "Firefox", "Edge"]
+
+An array can also accept multiple data types using a union type.
+
+2. Tuple Example
+
+A tuple allows us to define the data type at each position.
+
+let employee: [string, number, boolean] = [
+    "Suraj", 31, true
+];
+
+console.log(employee[0]);
+console.log(employee[1]);
+console.log(employee[2]);
+
+Output:
+
+Suraj
+31
+true
+
+What happens if we change the order?
+
+let employee: [string, number] = [31, "Suraj"];
+
+Compile-time error: The order of the data types does not match the tuple declaration.
+
+3. Real-time Playwright Framework Example
+Array — Storing dropdown options:
+const
+
+const skills: string[] = ["Selenium", "Playwright", "Jenkins"];
+
+
+Tuple — Storing API status code and status message:
+
+const response: [number, string] = [200, "OK"];
+
+console.log(response[0]); // 200
+console.log(response[1]); // OK
+
+
+
+========================================================================================================
+10)What is the union
+
+A Union type in TypeScript allows a variable to accept values of more than one specified data type using the pipe (|) operator.
+
+1. Variable Example
+
+let employeeId: string | number;
+
+employeeId = 101;      // Valid
+employeeId = "EMP101"; // Valid
+employeeId = true;     // Compile-time error
+
+Here, employeeId accepts either a string or a number, but not a boolean.
+
+2. Function Parameter Example
+
+function display(data: string | number): void {
+    console.log(data);
+}
+
+display("Suraj"); // Valid
+display(100);     // Valid
+display(true);    // Compile-time error
+
+Here, employeeId accepts either a string or a number, but not a boolean.
+
+========================================================================================================
+11)What are Intersection Types in TypeScript?
+
+An intersection type allows us to combine two or more types into a single type using the ampersand (&) operator.
+
+The resulting type must satisfy all the combined types.
+
+Example:
+
+type Employee = {
+    name: string;
+};
+
+type Department = {
+    department: string;
+};
+
+type EmployeeDetails = Employee & Department;
+
+let employee: EmployeeDetails = {
+    name: "Suraj",
+    department: "QA"
+};
+
+console.log(employee);
+
+Output:
+
+{ name: 'Suraj', department: 'QA' }
+
+What happens if we skip a property?
+
+let employee: EmployeeDetails = {
+    name: "Suraj"
+};
+
+
+Compile-time error: Property department is missing.
+
+This is because an intersection type requires the properties of both types in this example.
+
+Real-time Playwright Framework Example
+
+type LoginData = {
+    username: string;
+    password: string;
+};
+
+type EnvironmentData = {
+    baseURL: string;
+};
+
+type TestData = LoginData & EnvironmentData;
+
+const data: TestData = {
+    username: "admin",
+    password: "Admin123",
+    baseURL: "https://example.com"
+};
+
+
+========================================================================================================
+12)What are enums, and where do you use them in automation?
+
+An enum (Enumeration) is a feature of TypeScript that allows us to define a collection of named constants under a single name.
+It improves code readability, maintainability and reusability.
+
+
+Types of Enums
+
+1. Numeric Enum:
+
+enum Status {
+    Pending,
+    Approved,
+    Rejected
+}
+
+console.log(Status.Pending);
+console.log(Status.Approved);
+console.log(Status.Rejected);
+
+Output:
+
+0
+1
+2
+
+By default, numeric enum values start from 0 and increment automatically.
+
+2. String Enum:
+
+enum Browser {
+    Chrome = "chromium",
+    Firefox = "firefox",
+    Safari = "webkit"
+}
+
+console.log(Browser.Chrome);
+
+Output:
+
+chromium
+
+***Where do we use Enums in Automation Frameworks?
+
+1. API Status Code Validation
+
+File: StatusCode.ts
+
+export enum StatusCode {
+    OK = 200,
+    CREATED = 201,
+    BAD_REQUEST = 400,
+    UNAUTHORIZED = 401,
+    FORBIDDEN = 403,
+    NOT_FOUND = 404,
+    INTERNAL_SERVER_ERROR = 500
+}
+
+Test file:
+
+import { StatusCode } from '../utils/StatusCode';
+
+const response = await request.get("/employees");
+
+expect(response.status()).toBe(StatusCode.OK);
+
+
+Instead of hardcoding 200 in multiple test cases, we can reuse StatusCode.OK.
+
+2. Managing Test Environments
+
+enum Environment {
+    DEV = "https://dev.example.com",
+    QA = "https://qa.example.com",
+    STAGE = "https://stage.example.com"
+}
+
+await page.goto(Environment.QA);
+
+3. Managing User Roles
+
+enum UserRole {
+    ADMIN = "Admin",
+    EMPLOYEE = "Employee",
+    MANAGER = "Manager"
+}
+
+await roleDropdown.selectOption({
+    label: UserRole.ADMIN
+});
+
+4. Managing HTTP Methods
+
+enum HttpMethod {
+    GET = "GET",
+    POST = "POST",
+    PUT = "PUT",
+    PATCH = "PATCH",
+    DELETE = "DELETE"
+}
+
+const response = await request.fetch("/employees", {
+    method: HttpMethod.GET
+});
+
+5. Validating Application Status
+
+For example, in an insurance or banking automation project:
+
+enum PolicyStatus {
+    PENDING = "Pending",
+    APPROVED = "Approved",
+    REJECTED = "Rejected",
+    CANCELLED = "Cancelled"
+}
+
+await expect(policyStatus).toHaveText(PolicyStatus.APPROVED);
+
+Benefits of Enums
+- Avoids repeated hardcoded values.
+- Improves code readability.
+- Provides type safety.
+- Improves code reusability.
+- Allows centralized maintenance of constants.
+- Provides IDE autocomplete.
+
+
+
+
+
+========================================================================================================
+
+13)What is tsconfig.json?
+
+tsconfig.json is a TypeScript configuration file that defines how the TypeScript compiler should compile and type-check TypeScript code in a project.
+
+It also specifies which files and folders should be included or excluded during compilation.
+Example: tsconfig.json in a Playwright Framework
+
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "strict": true,
+        "noImplicitAny": true,
+        "strictNullChecks": true,
+        "esModuleInterop": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "noEmit": true
+    },
+    "include": [
+        "tests/**/*.ts",
+        "pages/**/*.ts",
+        "utils/**/*.ts",
+        "fixtures/**/*.ts",
+        "playwright.config.ts"
+    ],
+    "exclude": [
+        "node_modules",
+        "test-results",
+        "playwright-report"
+    ]
+}
+
+Important Compiler Options
+Compiler option	Purpose
+target	Specifies the JavaScript version to target.
+module	Specifies the module system.
+moduleResolution	Defines how TypeScript resolves imported modules.
+strict	Enables strict type-checking rules.
+noImplicitAny	Prevents implicit usage of the any type.
+strictNullChecks	Enables strict checking of null and undefined.
+esModuleInterop	Improves interoperability between CommonJS and ES modules.
+resolveJsonModule	Allows importing JSON files directly.
+skipLibCheck	Skips type checking of declaration files (.d.ts).
+noEmit	Performs type checking without generating JavaScript files.
+
+========================================================================================================
+14)Difference betweentsconfig.json vs playwright.config.ts
+
+
+tsconfig.json					playwright.config.ts
+TypeScript configuration			Playwright test configuration
+Controls type checking and compilation		Controls test execution
+Manages compiler options			Manages browser types, retries, workers, timeouts and reporters
+Used by the TypeScript compiler			Used by the Playwright test runner
+
+========================================================================================================
+15)what is strict?
+
+We use strict mode to identify coding mistakes before running our automation test cases.
+
+function display(name: string) {
+    console.log(name.toUpperCase());
+}
+
+display("Suraj"); // Valid
+display(100);     // Compile-time error
+
+
+========================================================================================================
+SECTION 2: INTERFACES, TYPES AND GENERICS
+
+1)What is an Interface in TypeScript?
+An interface is a feature of TypeScript that defines the structure of an object by specifying its properties, data types and methods.
+
+It acts as a contract that an object or class must follow.
+
+Real-time API Response Example
+Step 1: Consider the Employee API Response
+
+{
+    "id": 101,
+    "name": "Suraj",
+    "salary": 25000,
+    "isActive": true
+}
+
+Step 2: Create an Interface
+Employee.ts
+
+export interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+    isActive: boolean;
+}
+
+Here, we define the expected API response structure and the data type of each property.
+
+Step 3: Use the Interface in Playwright API Testing
+
+import { test, expect } from '@playwright/test';
+import { Employee } from '../interfaces/Employee';
+
+test('Validate Employee API', async ({ request }) => {
+
+    const response = await request.get('/employees/101');
+
+    expect(response.status()).toBe(200);
+
+    const body: Employee = await response.json();
+
+    expect(body.id).toBe(101);
+    expect(body.name).toBe("Suraj");
+    expect(body.salary).toBe(25000);
+    expect(body.isActive).toBe(true);
+});
+
+Step 4: How Does the Interface Help?
+
+const body: Employee = await response.json();
+
+console.log(body.name);    // Valid
+console.log(body.salary);  // Valid
+console.log(body.address); // Compile-time error
+
+TypeScript reports an error because address is not defined in the Employee interface.
+
+Does an Interface Validate the Actual API Response?
+
+No. An interface provides compile-time type checking, not runtime response validation.
+
+For example, if the actual API returns:
+
+{
+    "id": "101",
+    "name": "Suraj"
+}
+
+The interface alone will not detect that id is a string or that salary and isActive are missing.
+
+For runtime API schema validation, we can use libraries such as AJV or Zod, or explicit assertions.
+Benefits of Interfaces in Automation
+- Defines the expected API request and response structure.
+- Avoids unnecessary usage of any.
+- Improves type safety.
+- Provides IntelliSense and autocomplete.
+- Improves code reusability and maintainability.
+
+========================================================================================================
+2)Interface and type alias
+
+Both interface and type are used to define the structure of an object. However, a type alias can also represent primitive types, unions, intersections and tuples.
+
+1. Interface Example
+
+interface Employee {
+    id: number;
+    name: string;
+}
+
+const employee: Employee = {
+    id: 101,
+    name: "Suraj"
+};
+
+2. Type Alias Example
+
+type Employee = {
+    id: number;
+    name: string;
+};
+
+const employee: Employee = {
+    id: 101,
+    name: "Suraj"
+};
+
+Both examples work in the same way.
+
+3. Extension
+
+interface Employee {
+    name: string;
+}
+
+interface Manager extends Employee {
+    salary: number;
+}
+
+Using Type Alias:
+
+type Employee = {
+    name: string;
+};
+
+type Manager = Employee & {
+    salary: number;
+};
+
+4. Union Types
+A type alias can directly define a union type.
+
+type EmployeeId = string | number;
+
+let id: EmployeeId = 101;
+
+id = "EMP101";
+
+An interface cannot directly define this union type.
+
+5. Declaration Merging
+An interface allows multiple declarations with the same name, which TypeScript merges automatically.
+
+interface Employee {
+    name: string;
+}
+
+interface Employee {
+    salary: number;
+}
+
+const employee: Employee = {
+    name: "Suraj",
+    salary: 25000
+};
+
+However, declaring two type aliases with the same name produces a compile-time error.
+
+Interface — API Response
+
+interface EmployeeResponse {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const body: EmployeeResponse = await response.json();
+
+Type Alias — Browser Configuration
+
+type BrowserName = "chromium" | "firefox" | "webkit";
+
+let browser: BrowserName = "chromium";
+
+==========================================================================================
+3) How do you extend an interface?
+
+We can extend an interface using the extends keyword. It allows a child interface to inherit the properties and methods of a parent interface and add its own properties and methods.
+
+Example
+
+interface Employee {
+    id: number;
+    name: string;
+}
+
+interface Manager extends Employee {
+    salary: number;
+}
+
+const manager: Manager = {
+    id: 101,
+    name: "Suraj",
+    salary: 25000
+};
+
+console.log(manager);
+
+Output:
+
+{ id: 101, name: 'Suraj', salary: 25000 }
+
+Here:
+- Employee is the parent interface.
+- Manager is the child interface.
+- Manager inherits id and name from Employee.
+- Manager adds its own property salary.
+
+
+Can We Extend Multiple Interfaces?
+Yes, TypeScript allows an interface to extend multiple interfaces.
+
+interface Employee {
+    name: string;
+}
+
+interface Department {
+    department: string;
+}
+
+interface Manager extends Employee, Department {
+    salary: number;
+}
+
+const manager: Manager = {
+    name: "Suraj",
+    department: "QA",
+    salary: 25000
+};
+
+Real-time Playwright API Framework Example
+
+interface BaseResponse {
+    status: number;
+    message: string;
+}
+
+interface EmployeeResponse extends BaseResponse {
+    id: number;
+    name: string;
+}
+
+interface CustomerResponse extends BaseResponse {
+    customerId: number;
+    email: string;
+}
+
+Usage:
+
+const body: EmployeeResponse = await response.json();
+
+expect(body.status).toBe(200);
+expect(body.message).toBe("Success");
+expect(body.id).toBe(101);
+
+Here, we define common response properties in BaseResponse and reuse them across different API response interfaces, assuming the APIs include those common properties in their JSON bodies.
+Benefits
+- Avoids code duplication.
+- Improves code reusability.
+- Improves maintainability.
+- Maintains type safety.
+
+==========================================================================================
+4)What is Declaration Merging in TypeScript?
+
+Declaration merging is a feature of TypeScript that automatically combines multiple compatible declarations having the same name into a single declaration.
+
+It is commonly used with interfaces.
+Example
+
+
+interface Employee {
+    name: string;
+}
+
+interface Employee {
+    salary: number;
+}
+
+const employee: Employee = {
+    name: "Suraj",
+    salary: 25000
+};
+
+console.log(employee);
+
+Output:
+
+{ name: 'Suraj', salary: 25000 }
+
+How does it work?
+TypeScript automatically combines both interfaces into a single interface, equivalent to:
+
+interface Employee {
+    name: string;
+    salary: number;
+}
+
+==========================================================================================
+5)Can type aliases represent primitive values and functions?
+
+Yes. In TypeScript, type aliases can represent primitive types, function types, object types, union types, intersection types and tuples.
+
+1. Type alias with primitive types
+
+type Name = string;
+type Age = number;
+type Status = boolean;
+
+let employeeName: Name = "Suraj";
+let employeeAge: Age = 31;
+let employeeStatus: Status = true;
+
+2. Type alias with function types
+
+type Addition = (a: number, b: number) => number;
+
+const add: Addition = (a, b) => {
+    return a + b;
+};
+
+console.log(add(10, 20));
+
+==========================================================================================
+
+6) What are generics, and how do you use them in reusable automation utilities?
+
+Generics in TypeScript allow us to create reusable functions, classes, and interfaces that work with different data types while maintaining type safety.
+
+Instead of specifying a fixed data type, we use a type parameter such as T.
+1. Basic example
+
+function getData<T>(data: T): T {
+    return data;
+}
+
+console.log(getData<string>("Suraj"));
+console.log(getData<number>(100));
+console.log(getData<boolean>(true));
+
+Output:
+
+Suraj
+100
+true
+
+The same function works with multiple data types while maintaining type safety.
+
+2. Real-time Playwright API automation example
+Suppose we have different API responses for employees and products.
+
+
+interface Employee {
+    id: number;
+    name: string;
+}
+
+interface Product {
+    id: number;
+    price: number;
+}
+
+Reusable utility function
+ApiUtils.ts
+
+
+import { APIResponse } from '@playwright/test';
+
+export async function getResponse<T>(
+    response: APIResponse
+): Promise<T> {
+    return await response.json();
+}
+
+Employee API test
+
+const response = await request.get('/employees/1');
+
+const body = await getResponse<Employee>(response);
+
+console.log(body.id);
+console.log(body.name);
+
+Product API test
+
+const response = await request.get('/products/1');
+
+const body = await getResponse<Product>(response);
+
+console.log(body.id);
+console.log(body.price);
+
+How does it work?
+- <T> declares a generic type parameter.
+- <Employee> replaces T with the Employee type.
+- <Product> replaces T with the Product type.
+- Promise<T> represents the asynchronous return type.
+- The same utility function is reused for different API responses.
+Note: Generics provide compile-time type safety but do not validate the actual API response at runtime. Schema validation or assertions are required for that.
+
+
+**************Without Generic and with generic*********************
+
+
+1. Without Generics (using any)
+
+function getValue(value: any): any {
+    return value;
+}
+
+let result = getValue(100);
+
+console.log(result.toUpperCase());
+
+What happens?
+- We pass a number to the function.
+- TypeScript allows toUpperCase() because the return type is any.
+- We get an error at runtime.
+
+Output:
+
+TypeError: result.toUpperCase is not a function
+
+Here, type safety is not maintained.
+
+2. With Generics
+
+function getValue<T>(value: T): T {
+    return value;
+}
+
+let result = getValue<number>(100);
+
+console.log(result.toUpperCase());
+
+What happens?
+- We pass a number to the function.
+- TypeScript knows that the return type is number.
+- TypeScript detects the error at compile time.
+
+Compilation error:
+
+Property 'toUpperCase' does not exist on type 'number'.function getValue<T>(value: T): T {
+    return value;
+}
+
+let num = getValue<number>(100);
+let str = getValue<string>("Suraj");
+
+console.log(num.toFixed(2));
+console.log(str.toUpperCase());
+
+Here, type safety is maintained.
+
+****3. Correct Usage of Generics
+
+function getValue<T>(value: T): T {
+    return value;
+}
+
+let num = getValue<number>(100);
+let str = getValue<string>("Suraj");
+
+console.log(num.toFixed(2));
+console.log(str.toUpperCase());
+
+Output:
+
+100.00
+SURAJ
+
+
+
+
+
+==========================================================================================
+
+7)What are Type Guards in TypeScript?
+
+Generics in TypeScript allow us to create reusable functions, classes, and interfaces that work with different data types while maintaining type safety.
+1. typeof Type Guard:
+
+Used to check primitive types such as string, number and boolean.
+
+function getData(data: string | number) {
+
+    if (typeof data === "string") {
+        console.log(data.toUpperCase());
+    } else {
+        console.log(data.toFixed(2));
+    }
+}
+
+getData("Suraj");
+getData(100);
+
+Output:
+
+SURAJ
+100.00
+
+Explanation:
+- If data is a string, TypeScript allows string-specific methods such as toUpperCase().
+- If data is a number, TypeScript allows number-specific methods such as toFixed().
+
+This process is called type narrowing.
+
+2. instanceof Type Guard
+
+Used to check whether an object is an instance of a particular class.
+
+class Employee {
+    name = "Suraj";
+}
+
+const emp = new Employee();
+
+if (emp instanceof Employee) {
+    console.log(emp.name);
+}
+
+3. in Type Guard
+
+Used to check whether a specific property exists in an object.
+
+interface Employee {
+    name: string;
+}
+
+interface Manager {
+    salary: number;
+}
+
+function getDetails(data: Employee | Manager) {
+
+    if ("name" in data) {
+        console.log(data.name);
+    } else {
+        console.log(data.salary);
+    }
+}
+
+4. Custom Type Guard
+
+Used to define our own type-checking function using the is keyword.
+
+function isString(data: unknown): data is string {
+    return typeof data === "string";
+}
+
+let value: unknown = "Suraj";
+
+if (isString(value)) {
+    console.log(value.toUpperCase());
+}
+
+Real-time Usage in Playwright Automation
+We can use type guards when handling different error types.
+
+try {
+    await page.getByRole('button', { name: 'Login' }).click();
+} catch (error) {
+
+    if (error instanceof Error) {
+        console.log(error.message);
+    }
+
+    throw error;
+}
+
+Here, instanceof ensures that we access the message property safely
+
+Types of Type Guards
+Type Guard	Purpose
+typeof		Checks primitive types.
+instanceof	Checks class instances.
+in		Checks whether a property exists.
+Custom (is)	Defines custom type-checking logic.
+
+
+********************DIFF*******************************
+
+1. Type Guard — Checks the data type
+function
+
+function getData(data: string | number) {
+
+    if (typeof data === "string") {
+        console.log(data.toUpperCase());
+    } else {
+        console.log(data.toFixed(2));
+    }
+}
+
+getData("Suraj");
+getData(100);
+
+Output:
+
+SURAJ
+100.00
+
+Here:
+- The function accepts a string or a number.
+- We use typeof to check which data type we received.
+- Based on the data type, we perform different operations.
+Purpose: Check the data type and perform the appropriate operation
+
+2. Generics — Preserve the data type
+
+function getData<T>(data: T): T {
+    return data;
+}
+
+let result1 = getData<string>("Suraj");
+let result2 = getData<number>(100);
+let result3 = getData<boolean>(true);
+
+console.log(result1);
+console.log(result2);
+console.log(result3);
+
+Output:
+
+Suraj
+100
+true
+
+Here:
+- We don't check the data type using typeof.
+- If we pass a string, the return type is a string.
+- If we pass a number, the return type is a number.
+- We reuse the same function without losing type information.
+Purpose: Reuse the same function while maintaining type safety.
+
+****Can we use both together?
+
+Yes.
+
+function getData<T>(data: T): T {
+
+    if (typeof data === "string") {
+        console.log(data.toUpperCase());
+    }
+
+    return data;
+}
+
+getData<string>("Suraj");
+getData<number>(100);
+
+- <T> is a Generic.
+- typeof data === "string" is a Type Guard.
+
+Remember these two sentences
+Type Guard: I want to check the data type before performing an operation.
+
+Generics: I want to reuse the same function for different data types without losing type safety.
+
+==========================================================================================
+8)What is structural typing in TypeScript?
+
+Structural typing is a type system in TypeScript that determines type compatibility based on the structure of an object rather than its type name.
+
+If two types have compatible properties and data types, TypeScript considers them compatible even if they have different names.
+
+Example
+
+interface Employee {
+    name: string;
+    age: number;
+}
+
+interface Customer {
+    name: string;
+    age: number;
+}
+
+let emp: Employee = {
+    name: "Suraj",
+    age: 31
+};
+
+let cust: Customer = emp;
+
+console.log(cust);
+
+Output:
+
+{ name: 'Suraj', age: 31 }
+
+Why does TypeScript allow this?
+Although Employee and Customer are two different interfaces, both have the same structure:
+- name: string
+- age: number
+Therefore, TypeScript allows the assignment.
+
+Example with Different Structures
+
+interface Employee {
+    name: string;
+    age: number;
+}
+
+let data = {
+    name: "Suraj",
+    age: 31,
+    salary: 50000
+};
+
+let emp: Employee = data; // Valid
+
+TypeScript allows this because data contains all the required properties of the Employee interface, even though it has an additional property called salary.
+
+Real-time Usage in API Automation
+
+interface User {
+    id: number;
+    name: string;
+}
+
+const response = {
+    id: 101,
+    name: "Suraj",
+    status: "Active"
+};
+
+function validateUser(user: User) {
+    console.log(user.id);
+    console.log(user.name);
+}
+
+validateUser(response);
+
+Interview Answer (MNC Style)
+Structural typing is a feature of TypeScript that determines type compatibility based on the properties and their data types rather than the type name. In automation frameworks, it provides flexibility when working with reusable functions, test data objects and API response structures.
+
+=============================================================================================================
+
+SECTION 3: FUNCTIONS
+
+1)What are optional parameters? Can the first parameter be optional?
+
+Optional parameters are function parameters that are not mandatory to pass while calling a function. They are defined using the question mark (?) after the parameter name.
+
+If an optional parameter is not provided, its value is undefined.
+
+Example:
+
+function getEmployee(name: string, age?: number) {
+    console.log(name);
+    console.log(age);
+}
+
+getEmployee("Suraj", 31);
+getEmployee("Suraj");
+
+Example
+
+function getEmployee(name: string, age?: number) {
+    console.log(name);
+    console.log(age);
+}
+
+getEmployee("Suraj", 31);
+getEmployee("Suraj");
+
+Output:
+
+Suraj
+31
+
+Suraj
+undefined
+
+Here:
+- name is a mandatory parameter.
+- age is an optional parameter.
+Can the first parameter be optional?
+Yes, the first parameter can be optional, but a mandatory parameter cannot follow an optional parameter.
+
+Example 1: Invalid
+
+function getEmployee(name?: string, age: number) {
+    console.log(name, age);
+}
+
+Compile-time error:
+
+A required parameter cannot follow an optional parameter.
+
+Why does TypeScript have this restriction?
+
+Function arguments are assigned to parameters based on their position.
+
+Suppose you call:
+
+getEmployee(25);
+
+You intend to skip name and pass 25 to age. However, TypeScript considers 25 the first argument, which corresponds to name.
+
+Therefore, TypeScript requires optional parameters to come after required parameters.
+Solution 1: Move the optional parameter to the end
+
+Example 2: Valid
+Both parameters are optional.
+
+function getEmployee(name?: string, age?: number) {
+    console.log(name, age);
+}
+
+getEmployee();
+getEmployee("Suraj");
+getEmployee("Suraj", 31);
+getEmployee(undefined, 31);
+
+Example 3: Valid
+The mandatory parameter comes first, followed by the optional parameter.
+
+function getEmployee(age: number, name?: string) {
+    console.log(age, name);
+}
+
+getEmployee(31);
+getEmployee(31, "Suraj");
+
+Real-time Usage in Playwright Automation
+
+async function navigateToPage(page: Page, url?: string) {
+    if (url) {
+        await page.goto(url);
+    } else {
+        await page.goto("https://example.com");
+    }
+}
+
+
+=============================================================================================================
+
+2)What are Default Parameters in TypeScript?
+Default parameters are function parameters that are assigned a predefined value. If the caller does not provide an argument or passes undefined, the function uses the default value automatically.
+
+We define default parameters using the assignment operator (=).
+
+
+Example
+
+function getEmployee(name: string, age: number = 31) {
+    console.log(name, age);
+}
+
+getEmployee("Suraj");
+getEmployee("Suraj", 25);
+getEmployee("Suraj", undefined);
+
+Output:
+
+Suraj 31
+Suraj 25
+Suraj 31
+
+Here, if we do not pass the age, TypeScript uses the default value of 31.
+
+Can the first parameter be a default parameter?
+Yes, a required parameter can follow a default parameter, unlike an optional paramet
+
+function getEmployee(name: string = "Suraj", age: number) {
+    console.log(name, age);
+}
+
+getEmployee(undefined, 31);
+getEmployee("Rahul", 25);
+
+Output:
+
+Suraj 31
+Rahul 25
+
+Real-time Usage in Playwright Automation
+We can use default parameters in reusable utility methods to specify a default timeout.
+
+async function clickElement(locator: Locator, timeout: number = 5000) {
+    await locator.click({ timeout: timeout });
+}
+
+Calling the reusable method:
+
+await clickElement(loginButton);
+
+await clickElement(loginButton, 10000);
+
+- The first call uses the default timeout of 5000 milliseconds.
+- The second call overrides the default timeout with 10000 milliseconds.
+
+
+
+
+
+
+
+
+
+
+

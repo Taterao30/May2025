@@ -1,0 +1,146 @@
+1. What is package.json?
+
+package.json is a configuration file that contains project information, dependencies, scripts and version requirements.
+
+Example:
+
+{
+    "name": "playwright-framework",
+    "version": "1.0.0",
+    "scripts": {
+        "test": "playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.51.0",
+        "typescript": "^5.8.0"
+    }
+}
+
+Here, ^1.51.0 allows compatible updates such as 1.52.0 but not 2.0.0.
+
+====================================================================================================
+2. What is package-lock.json?
+
+package-lock.json is an automatically generated file that records the exact installed versions of dependencies and their transitive dependencies (dependencies of dependencies).
+
+====================================================================================================
+
+3.Difference between npm install and npm ci
+
+- npm install is used to install or update project dependencies during development.
+- npm ci is used to perform a clean installation of dependencies based on package-lock.json, mainly in CI/CD pipelines.
+
+Why do we prefer npm ci in CI/CD?
+- Maintains consistent dependency versions.
+- Prevents unexpected dependency updates.
+- Ensures clean and reliable installation.
+- Provides reproducible test execution across environments.
+
+
+====================================================================================================
+4)1. Print duplicates in a number array
+
+let arr: number[] = [10, 20, 30, 20, 40, 10];
+
+for (let i = 0; i < arr.length; i++) {
+
+    for (let j = i + 1; j < arr.length; j++) {
+
+        if (arr[i] === arr[j]) {
+
+            console.log(arr[i]);
+            break;
+        }
+    }
+}
+Output:
+10
+20
+====================================================================================================
+4.2)Print duplicates in a mixed array of numbers and characters
+
+let arr: (number | string)[] = [10, 'A', 20, 'B', 10, 'A'];
+
+for (let i = 0; i < arr.length; i++) {
+
+    for (let j = i + 1; j < arr.length; j++) {
+
+        if (arr[i] === arr[j]) {
+
+            console.log(arr[i]);
+            break;
+        }
+    }
+}
+Output:
+
+10
+A
+
+====================================================================================================
+4.3. Print each duplicate only once (recommended interview solution
+
+let arr: (number | string)[] = [10, 'A', 20, 10, 'A', 10];
+
+for (let i = 0; i < arr.length; i++) {
+
+    let alreadyChecked = false;
+
+    for (let k = 0; k < i; k++) {
+
+        if (arr[i] === arr[k]) {
+            alreadyChecked = true;
+            break;
+        }
+    }
+
+    if (alreadyChecked) {
+        continue;
+    }
+
+    for (let j = i + 1; j < arr.length; j++) {
+
+        if (arr[i] === arr[j]) {
+            console.log(arr[i]);
+            break;
+        }
+    }
+}
+
+Output:
+
+10
+A
+
+=======================================================================================
+5)Page.locator and page.$
+
+The main difference is that page.locator() returns a Locator object, whereas page.$() returns an ElementHandle. A Locator dynamically resolves the element before performing an action and supports auto-waiting, whereas an ElementHandle holds a reference to a specific DOM element. If the DOM changes, the ElementHandle may become detached. Therefore, in my Playwright automation framework, I prefer locators to improve reliability and reduce flaky tests.
+
+=======================================================================================
+6)waitFor() and  page.waitForSelector()
+
+The main difference is that locator.waitFor() is a locator-based waiting mechanism that returns Promise<void>, whereas page.waitForSelector() is a selector-based waiting mechanism that returns an ElementHandle or null. Both support the same four element states. However, in my Playwright automation framework, I prefer locator-based waits and web-first assertions to improve reliability and maintainability.
+
+
+await page.getByRole('button', { name: 'Login' })
+    .waitFor({ state: 'visible' });
+
+
+
+
+const loginButton = await page.waitForSelector(
+    '#login',
+    { state: 'visible' }
+);
+
+await loginButton?.click();
+
+3. Supported states
+Both methods support the following four states:
+State		Description
+visible		Element is visible on the page.
+hidden		Element is not visible or is absent from the DOM.
+attached	Element is present in the DOM.
+detached	Element is removed from the DOM.
+

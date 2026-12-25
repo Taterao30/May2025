@@ -1,0 +1,430 @@
+package steps;
+
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import org.testng.Assert;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import auth.TokenManager;
+import config.ConfigManager;
+import pojo.Contact;
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.After;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+
+public class ContactSteps
+{
+    private static final String CONTACTS = "/contacts";
+    private static final String CONTACT_BY_ID = "/contacts/{id}";
+
+    // Cucumber creates a new step object for every scenario.
+    private String contactId;
+    private Object requestBody;
+    private Response response;
+
+    private RequestSpecification request()
+    {
+        return RestAssured.given()
+                .baseUri(ConfigManager.get("base.url"))
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .auth().oauth2(TokenManager.getToken());
+    }
+
+    @Given("a valid contact payload")
+    public void validContactPayload()
+    {
+        Contact contact = new Contact();
+        contact.setFirstName("Suraj");
+        contact.setLastName("Practice");
+        contact.setBirthdate("1993-02-15");
+        contact.setEmail("simple" + UUID.randomUUID() + "@example.com");
+        contact.setPhone("9876543210");
+        contact.setStreet1("MG Road");
+        contact.setStreet2("Near Mall");
+        contact.setCity("Pune");
+        contact.setStateProvince("MH");
+        contact.setPostalCode("411001");
+        contact.setCountry("India");
+        requestBody = contact;
+    }
+
+    @Given("an existing contact created by this scenario")
+    public void existingContact()
+    {
+        validContactPayload();
+        sendRequest("POST", "contacts");
+        responseStatus(201);
+        Assert.assertNotNull(contactId, "Created contact ID is missing");
+        Assert.assertFalse(contactId.isBlank(), "Created contact ID is blank");
+    }
+
+    @Given("a complete contact payload with these changes")
+    public void completeContactWithChanges(DataTable table)
+    {
+        validContactPayload();
+        ObjectMapper mapper = new ObjectMapper();
+        Map<String, Object> values = mapper.convertValue(requestBody, Map.class);
+        values.putAll(table.asMap(String.class, String.class));
+        requestBody = mapper.convertValue(values, Contact.class);
+    }
+
+    @Given("the JSON request body is")
+    public void jsonBody(String json)
+    {
+        requestBody = json;
+    }
+
+    @When("I send a {word} request to {string}")
+    public void sendRequest(String method, String resource)
+    {
+        String endpoint;
+        if (resource.equals("contacts"))
+        {
+            endpoint = CONTACTS;
+        }
+        else if (resource.equals("contactById"))
+        {
+            endpoint = CONTACT_BY_ID;
+        }
+        else
+        {
+            throw new IllegalArgumentException("Unknown resource: " + resource);
+        }
+
+        RequestSpecification specification = request();
+        if (endpoint.equals(CONTACT_BY_ID))
+        {
+            if (contactId == null || contactId.isBlank())
+            {
+                throw new IllegalStateException("Create a contact before using its ID");
+            }
+            specification.pathParam("id", contactId);
+        }
+        if (requestBody != null)
+        {
+            specification.body(requestBody);
+        }
+
+        // All five HTTP methods are visible in one small switch.
+        switch (method.toUpperCase(Locale.ROOT))
+        {
+            case "GET":
+                response = specification.get(endpoint);
+                break;
+            case "POST":
+                response = specification.post(endpoint);
+                break;
+            case "PUT":
+                response = specification.put(endpoint);
+                break;
+            case "PATCH":
+                response = specification.patch(endpoint);
+                break;
+            case "DELETE":
+                response = specification.delete(endpoint);
+                break;
+            default:
+                throw new IllegalArgumentException("Unsupported HTTP method: " + method);
+        }
+
+        if (method.equalsIgnoreCase("POST") && resource.equals("contacts")
+                && response.statusCode() == 201)
+        {
+            // Capture the server-generated ID before any test assertion.
+            contactId = response.jsonPath().getString("_id");
+        }
+        if (response.statusCode() == 401)
+        {
+            TokenManager.invalidate();
+        }
+        requestBody = null;
+    }
+
+    @Then("the response status should be {int}")
+    public void responseStatus(int expectedStatus)
+    {
+        Assert.assertNotNull(response, "No response available");
+        Assert.assertEquals(response.statusCode(), expectedStatus,
+                "Unexpected HTTP status");
+    }
+
+    @Then("response field {string} should equal {string}")
+    public void responseField(String jsonPath, String expected)
+    {
+        Assert.assertNotNull(response, "No response available");
+        Assert.assertEquals(response.jsonPath().getString(jsonPath), expected,
+                "Unexpected value at " + jsonPath);
+    }
+
+    @Then("the response should contain the created contact ID")
+    public void responseId()
+    {
+        Assert.assertNotNull(contactId, "Created contact ID is missing");
+        Assert.assertFalse(contactId.isBlank(), "Created contact ID is blank");
+        Assert.assertEquals(response.jsonPath().getString("_id"), contactId);
+    }
+
+    @After
+    public void cleanup()
+    {
+        if (contactId == null || contactId.isBlank())
+        {
+            return;
+        }
+
+        Response cleanupResponse = request()
+                .pathParam("id", contactId)
+                .delete(CONTACT_BY_ID);
+        int status = cleanupResponse.statusCode();
+        Assert.assertTrue(status == 200 || status == 404,
+                "Cleanup failed. HTTP status: " + status);
+        contactId = null;
+    }
+}
+
+
+==================================================================================
+
+@contacts
+Feature: Contact API practice with a simple five class framework
+
+  @smoke @post
+  Scenario: Create a contact and verify its saved details
+    Given a valid contact payload
+    When I send a POST request to "contacts"
+    Then the response status should be 201
+    And the response should contain the created contact ID
+    And response field "firstName" should equal "Suraj"
+    When I send a GET request to "contactById"
+    Then the response status should be 200
+    And the response should contain the created contact ID
+    And response field "firstName" should equal "Suraj"
+
+  @get
+  Scenario: Retrieve a contact
+    Given an existing contact created by this scenario
+    When I send a GET request to "contactById"
+    Then the response status should be 200
+    And the response should contain the created contact ID
+    And response field "city" should equal "Pune"
+
+  @put
+  Scenario: Replace a contact using a complete POJO payload
+    Given an existing contact created by this scenario
+    And a complete contact payload with these changes
+      | firstName | Suraj Updated |
+      | city      | Mumbai        |
+    When I send a PUT request to "contactById"
+    Then the response status should be 200
+    And response field "firstName" should equal "Suraj Updated"
+    When I send a GET request to "contactById"
+    Then the response status should be 200
+    And response field "firstName" should equal "Suraj Updated"
+    And response field "city" should equal "Mumbai"
+
+  @patch
+  Scenario: Update only one field
+    Given an existing contact created by this scenario
+    And the JSON request body is
+      """
+      {
+        "firstName": "Suraj Patched"
+      }
+      """
+    When I send a PATCH request to "contactById"
+    Then the response status should be 200
+    And response field "firstName" should equal "Suraj Patched"
+    And response field "city" should equal "Pune"
+    When I send a GET request to "contactById"
+    Then the response status should be 200
+    And response field "firstName" should equal "Suraj Patched"
+    And response field "city" should equal "Pune"
+
+  @delete
+  Scenario: Delete a contact and verify it cannot be retrieved
+    Given an existing contact created by this scenario
+    When I send a DELETE request to "contactById"
+    Then the response status should be 200
+    When I send a GET request to "contactById"
+    Then the response status should be 404
+
+
+======================================================================================
+
+V2
+
+
+
+
+
+package steps;
+
+import org.testng.Assert;
+
+import auth.TokenManager;
+import config.ConfigManager;
+
+import io.cucumber.java.After;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+
+public class ContactSteps
+{
+    private static final String CONTACTS = "/contacts";
+
+    private static final String CONTACT_BY_ID = "/contacts/{id}";
+
+    private String contactId;
+
+    private Response response;
+
+    private RequestSpecification request()
+    {
+        return RestAssured.given()
+                .baseUri(ConfigManager.get("base.url"))
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .auth().oauth2(TokenManager.getToken());
+    }
+
+    private void checkContactId()
+    {
+        Assert.assertNotNull(contactId, "Created contact ID is missing");
+
+        Assert.assertFalse(contactId.isBlank(), "Contact ID is blank");
+    }
+
+    @When("I create a contact with payload")
+    public void createContact(String requestPayload)
+    {
+        response = request()
+                .body(requestPayload)
+                .post(CONTACTS);
+
+        // Capture the ID before assertions, allowing cleanup after failure.
+        if (response.statusCode() == 201)
+        {
+            contactId = response.jsonPath().getString("_id");
+        }
+    }
+
+    @When("I get the contact")
+    public void getContact()
+    {
+        checkContactId();
+
+        response = request()
+                .pathParam("id", contactId)
+                .get(CONTACT_BY_ID);
+    }
+
+    @When("I update the contact with payload")
+    public void updateContact(String requestPayload)
+    {
+        checkContactId();
+
+        response = request()
+                .pathParam("id", contactId)
+                .body(requestPayload)
+                .put(CONTACT_BY_ID);
+    }
+
+    @When("I update specific contact fields with payload")
+    public void updateSpecificContactFields(String requestPayload)
+    {
+        checkContactId();
+
+        response = request()
+                .pathParam("id", contactId)
+                .body(requestPayload)
+                .patch(CONTACT_BY_ID);
+    }
+
+    @When("I delete the contact")
+    public void deleteContact()
+    {
+        checkContactId();
+
+        response = request()
+                .pathParam("id", contactId)
+                .delete(CONTACT_BY_ID);
+
+        // Keep the ID for GET-after-delete verification.
+    }
+
+    @Then("the response status should be {int}")
+    public void responseStatus(int expectedStatus)
+    {
+        Assert.assertNotNull(response, "No response available");
+
+        Assert.assertEquals(
+                response.statusCode(),
+                expectedStatus,
+                "Unexpected HTTP status"
+        );
+    }
+
+    @Then("response field {string} should equal {string}")
+    public void responseField(String jsonPath, String expected)
+    {
+        Assert.assertNotNull(response, "No response available");
+
+        Assert.assertEquals(
+                response.jsonPath().getString(jsonPath),
+                expected,
+                "Unexpected value at: " + jsonPath
+        );
+    }
+
+    @Then("the contact ID should be generated")
+    public void contactIdShouldBeGenerated()
+    {
+        checkContactId();
+    }
+
+    @Then("the response should contain the created contact ID")
+    public void validateContactId()
+    {
+        checkContactId();
+
+        Assert.assertEquals(
+                response.jsonPath().getString("_id"),
+                contactId
+        );
+    }
+
+    @After
+    public void cleanup()
+    {
+        if (contactId == null || contactId.isBlank())
+        {
+            return;
+        }
+
+        Response cleanupResponse = request()
+                .pathParam("id", contactId)
+                .delete(CONTACT_BY_ID);
+
+        int status = cleanupResponse.statusCode();
+
+        Assert.assertTrue(
+                status == 200 || status == 404,
+                "Cleanup failed. HTTP status: " + status
+        );
+
+        contactId = null;
+    }
+}
+

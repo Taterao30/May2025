@@ -1,0 +1,27 @@
+1)Can we create the object of abstract class
+
+No, you cannot directly create an object of an abstract class. 
+You can create an object of a concrete subclass and store it in a reference of the abstract class type.
+
+e.g:
+
+
+abstract class BasePage {
+    abstract void open();
+}
+
+class LoginPage extends BasePage {
+    @Override
+    void open() {
+        System.out.println("Opening login page");
+    }
+}
+
+// Inside a method
+// BasePage page = new BasePage(); // Compile-time error
+BasePage page = new LoginPage();
+page.open(); // Opening login page
+
+
+===============================================================================================================
+2)

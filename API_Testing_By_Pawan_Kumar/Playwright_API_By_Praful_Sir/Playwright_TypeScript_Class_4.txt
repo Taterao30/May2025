@@ -1,0 +1,330 @@
+﻿API Automation
+===============================================================
+MadeEasy API with Bearer token
+
+import { test, request, type APIRequestContext } from '@playwright/test';
+import { faker } from '@faker-js/faker';
+
+let signUpRequestPayload: { firstName: string; lastName: string; email: string; password: string; role: string; mobileNumber: string };
+let token: string;
+let apiAdminContext: APIRequestContext;
+let categoryId: number | string;
+
+test("@admin sign up using admin details", async () =>{
+		
+	const signInContext = await request.newContext();
+	
+	signUpRequestPayload =
+		{
+			firstName : faker.person.firstName(),
+			lastName : faker.person.lastName(),
+			email : faker.internet.email(),
+			password : faker.internet.password(),
+			role : 'admin',
+			mobileNumber : String(faker.number.bigInt({min : 909090000, max : 9999999999}))
+		}
+
+	const response = await signInContext.post("http://localhost:9197/auth/signup", {data : signUpRequestPayload});
+	
+	const responsePayload: unknown = await response.json();
+	
+	console.log(responsePayload);
+		
+});
+
+test("@admin sign in using admin credentials", async () =>{
+	
+	const signInContext = await request.newContext();
+
+
+	const signInPayload = 
+		{
+			email : 	signUpRequestPayload.email,
+			password : signUpRequestPayload.password
+		}
+
+	const response = await signInContext.post("http://localhost:9197/auth/signin", {data : signInPayload});
+
+	const responsePayload: { token: string } = await response.json();
+		
+	token = responsePayload.token;
+
+
+});
+
+
+test("@admin add new category", async () =>{
+			
+
+	apiAdminContext = await request.newContext({extraHTTPHeaders : {Authorization : `Bearer ${token}`}});
+
+	const addCategoryPayload = 
+		{
+			categoryName : faker.commerce.department(),
+			description :  faker.commerce.productDescription()
+		}
+
+	const response = await apiAdminContext.post("http://localhost:9197/category", { data : addCategoryPayload});
+
+	const responsePayload: { id: number | string } = await response.json();
+		
+	categoryId = responsePayload.id;
+
+	console.log(responsePayload);
+	
+
+});
+
+
+test("@admin retrieve newly created category", async () =>{
+	
+	const response = await apiAdminContext.get(`http://localhost:9197/category/${categoryId}`);
+
+	const responsePayload: unknown = await response.json();
+
+	console.log(responsePayload);
+	
+});
+
+
+
+test("@admin retrieve all category", async () =>{
+
+	const response = await apiAdminContext.get("http://localhost:9197/category");
+
+	const responsePayload: unknown = await response.json();
+
+	console.log(responsePayload);
+});
+
+
+
+
+test("@admin delete newly created category", async () =>{
+	
+	const response = await apiAdminContext.delete(`http://localhost:9197/category/${categoryId}`);
+
+	console.log(response.status());
+	
+});
+
+================================================================================
+if we have 100 test cases are present and execute 10 test cases?
+
+		- we will define common tagname for 10 test cases and we use npx playwright test --grep '@tagname'
+	
+
+================================================================================
+if we have 1000 test cases are present and we have to skip only one 5 test cases?
+
+		- we will define common tagname for 5 test cases and we use npx playwright test --grep-invert '@tagname'
+		 - it will execute all test cases except these 5 test cases.
+
+================================================================================
+	import { test, request, type APIRequestContext } from '@playwright/test';
+import { faker } from '@faker-js/faker';
+
+
+let signUpRequestPayload: { firstName: string; lastName: string; email: string; password: string; role: string; mobileNumber: string };
+let token: string;
+let apiAdminContext: APIRequestContext;
+let categoryId: number | string;
+let productId: number | string;
+
+
+test("@admin Sing up API using Admin details", async ()=>{
+
+    const signUpContext = await request.newContext();
+
+    signUpRequestPayload = 
+    {
+        firstName: faker.person.firstName(),
+        lastName : faker.person.lastName(),
+        email: faker.internet.email(),
+        password: faker.internet.password(),
+        role: "ADMIN",
+        mobileNumber: String(faker.number.bigInt({min : 909090000, max : 9090909999}))
+    };
+
+    const response = await signUpContext.post("http://localhost:9197/auth/signup", {data : signUpRequestPayload });
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+});
+
+
+test("@admin Sign In API using admin credentials", async () =>{
+
+    const signInContext = await request.newContext();
+
+    const signInRequestPayload = 
+    {
+        email : signUpRequestPayload.email,
+        password : signUpRequestPayload.password
+    }
+
+    const response = await signInContext.post("http://localhost:9197/auth/signin", {data : signInRequestPayload});
+
+    const responsePayload: { token: string } = await response.json();
+
+    console.log(responsePayload);
+
+    token = responsePayload.token;
+
+});
+
+
+test("@admin add new category API", async () =>{
+
+    const bearerAuthentication = 
+    {
+        Authorization : `Bearer ${token}`
+    }
+
+    apiAdminContext = await request.newContext({extraHTTPHeaders : bearerAuthentication });
+
+    const requestPayload = 
+    {
+        categoryName : faker.commerce.department(),
+        description : faker.commerce.productDescription()
+    }
+
+    const response = await apiAdminContext.post("http://localhost:9197/category", {data : requestPayload});
+
+    const responsePayload: { id: number | string } = await response.json();
+
+    categoryId = responsePayload.id;
+
+    console.log(responsePayload);
+
+});
+
+test("@admin retrieve created new category API", async ()=>{
+
+    const response = await apiAdminContext.get(`http://localhost:9197/category/${categoryId}`);
+    
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+});
+
+// Run this deletion after the product examples if using the same category.
+test.skip("@admin @delete category API", async () =>{
+
+    const response = await apiAdminContext.delete(`http://localhost:9197/category/${categoryId}`);
+
+    const status = response.status();
+
+    if(status === 204)
+    {
+        console.log("Category Deleted Successfully");
+    }
+
+
+});
+
+
+test.skip("@admin @allCategory retrieve All categories API", async ()=>{
+
+    const response = await apiAdminContext.get(`http://localhost:9197/category`);
+    
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+});
+
+test("@admin add new products API", async ()=>{
+
+    const requestPayload = 
+    {  
+        "name": faker.commerce.productName(),
+        "price": faker.number.int({min: 10000, max : 50000}),
+        "description": faker.commerce.productDescription(),
+        "stock": faker.number.int({min : 1, max : 10}),
+        "categoryId": categoryId,
+        "expDate": faker.date.future()
+    }
+
+    const response = await apiAdminContext.post("http://localhost:9197/products", 
+        {
+        data : requestPayload, 
+        headers : {
+        Authorization : `Bearer ${token}`
+        }
+    });
+
+    const responsePayload: { id: number | string } = await response.json();
+    productId = responsePayload.id;
+
+    console.log(responsePayload);
+    
+});
+
+
+test("@admin get created new product using Product Id", async ()=>{
+
+    const response = await apiAdminContext.get(`http://localhost:9197/products/${productId}`);
+    const responsePayload: unknown = await response.json();
+    console.log(responsePayload);
+
+});
+
+
+test("@admin update product details using API", async () =>{
+
+    const requestPayload = 
+    {
+        name: faker.commerce.productName(),
+        price: faker.number.int({min : 1000, max : 9999}),
+        description: faker.commerce.productDescription(),
+        stock: faker.number.int({min : 1, max : 10}),
+        expDate: faker.date.future()
+    }
+
+    const response = await apiAdminContext.put(`http://localhost:9197/products/${productId}`, {data : requestPayload});
+
+    const responsePayload: unknown = await response.json();
+
+    console.log(responsePayload);
+
+});
+
+
+test("@admin @delete product using product id", async ()=>{
+
+
+    const response = await apiAdminContext.delete(`http://localhost:9197/products/${productId}`);
+
+    const status = response.status();
+
+    if(status === 204)
+    {
+        console.log("Product Deleted Successfully..");
+    }
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

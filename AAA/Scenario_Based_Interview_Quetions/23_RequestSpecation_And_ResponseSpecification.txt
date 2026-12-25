@@ -1,0 +1,93 @@
+package utils;
+
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.http.ContentType;
+import io.restassured.specification.RequestSpecification;
+import io.restassured.specification.ResponseSpecification;
+
+public final class RequestSpecUtils {
+
+    private RequestSpecUtils() {
+    }
+
+    public static RequestSpecification authenticatedRequest() {
+        String token = System.getenv("API_TOKEN");
+
+        if (token == null || token.isBlank()) {
+            throw new IllegalStateException("Set the API_TOKEN environment variable");
+        }
+
+        return new RequestSpecBuilder()
+                .setBaseUri("https://api.example.com")
+                .addHeader("Authorization", "Bearer " + token)
+                .build();
+    }
+
+    public static ResponseSpecification status(int expectedStatus) {
+        return new ResponseSpecBuilder()
+                .expectStatusCode(expectedStatus)
+                .build();
+    }
+
+    public static ResponseSpecification jsonStatus(int expectedStatus) {
+        return new ResponseSpecBuilder()
+                .expectStatusCode(expectedStatus)
+                .expectContentType(ContentType.JSON)
+                .build();
+    }
+}
+
+===========================================================================
+
+src/test/java/tests/EmployeeApiTest.java
+
+package tests;
+
+import io.restassured.http.ContentType;
+import org.testng.annotations.Test;
+import utils.RequestSpecUtils;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.notNullValue;
+
+public class EmployeeApiTest {
+
+    @Test
+    public void getEmployee() {
+        given()
+                .spec(RequestSpecUtils.authenticatedRequest())
+                .pathParam("employeeId", 101)
+        .when()
+                .get("/employees/{employeeId}")
+        .then()
+                .spec(RequestSpecUtils.jsonStatus(200))
+                .body("id", equalTo(101));
+    }
+
+    @Test
+    public void createEmployee() {
+        String requestBody = """
+                {
+                  "firstName": "Amit",
+                  "lastName": "Sharma"
+                }
+                """;
+
+        Integer employeeId = given()
+                .spec(RequestSpecUtils.authenticatedRequest())
+                .contentType(ContentType.JSON)
+                .body(requestBody)
+        .when()
+                .post("/employees")
+        .then()
+                .spec(RequestSpecUtils.jsonStatus(201))
+                .body("id", notNullValue())
+                .extract()
+                .path("id");
+
+        System.out.println("Created employee ID = " + employeeId);
+    }
+}
+

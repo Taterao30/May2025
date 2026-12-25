@@ -1,0 +1,41 @@
+SELENIUM JAVA - 3 WAYS TO ENTER TEXT IN A TEXT BOX
+=================================================
+
+Common setup
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.testng.Assert;
+
+// In your test, open the page and locate the input.
+WebElement emailBox = driver.findElement(By.id("email"));
+String expectedText = "suraj@example.com";
+
+Run each example independently.
+
+1. WebElement.sendKeys()
+
+emailBox.clear();
+emailBox.sendKeys(expectedText);
+
+Use this for standard text entry. clear() removes the existing text.
+
+2. Actions.sendKeys()
+
+emailBox.clear();
+new Actions(driver)
+        .click(emailBox)
+        .sendKeys(expectedText)
+        .perform();
+
+Use this to combine focus and typing in one action sequence.
+perform() executes the sequence.
+
+3. JavascriptExecutor and the value property
+
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("arguments[0].value = 'suraj@example.com';", emailBox);
+
+

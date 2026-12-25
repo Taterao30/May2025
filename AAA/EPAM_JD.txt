@@ -1,0 +1,107 @@
+Mode: [Hybrid ]
+Employment Type: Full-time
+ 
+
+Interview concepts.
+
+JS 
+
+Automation In JS 
+
+Hooks 
+
+Fixtures 
+
+Dynamic locator handling 
+
+CICD Integration 
+
+Test data handing 
+
+BDD and TDD 
+
+Cross browser & Parallel testing modes 
+
+Handling switching tabs 
+
+Page object Model 
+
+Locator Handling 
+
+ 
+
+OOPS
+
+Classes & Objects 
+
+inheritance 
+
+Polymorphism 
+
+Function overloading 
+
+Exports & Imports 
+
+ 
+
+JS 
+
+Datatypes 
+
+operators
+
+Loops & conditions
+
+Asynchronous programming 
+
+ES6 features 
+
+Coding problem solving 
+
+ 
+
+Build Tools 
+
+Npm, npx, NodeJS
+
+Package & dependencies
+
+Event loops
+
+Node modules & Artifactory
+
+npm commands 
+
+ 
+
+Version control system 
+
+Git basic and advanced commands   
+
+Tracked and Untracked files 
+
+Gitignore 
+
+ 
+
+CICD 
+
+Different types of Pipeline
+
+Pipelines & Stages
+
+Environment variables handling 
+
+Cron handling 
+
+Build failure handling 
+
+ 
+
+BDD
+
+Scenario & Scenario Outline 
+
+Feature & Step Definitions 
+
+Regex handling 

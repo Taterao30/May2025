@@ -1,0 +1,54 @@
+1. Basic array programs
+No.	Program	Input	Expected output
+1	Find minimum number	[5,10,30,50]	5
+2	Find maximum number	[5,10,30,50]	50
+3	Find second smallest number	[5,10,30,50]	10
+4	Find second largest number	[5,10,30,50]	30
+5	Find sum of elements	[10,20,30]	60
+6	Reverse an array	[10,20,30]	[30,20,10]
+7	Print even and odd numbers	[1,2,3,4]	Even: 2,4, Odd: 1,3
+8	Sort in ascending order without built-in methods	[30,10,20]	[10,20,30]
+9	Sort in descending order without built-in methods	[30,10,20]	[30,20,10]
+10	Find average of elements	[10,20,30]	20
+
+
+
+2. Frequently asked logical programs
+No.	Program	Input	Expected output
+11	Find duplicate elements	[1,2,2,3,3]	[2,3]
+12	Remove duplicate elements	[1,2,2,3,3]	[1,2,3]
+13	Find non-repeated elements	[1,2,2,3]	[1,3]
+14	Find frequency of each element	[1,2,2,3]	1=1, 2=2, 3=1
+15	Find missing number	[1,2,4,5]	3
+16	Move all zeros to the end	[0,1,0,3,2]	[1,3,2,0,0]
+17	Find common elements in two arrays	[1,2,3], [2,3,4]	[2,3]
+18	Merge two arrays	[1,2], [3,4]	[1,2,3,4]
+19	Find pairs with a given sum of 10	[2,8,3,7]	(2,8), (3,7)
+20	Check whether two arrays are equal	[1,2,3], [1,2,3]	true
+
+3. Intermediate array programs
+No.	Program	Input	Expected output
+21	Find third largest distinct number	[10,50,30,40]	30
+22	Find first repeated element	[5,2,3,5,2]	5
+23	Find first non-repeated element	[5,2,5,3]	2
+24	Rotate an array right by one position	[1,2,3,4]	[4,1,2,3]
+25	Separate positive and negative numbers	[-1,2,-3,4]	Positive: [2,4], Negative: [-1,-3]
+
+
+====================================================================================================================
+
+1	Reverse a string	"""Hello"""	"""olleH"""
+2	Check palindrome	"""madam"""	true
+3	Find duplicate characters	"""programming"""	r, g, m
+4	Remove duplicate characters	"""programming"""	"""progamin"""
+5	Count character occurrences	"""apple"""	a=1, p=2, l=1, e=1
+6	Find first non-repeated character	"""swiss"""	w
+7	Find first repeated character	"""swiss"""	s
+8	Check whether two strings are anagrams	"""listen"", ""silent"""	true
+9	Reverse each word in a string	"""Hello World"""	"""olleH dlroW"""
+10	Reverse the order of words	"""I love Java"""	"""Java love I"""
+11	Count vowels and consonants	"""Hello"""	Vowels=2, Consonants=3
+12	Count words in a string	"""I love Java"""	3
+13	Find duplicate words	"""Java is Java"""	Java
+14	Separate alphabets and numbers	"""abc123def456"""	abcdef, 123456
+15	Find the longest word	"""I love automation"""	"""automation"""

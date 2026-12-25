@@ -1,0 +1,13 @@
+Microservices are small, independently deployable services that work together to run an application. Each service handles a specific business function and can communicate with other services through APIs or messages.
+Example from an insurance application
+Microservice	What it does
+Customer Service	Manages customer details
+Quote Service	Calculates the premium based on vehicle details and selected coverage
+Policy Service	Issues, renews, and cancels policies
+Payment Service	Processes premium payments
+Claims Service	Registers and tracks claims
+
+
+Suppose a customer buys motor insurance. The Quote Service calculates the premium, the Payment Service confirms the payment, and the Policy Service issues the policy.
+
+How I would test it as a QA: “I test each service’s API separately, then test the complete flow across services. For example, if a premium payment fails, I verify that the system does not issue an active policy.”

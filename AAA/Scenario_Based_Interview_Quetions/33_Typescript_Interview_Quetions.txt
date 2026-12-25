@@ -1,0 +1,23 @@
+Most important topics for your 7-year Senior SDET interview
+Considering your Playwright, TypeScript, UI and API automation experience, I recommend prioritizing these topics first.
+Topic	Priority
+Interface vs Type	Very High
+Any vs Unknown vs Never	Very High
+Async/Await	Very High
+Promises and Promise.all()	Very High
+OOP concepts in automation frameworks	Very High
+Generics	Very High
+TypeScript API response modelling	Very High
+Coding programs	Very High
+Union and intersection types	High
+Optional and default parameters	High
+Type guards	High
+Utility types	High
+Event loop	High
+Arrow functions	High
+tsconfig.json and strict mode	High
+Optional chaining	High
+Array methods	High
+Total: 75 questions.
+
+I have intentionally focused on TypeScript and its application in QA automation, rather than general Playwright locator, dropdown, calendar, browser and testing questions.

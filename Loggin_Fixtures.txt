@@ -1,0 +1,36 @@
+import { test as base, expect, type Page } from '@playwright/test';
+
+// Define the custom fixture type
+type MyFixtures = {
+  loggedInPage: Page;
+};
+
+// Create the custom fixture
+const test = base.extend<MyFixtures>({
+  loggedInPage: async ({ page }, use) => {
+    // 1. Open the login page
+    await page.goto(
+      'https://opensource-demo.orangehrmlive.com/web/index.php/auth/login'
+    );
+
+    // 2. Enter credentials and click Login
+    await page.getByRole('textbox', { name: 'Username' }).fill('Admin');
+    await page.getByRole('textbox', { name: 'Password' }).fill('admin123');
+    await page.getByRole('button', { name: 'Login' }).click();
+
+    // 3. Confirm login is successful
+    await expect(page).toHaveURL(/dashboard/);
+
+    // 4. Provide the logged-in page to the test
+    await use(page);
+
+    // Playwright automatically closes its page after the test
+  },
+});
+
+// Test using the custom fixture
+test('Check dashboard', async ({ loggedInPage }) => {
+  await expect(
+    loggedInPage.getByRole('heading', { name: 'Dashboard' })
+  ).toBeVisible();
+});

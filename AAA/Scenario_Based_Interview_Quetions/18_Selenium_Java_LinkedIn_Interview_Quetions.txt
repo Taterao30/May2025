@@ -1,0 +1,122 @@
+1)How do you store data in a .properties file? 
+2) What is Page Factory in Selenium? 
+3)How can you skip a test case in Cucumber? 
+4)How do you rerun failed test cases in TestNG? 
+5) How do you group and run test cases in TestNG? 
+6) Explain the hierarchy of exceptions in Java.
+7) Have you created a framework from scratch ? What are challenges you have faced while working with framework ?
+8) Difference between StringBuffer and StringBuilder
+9) Program to remove duplicate elements from an arraylist.
+10) How would you handle authentication popup using selenium ?
+11)Difference between RequestSpecification , ResponseSpecification in REST Assured write code & explain it
+12)Difference between 500 vs 503 API Status code
+13)Given a string , remove all the duplicate elements from a string
+14)Write code to fetch the username, password from properties file
+15)What is use of GroupBy in SQL. 
+16)How many string objects will be created : String s1 = new String("JAVA");
+17)Difference between final ,finally and finalize in Java 
+18)Use of protected access modifier ?
+19)How would you achieve thread safety in your framework. When running tests in parallel.
+20)Write Java code to reverse a string while preserving the whitespace
+21) Given an SQL table, find the second-largest salary of an employee.
+22)What is the difference between an exception and an error?
+23)What is the difference between checked and unchecked exceptions?
+24) If an XPath selects two elements on a webpage, does findElement throw an exception?
+25) Explain the challenges you faced in your project.
+26) How would you pick test cases for regression testing?
+27)In your framework, if you have 100 pages, do you create 100 Page Objects?
+28)What is an “Element click intercepted” exception, and how do you fix it?
+29) How do you take screenshots for failed test cases only in TestNG?
+30)What is the git fetch command?
+31) In Postman, how do you delete a variable after test execution is finished?
+32)Why do you prefer using Cucumber BDD in your project?
+33)Explain dynamic binding and static binding.
+34) What is the difference between Comparable and Comparator?
+35) How would you conclude that a login page is user-friendly?
+36)What are 5 points you consider when writing a good test case?
+37)Suppose a developer is not fixing a bug; how would you approach the situation?
+38) Can you automate captchas?
+39)In what cases would you require fluent waits?
+40)In Selenium, how would you open a new tab?
+41)In Jenkins, what is the purpose of a CRON expression?
+42)How have you handled null pointer exception 
+43) What is compile time and run time polymorphism? How have you implemented them?
+44) Can you create an object of an interface?
+45) Can you call a method from an interface that you have not implemented in any class?
+46) Can you overload and override static methods 
+47)How do you define singleton class? What is it's use
+48)How do you scroll to an element?
+49)How to take screenshot of a web element?
+50) How do you switch to frame? How to detect frames
+51)How to get all the available values in select drop-down?
+52)What are the options available in cucumber options 
+53)How can I run a scenario multiple times
+54)How can I run certain activities for all scenarios multiple times
+55)How have you handled synchronisation 
+56)How do you execute your test cases in your framework
+57) How to re execute failed tests
+58) What is the use of test runner in cucumber 
+59)How do you perform cross browser testing 
+60)How do you resolve conflicts in Git
+61)Given an array {1,3,3,4,5,6,6,7,8,9,9} when user enters a search element, the program should display the index number where the element is found. If the element is repeated it should display all those indices. If it is not present in the given array program should display "element not found"
+62)What authentication methods have you used in API testing?
+63)How do you compare API response data with database data?
+64)How do you handle 50+ APIs efficiently in Postman?
+65) How do you manage different environments like QA, UAT, and Production in Postman?
+66) How do you avoid hardcoding values in API requests?
+67)Can you explain API chaining with an example?---VVIMP
+68)How would you perform a sequence like GET -> POST -> PUT in automation?
+69)Where do you store environment-specific values in your framework?
+70) How do you pass dynamic parameters during runtime?
+71) If a change happens only in the Account Details module, how do you decide what to test?
+72)How do you run only smoke or regression tests?
+73)Do you configure execution at class level or XML level?
+74)How do you separate UI and API tests in the same framework?
+75) Write a program to reverse a string without using built-in functions. Handle irregular spaces while reversing a string   Example input: "B a n g a l o r e".-----------VVVIMP
+76)A test passes locally but fails in Jenkins. How would you debug it?
+77)Your automation script fails because the UI changed. What would you do?
+78)The login page takes longer than expected to load. How would you handle it?
+79)One test case passes individually but fails in suite execution. Why?----VIMP
+80)How do you handle unstable test environments?
+81) Selenium 4 New Features explain
+82)Difference between page object vs Page factory 
+83)Meaning of : : in java streams ? 
+84)Where have you used java streams in your framework ?
+85) How you will handle elements which are inside shadow dom
+86) How to throw custom exception in java.
+87)Fail Safe and Fail Fast iterators in Java? Tell difference
+88) When to use ConcurrentHashMap?
+89)What is ObjectMapper in REST ASSURED?
+90) Meaning of 405 status code in Postman , what does it means and how to resolve it?
+91)How to execute only regression-related tests in testNg
+92)How to read data from Examples table section in cucumber without Scenario Outline. Answer is : DataTable
+93) How to perform parallel execution in Cucumber framework 
+94) Conditional hooks vs directional hooks in Cucumber
+95)CI/CD Jenkins process – how to run Selenium tests
+96)What is the CI/CD
+97) Custom reporting (Extent Report and Allure) - write code
+98) Why use logging (Log4j2) in Selenium framework
+99) Different log levels in Log4j2
+100) Root cause of flakiness in Selenium scripts - how to fix, how many ways.
+101)Explain Root Cause Analysis techniques ?
+102) Explain Root Cause Analysis techniques ?
+103)Tell me use of git cherry-pick command
+104) Tell me Branching strategy in Git
+105) Estimation techniques in Agile
+106)Explain Test Plan document 
+107)Difference between Test Plan and Test Strategy
+108) Prepare any manual test cases & explain test design techniques
+109) How to Calculate defect leakage 
+110) Explain Defect leakage meaning
+111)DDL vs DML explain
+112)) Given a array of cars , capitalize all car name having length > 3 , using java 8 concepts (streams) , write code
+
+
+
+
+
+
+
+
+
+

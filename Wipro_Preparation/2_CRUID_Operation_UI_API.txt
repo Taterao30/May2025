@@ -1,0 +1,104 @@
+
+const { test, expect } = require('@playwright/test');
+
+test('Create employee through UI, verify through API and delete', async ({ page, request }) => {
+
+    const baseURL = 'https://your-orangehrm-url';
+
+    const username = 'Admin';
+    const password = 'admin123';
+
+    const employeeId = 'EMP9001';
+    let empNumber;
+
+    // STEP 1: Login through UI
+    await page.goto(baseURL);
+
+    await page.getByPlaceholder('Username').fill(username);
+    await page.getByPlaceholder('Password').fill(password);
+
+    await page.getByRole('button', { name: 'Login' }).click();
+
+    await expect(page).toHaveURL(/dashboard/);
+
+    // STEP 2: Navigate to PIM
+    await page.getByRole('link', { name: 'PIM' }).click();
+
+    // STEP 3: Add employee through UI
+    await page.getByRole('button', { name: 'Add' }).click();
+
+    await page.getByPlaceholder('First Name').fill('Taterao');
+    await page.getByPlaceholder('Middle Name').fill('Ram');
+    await page.getByPlaceholder('Last Name').fill('Gaikwad');
+
+    await page.locator(
+        'input.oxd-input'
+    ).nth(4).fill(employeeId);
+
+    await page.getByRole('button', { name: 'Save' }).click();
+
+    // Verify employee creation
+    await expect(page.getByText('Personal Details')).toBeVisible();
+
+    console.log('Employee created through UI');
+
+    // STEP 4: Get employee details through API
+    // Replace with the valid API endpoint and authentication
+    // supported by your OrangeHRM environment.
+
+    const getResponse = await request.get(
+        `${baseURL}/api/v2/pim/employees?limit=50`,
+        {
+            headers: {
+                'Authorization': 'Bearer YOUR_ACCESS_TOKEN'
+            }
+        }
+    );
+
+    expect(getResponse.ok()).toBeTruthy();
+
+    const responseData = await getResponse.json();
+
+    const employee = responseData.data.find(
+        emp => emp.employeeId === employeeId
+    );
+
+    expect(employee).toBeTruthy();
+
+    empNumber = employee.empNumber;
+
+    console.log('Employee verified through API:', empNumber);
+
+    // STEP 5: Delete employee through API
+    const deleteResponse = await request.delete(
+        `${baseURL}/api/v2/pim/employees`,
+        {
+            headers: {
+                'Authorization': 'Bearer YOUR_ACCESS_TOKEN',
+                'Content-Type': 'application/json'
+            },
+            data: {
+                ids: [String(empNumber)]
+            }
+        }
+    );
+
+    expect(deleteResponse.ok()).toBeTruthy();
+
+    console.log('Employee deleted successfully');
+
+    // STEP 6: Verify employee deletion through API
+    const verifyDeleteResponse = await request.get(
+        `${baseURL}/api/v2/pim/employees/${empNumber}`,
+        {
+            headers: {
+                'Authorization': 'Bearer YOUR_ACCESS_TOKEN'
+            }
+        }
+    );
+
+    expect(verifyDeleteResponse.status()).toBe(404);
+
+    console.log('Employee deletion verified');
+
+});

@@ -1,0 +1,24 @@
+# 1. Configure username and email
+git config --global user.name "Taterao Gaikwad"
+git config --global user.email "your-email@gmail.com"
+
+# 2. Initialize Git
+git init
+
+# 3. Check status
+git status
+
+# 4. Add files to staging
+git add .
+
+# 5. Create first commit
+git commit -m "Initial commit"
+
+# 6. Connect to GitHub
+git remote add origin https://github.com/your-username/Playwright-Automation.git
+
+# 7. Rename branch
+git branch -M main
+
+# 8. Push code to GitHub
+git push -u origin main

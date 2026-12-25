@@ -1,0 +1,83 @@
+﻿8 COMMON API TESTING CHALLENGES AND HOW TO FIX THEM
+==================================================
+
+Let's use a booking API as an example. It lets a customer create a booking, view it, and cancel it.
+
+1. INCOMPLETE API DOCUMENTATION
+-------------------------------
+
+Why it happens — The API changes, but the documentation misses details such as mandatory fields, valid values, or expected error responses.
+
+Example — POST /bookings accepts checkIn and checkOut, but the documentation never says whether both dates can be the same.
+
+How to fix it — Confirm the business rule with the developer or product owner. Update the OpenAPI/Swagger documentation with the rule and example responses. Then automate tests for valid dates, missing dates, and invalid date combinations.
+
+2. TEST DATA HANDLING
+---------------------
+
+Why it happens — Multiple tests use the same records, tests depend on execution order, or old data remains in the test environment.
+
+Example — Two tests use booking ID 101. One cancels the booking while the other is checking that it is active. The second test fails intermittently during parallel execution.
+
+How to fix it — Create a separate booking for each scenario, capture its ID from the create response, and use that ID throughout the scenario. Clean up the data afterward if the environment allows it. In Cucumber, you can use an @After hook for cleanup.
+
+3. AUTHENTICATION AND AUTHORIZATION
+-----------------------------------
+
+Why it happens — A token may be missing or expired, or the user may have a valid token with insufficient permissions. Authentication verifies who is calling. Authorization checks what that caller is allowed to do.
+
+Example — A customer sends a request to cancel someone else's booking. The token is valid, but the customer should not have permission to cancel that booking.
+
+How to fix it — Test with a valid token, a missing or expired token, and a valid token with the wrong role or ownership. A missing or invalid token typically returns 401. Insufficient permission typically returns 403, though some APIs use 404 to avoid revealing that a resource exists. Follow the API contract. For long automation runs, renew test tokens before they expire and inject credentials through CI secrets.
+
+4. ERROR HANDLING
+-----------------
+
+Why it happens — Input validation may be incomplete, or the API may handle similar errors inconsistently across endpoints.
+
+Example — Sending a booking request without checkIn returns 500 Internal Server Error. The contract expects a 400 Bad Request and an error code that identifies the missing field.
+
+How to fix it — Test missing fields, wrong data types, invalid values, and malformed requests. Assert the HTTP status, application error code, and relevant response fields. For failed create or update requests, also verify that the API did not create or modify the record.
+
+5. API PERFORMANCE
+------------------
+
+Why it happens — Slow database queries, large responses, or slow downstream services may only become visible under load.
+
+Example — GET /bookings responds in 200 ms when you run it once in Postman, but takes several seconds when many users call it at the same time.
+
+How to fix it — Agree on a performance target, such as 95% of requests complete within 500 ms under the agreed load. Use JMeter or k6 to simulate that load and measure response times and error rates. Use application traces and database metrics to locate the bottleneck. Rerun the same load test after the fix.
+
+6. API INTEGRATION
+------------------
+
+Why it happens — An API depends on other services that can time out, become unavailable, or return an unexpected response.
+
+Example — The booking API calls a payment service. The payment request times out, leaving the API unsure whether the customer was charged.
+
+How to fix it — Use WireMock to simulate success, rejection, timeouts, and 503 responses. Verify the expected booking state and error response for each case. If payment retries are supported, verify that replaying the same operation does not create a duplicate charge. Also run end-to-end tests against the payment provider's test environment for the main integration flows.
+
+7. VERSIONING AND BACKWARD OR FORWARD COMPATIBILITY
+--------------------------------------------------
+
+Why it happens — The API and its clients are released independently. A renamed field, changed data type, or new mandatory field can break an existing integration.
+
+Backward compatibility — An old client can still use the newer API. For example, an older mobile app can still read bookingId after the API adds an optional currency field.
+
+Forward compatibility — A newer client can work with an older API for the supported flows. For example, a newer app can still display a booking when the older API response omits the optional currency field.
+
+How to fix it — Run contract tests for supported client and API versions. Keep existing fields and types stable within a version, test how clients handle missing optional fields, and introduce a new API version for breaking changes when required.
+
+8. RATE LIMITS
+--------------
+
+Why it happens — The API restricts how many requests a client can make within a time window. Parallel CI tests can reach the limit when they share the same API key or account.
+
+Example — The API permits 100 requests per minute. According to its contract, the 101st request within that window returns 429 Too Many Requests.
+
+How to fix it — In the regular suite, control request frequency and parallelism so shared tests stay within the limit. In a dedicated rate-limit test, deliberately exceed the limit, verify 429, validate Retry-After if the API provides it, and confirm that requests succeed again after the allowed wait period.
+
+INTERVIEW ANSWER YOU CAN ADAPT
+------------------------------
+
+"One challenge was test data dependency during parallel execution. Two scenarios were using the same record, and one scenario updated it while another was validating it. I fixed this by creating a separate record for each scenario, capturing the ID from the create response, and cleaning up the record after the test. That made the tests independent and more reliable in Jenkins."

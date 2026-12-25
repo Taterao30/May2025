@@ -1,0 +1,42 @@
+1)Data types in the typescript:
+
+Primitive types	number, string, boolean, null, undefined, bigint, symbol
+Special types	any, unknown, void, never
+
+
+2)Truthy and falsy mean: how JavaScript treats a value inside an if condition.
+
+Truthy → JavaScript treats it as true, so the if block runs.
+Falsy → JavaScript treats it as false, so the else block runs.
+
+example:
+
+let username = "Suraj";
+
+if (username) {
+  console.log("Username is available");
+} else {
+  console.log("Username is missing");
+}
+
+// Output: Username is available
+--------------------------------
+"Suraj" is a non-empty string, so it is truthy.
+
+let username = "";
+
+if (username) {
+  console.log("Username is available");
+} else {
+  console.log("Username is missing");
+}
+
+// Output: Username is missing
+
+==============================================================================
+
+
+
+
+
+

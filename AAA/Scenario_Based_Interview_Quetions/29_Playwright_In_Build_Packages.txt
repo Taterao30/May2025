@@ -1,0 +1,52 @@
+your-playwright-project/
+├── node_modules/
+├── package.json
+├── package-lock.json
+├── playwright.config.ts
+└── tests/
+
+
+=============================================================================
+1)What is the node modul ?
+
+node_modules is the folder where npm installs the packages required by my project. In my Playwright framework, it contains packages such as @playwright/test, dotenv, and Allure, plus their dependencies. I do not commit this folder to Git. In GitHub Actions, npm ci recreates it from package.json and package-lock.json before running the tests
+
+=============================================================================
+
+2)What is the package.json in the interview
+
+package.json is the configuration file for my Node.js project. In my Playwright framework, it lists the packages we need, such as @playwright/test and dotenv, and defines commands in the scripts section. We commit it to Git so another developer or the GitHub Actions runner knows what to install.
+
+=============================================================================
+3)What is the package-lock.json
+
+package-lock.json records the exact versions of the npm packages installed in my Playwright project, including their dependencies. We commit it to Git. In GitHub Actions, npm ci reads this file and installs those versions into node_modules, making CI runs more consistent
+
+=============================================================================
+4)playwright.config.ts
+
+playwright.config.ts is the central configuration file for my Playwright test framework. I use it to define the test folder, browser projects, base URL, timeouts, retries, parallel execution, and reporters. Playwright reads it when I run npx playwright test, so these settings apply consistently to the test run.
+
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  retries: process.env.CI ? 1 : 0,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: {
+    baseURL: process.env.BASE_URL,
+    trace: 'on-first-retry',
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+  ],
+});
+=============================================================================
+
+Git ignore part:
+
+node_modules/
+playwright-report/
+test-results/
+config/.env.*
+!config/.env.example

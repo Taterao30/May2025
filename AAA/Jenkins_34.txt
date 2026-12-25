@@ -1,0 +1,24 @@
+1. What is Jenkins, and how does it support CI/CD in your test automation framework?
+2. What stages would you include in an end-to-end Jenkins pipeline for test automation?
+3. What is the difference between a Jenkins Freestyle job and a Pipeline job?
+4. What is the difference between Declarative and Scripted pipelines, and when would you use each?
+5. What is a Jenkinsfile, and why should you store it in Git?
+6. What is the difference between a Jenkins agent and an executor?
+7. How do you connect Jenkins to a GitHub repository and trigger a build after a push? When would you use a webhook or Poll SCM?
+8. How do you schedule a nightly Jenkins run using cron?
+9. How do you use Jenkins build parameters to select the environment and browser, and pass those values to a TestNG suite or Cucumber runner?
+10. How do you securely provide test credentials to a Jenkins pipeline?
+11. How do you configure Jenkins to run a Playwright TypeScript suite?
+12. How do you configure Jenkins to run a Selenium Java and TestNG suite using Maven?
+13. How do you use a Jenkins matrix to run tests across multiple browsers in parallel?
+14. How do you trigger a downstream regression job only when smoke tests pass?
+15. How do you enable Playwright retries only in Jenkins or rerun only the failed TestNG tests?
+16. How do you retry a single stage in a Declarative Jenkins pipeline?
+17. How do you configure Jenkins to trigger visual regression tests automatically?
+18. How do you publish HTML or Allure reports and archive test artifacts in Jenkins?
+19. How do you send an email or Slack notification when a Jenkins build fails?
+20. How do you identify which Jenkins stage failed and handle a build failure caused by automated tests?
+21. Your tests pass locally but fail or time out in headless mode on a Jenkins Linux or Docker agent. What would you check first?
+22. How do you tell whether a Jenkins UI test failure was caused by a flaky test, a broken locator, a slow network, or an unavailable test environment?
+23. How do you reduce recurring flaky test failures in Jenkins?
+24. How do you reduce the execution time of a slow Jenkins automation pipeline?

@@ -1,0 +1,110 @@
+
+require('dotenv').config();
+
+const { test, expect } = require('@playwright/test');
+const Database = require('better-sqlite3');
+
+test('Create Employee API, Verify UI and Delete from Database', async ({ request, page }) => {
+
+    let employeeId;
+
+    // Database connection
+    const db = new Database('./employee.db');
+
+    const employee = {
+        firstName: 'Taterao',
+        lastName: 'Gaikwad',
+        email: 'taterao@test.com'
+    };
+
+    try {
+
+        // 1. CREATE EMPLOYEE THROUGH POST API
+
+        const postResponse = await request.post(
+            process.env.API_URL,
+            {
+                data: employee
+            }
+        );
+
+        expect(postResponse.status()).toBe(201);
+
+        const responseData = await postResponse.json();
+
+        employeeId = responseData.id;
+
+        console.log('Employee Created:', employeeId);
+
+
+        // 2. LOGIN THROUGH UI
+
+        await page.goto('/login');
+
+        await page.getByLabel('Username').fill(process.env.USERNAME);
+
+        await page.getByLabel('Password').fill(process.env.PASSWORD);
+
+        await page.getByRole('button', { name: 'Login' }).click();
+
+
+        // 3. SEARCH EMPLOYEE THROUGH UI
+
+        await page.getByRole('link', { name: 'Employees' }).click();
+
+        await page.getByPlaceholder('Search employee')
+            .fill(employee.firstName);
+
+        await page.getByRole('button', { name: 'Search' }).click();
+
+
+        // 4. VERIFY EMPLOYEE IN UI
+
+        const employeeRow = page.getByRole('row').filter({
+            hasText: employee.firstName
+        });
+
+        await expect(employeeRow).toBeVisible();
+
+        await expect(employeeRow).toContainText(employee.lastName);
+
+        console.log('Employee verified in UI');
+
+
+    } finally {
+
+        // 5. DELETE EMPLOYEE THROUGH DATABASE
+
+        if (employeeId !== undefined) {
+
+            const deleteQuery = db.prepare(
+                'DELETE FROM employees WHERE id = ?'
+            );
+
+            const result = deleteQuery.run(employeeId);
+
+            expect(result.changes).toBe(1);
+
+            console.log('Employee deleted from database');
+
+
+            // 6. VERIFY EMPLOYEE DELETION
+
+            const selectQuery = db.prepare(
+                'SELECT * FROM employees WHERE id = ?'
+            );
+
+            const deletedEmployee = selectQuery.get(employeeId);
+
+            expect(deletedEmployee).toBeUndefined();
+
+            console.log('Employee deletion verified');
+
+        }
+
+        // Close database connection
+        db.close();
+
+    }
+
+});

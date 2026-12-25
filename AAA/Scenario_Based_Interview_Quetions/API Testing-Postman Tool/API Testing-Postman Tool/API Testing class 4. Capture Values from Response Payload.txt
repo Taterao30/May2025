@@ -1,0 +1,287 @@
+Capture Values from Response Payload or Body?
+		- 
+
+Example 1:
+
+{
+	"firstName": "Amruta",
+	"lastName": "Patil",
+	"email": "amruta@tcs.com",
+	"address": 
+	{
+		"city": "Pune",
+		"state": "MH",		
+		"country": "INDIA",
+		"pincode": 445555
+	},
+	"id": "1"
+}
+	
+	- capture whole response payload
+					const responsePayload = pm.response.json();
+
+				
+	- capture email
+					const email = responsePayload.email;
+
+	- capture country name	
+				const country = responsePayload.address.country;
+
+				console.log(email);
+				console.log(country);
+=====================================================================================
+Example 2:
+
+{
+	"id": "1",
+	"classname": "Prasys Technology",
+	"city": "Mumbai",
+	"country": "India",
+	"pincode": 123122,
+	"availablecourse": 
+	[
+		"DevOps",
+		"Automation",
+		"DB Automation"
+	],
+	"fees":
+	 [
+		25000,
+		250000,
+		50000
+	],	
+	"branch": 
+	{
+		"name": "main branch",
+		"city": "Mumbai"
+	},
+	"selected": true
+}
+
+- capture response payload 
+					const responsePayload = pm.response.json();
+
+- capture city name
+				const city = responsePayload.city;
+
+- capture Automation values from availablecourse
+
+				const abc = responsePayload.availablecourse[1];
+
+
+- capture 50K values from fees
+
+				const xyz = responsePayload.fees[2];
+
+- capture name from branch
+				const pqr = responsePayload.branch.name;
+
+			console.log(city);
+			console.log(abc);
+			console.log(xyz);
+			console.log(pqr);
+==============================================================================================
+http://localhost:4040/students/1
+
+		const year = responsePayload.dob.year;
+
+		const city = responsePayload.studentaddress.currentAddress.city;
+
+		const pincode = responsePayload.studentaddress.permanentAddress.pincode;
+
+		const year = responsePayload.gender;
+
+==============================================================================================
+http://localhost:4041/customerOrder/1
+
+		const mobile = responsePayload.mobileNumber;
+
+		const city = responsePayload.address[0].city;
+
+		const country = responsePayload.address[2].country;
+
+==============================================================================================
+http://localhost:4042/data/1
+
+		const country = responsePayload.locations[0].country.OperationalCountry.country_code;
+
+		const profile = responsePayload.locations[0].EmployeeSocialMedia[0].profileLink;
+
+		const id = responsePayload.locations[0].EmpLocations[0].locationId;
+
+==============================================================================================
+
+http://localhost:4044/videoInfo/1
+
+	const url = responsePayload.items[0].snippet.thumbnails.medium.url;
+
+	const title = responsePayload.items[0].snippet.channelTitle;
+
+	const title2 = responsePayload.items[0].snippet.title;
+
+==============================================================================================
+http://localhost:4046/orders/1
+
+	const code = responsePayload.Client.Address.PostalCode;
+
+==============================================================================================
+	const link = responsePayload.social_media[1].link;
+
+	const desciption = responsePayload.websites[1].desciption
+
+	const text = responsePayload.rows[0].elements[1].duration.text;
+
+==============================================================================================
+
+	const type = responsePayload.shipTo.phoneNumbers[1].type;
+
+
+==============================================================================================
+http://localhost:4050/customers
+	
+	const responsePayload = pm.response.json();
+
+	const fullName = responsePayload[1].fullName;
+
+	const price = responsePayload[2].product_price;
+		
+
+capture all Customers name whose city is Mumbai
+	
+		// it filter records and it store all customers information in arrays
+		const allMumbaiCustomers = responsePayload.filter(customer => customer.city == 'Mumbai' );
+
+		console.log(allMumbaiCustomers);
+
+		//map() method used to extract the values from the filtered customers.
+
+		const mumbaiCustomersFullNames = allMumbaiCustomers.map(cust => cust.fullName);
+	
+		console.log(mumbaiCustomersFullNames);
+
+==============================================================================================
+Capture all Employee email id if Employee Last Name is Patil
+		SQL:
+				Select email from employee where lastName = 'Patil';
+
+		API
+				const allLastNamePatilEmployees = responsePayload.filter(employee => employee.lastName == 'Patil');
+	
+				const allEmails = allLastNamePatilEmployees.map(abc => abc.email);
+
+				console.log(allEmails);
+
+==============================================================================================
+https://fakestoreapi.com/products
+
+capture product title if price is above 150
+
+		SQL	
+				select title from products where price > 150;
+
+		API
+
+				const allAbove150PriceProduct = responsePayload.filter(product => product.price > 150);
+
+				const title = allAbove150PriceProduct.map(product => product.title);
+
+
+const responsePayload = pm.response.json();
+
+//Capture all Products title if price is greater than 150
+
+const sortedProducts = responsePayload.filter(product => product.price > 150);
+
+const sortedProductTitle = sortedProducts.map(product => product.title);
+
+console.log(sortedProductTitle);
+
+
+===================================================================================
+				
+const responsePayload = pm.response.json();
+
+const description = responsePayload.description;
+
+pm.test("Verify category Name", function(){
+    pm.expect(description).to.be.include('powerful');
+});
+
+===================================================================================
+
+step 1: Download Node js and Install it
+
+step 2: download Vs code and install it
+
+step 3: unzip the shared Folder
+
+step 4: Open folder in VS code
+
+Step 5: Open Window Powershell terminal window and run below command
+
+	Set-ExecutionPolicy -Scope CurrentUser Unrestricted
+
+
+step 6: in VS code terminal window ,Run below commands
+
+                   npm install -g json-server
+
+step 7: Start Fake JSON Server
+		 
+		 json-server --watch filename.json  --port=4000
+
+		 json-server --watch filename.json  --port=4001
+
+		 json-server --watch filename.json  --port=4002
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		

@@ -1,0 +1,704 @@
+#.Difference between baseURI and basePath in REST Assured
+
+1. baseURI:
+   It specifies the server address, including the protocol.
+
+   Example:
+   https://api.example.com
+
+2. basePath:
+   It specifies the common API path added after the server address.
+
+   Example:
+   /api/v1
+
+Complete Java Example:
+
+import io.restassured.RestAssured;
+
+public class GetUser {
+
+    public static void main(String[] args) {
+
+        RestAssured.baseURI = "https://api.example.com";
+        RestAssured.basePath = "/api/v1";
+
+        RestAssured.given()
+                .pathParam("id", 101)
+        .when()
+                .get("/users/{id}")
+        .then()
+                .statusCode(200);
+    }
+}
+
+Note:
+The URL above is an example. Replace it with your actual API URL.
+
+Final Request URL:
+https://api.example.com/api/v1/users/101
+
+URL Breakdown:
+baseURI  = https://api.example.com
+basePath = /api/v1
+Endpoint = /users/101
+
+Complete URL = baseURI + basePath + Endpoint
+
+Interview Answer:
+“The baseURI defines the server address, and the basePath
+defines the common API path. REST Assured combines them
+with the endpoint to create the complete request URL.”
+
+Remember:
+Java is case-sensitive.
+Use the exact names: baseURI and basePath.
+
+===============================================================================
+
+#.Difference Between API and Web Service
+
+1. What is an API?
+
+API stands for Application Programming Interface.
+
+It defines how one software component can interact with
+another software component.
+
+An API does not always require a network connection.
+
+Examples:
+- Java String API: str.length()
+- Java File API: reading a local file
+- REST API: retrieving customer details from a server
+
+2. What is a Web Service?
+
+A web service exposes functionality so applications can
+communicate over a network using web technologies,
+commonly HTTP or HTTPS.
+
+Examples:
+- A payment service called through HTTPS
+- A weather service that returns weather details
+- A SOAP service that returns bank account details
+
+
+===============================================================================
+
+#Difference Between Idempotent and Non-Idempotent APIs
+
+
+
+Sending the same request multiple times, does not cause any additional change after the first request.
+1. Idempotent
+
+Sending the same request multiple times has the same
+intended effect on the server as sending it once.
+
+Example: Update a customer's city to Pune.
+
+PUT /customers/101
+
+{
+  "name": "Suraj",
+  "city": "Pune"
+}
+
+First request  → Customer's city becomes Pune.
+Second request → Customer's city remains Pune.
+Third request  → Customer's city remains Pune.
+
+The final state is the same whether we send the request
+once or multiple times.
+
+Therefore, this operation is idempotent.
+
+
+2. Non-Idempotent
+
+Sending the same request multiple times can produce
+additional changes on the server.
+
+
+
+===============================================================================
+#.Headers and Content-Type in REST Assured
+
+1. What Are Headers?
+
+Headers provide additional information about an HTTP
+request or response.
+
+They contain key-value pairs.
+
+Examples:
+
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer your_token
+
+Meaning:
+
+Content-Type  → Format of the body being sent.
+Accept        → Response formats the client can accept.
+Authorization → Credentials used to access the API.
+
+
+2. What Is Content-Type?
+
+Content-Type is an HTTP header that describes the format
+of the request or response body.
+
+For example:
+
+Content-Type: application/json
+
+This tells the receiver:
+“The body is in JSON format.”
+
+Common Content Types:
+
+application/json                  → JSON data
+application/xml                   → XML data
+application/x-www-form-urlencoded → Form fields
+multipart/form-data               → File uploads and form fields
+text/plain                        → Plain text
+
+
+3. How to Add Headers in REST Assured
+
+Use header() to add a header:
+
+.header("Authorization", "Bearer " + token)
+
+Use multiple header() calls:
+
+.header("Authorization", "Bearer " + token)
+.header("Accept", "application/json")
+
+Or use headers() to pass multiple headers:
+
+.headers(
+    "Authorization", "Bearer " + token,
+    "Accept", "application/json"
+)
+
+
+4. How to Set Content-Type
+
+Option 1: Using contentType()
+
+.contentType(ContentType.JSON)
+
+Option 2: Using header()
+
+.header("Content-Type", "application/json")
+
+Both set the Content-Type header.
+You only need to use one of them.
+
+Important:
+Setting Content-Type does not automatically convert
+an arbitrary string into valid JSON.
+
+
+5. Complete POST Request Example
+
+import io.restassured.http.ContentType;
+
+import static io.restassured.RestAssured.given;
+
+public class CreateUser {
+
+    public static void main(String[] args) {
+
+        String token = "replace_with_valid_token";
+
+        String payload = """
+                {
+                  "name": "Suraj",
+                  "city": "Pune"
+                }
+                """;
+
+        given()
+                .baseUri("https://api.example.com")
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON)
+                .header("Authorization", "Bearer " + token)
+                .body(payload)
+        .when()
+                .post("/users")
+        .then()
+                .statusCode(201)
+                .contentType(ContentType.JSON);
+    }
+}
+
+Notes:
+- Replace the example URL and token with actual values.
+- The text block syntax above requires Java 15 or later.
+- Expected status and response format depend on the API.
+
+
+6. Understanding the Example
+
+Before when():
+
+.contentType(ContentType.JSON)
+
+Sets the REQUEST Content-Type.
+It tells the server that we are sending JSON.
+
+.accept(ContentType.JSON)
+
+Sets the Accept request header.
+It tells the server that we can accept a JSON response.
+
+After then():
+
+.contentType(ContentType.JSON)
+
+Validates the RESPONSE Content-Type.
+It checks that the server returned JSON.
+
+
+7. Does a GET Request Need Content-Type?
+
+A GET request usually has no request body, so a request
+Content-Type header is generally unnecessary.
+
+You can use Accept to request a JSON response:
+
+given()
+        .accept(ContentType.JSON)
+.when()
+        .get("https://api.example.com/users/101")
+.then()
+        .statusCode(200)
+        .contentType(ContentType.JSON);
+
+
+8. Simple Interview Answer
+
+“Headers carry additional information about an HTTP
+request or response, such as authentication and body
+format. Content-Type is one of those headers. It tells
+the receiver the format of the body, such as JSON or XML.”
+
+===============================================================================
+#>What Are API, REST, and RESTful Services?
+
+1. API — Application Programming Interface
+
+An API defines how one software component can interact
+with another software component.
+
+Simple meaning:
+An API allows software to request data or functionality
+from other software.
+
+Example:
+A shopping application calls a payment API to process
+a customer's payment.
+
+An API can work locally or over a network.
+It does not always use HTTP.
+
+
+2. REST — Representational State Transfer
+
+REST is an architectural style for designing distributed
+systems, commonly used to build web APIs.
+
+Simple meaning:
+REST provides architectural rules for designing how
+clients and servers communicate and access resources.
+
+A resource is something the application manages.
+
+Examples:
+- Customers
+- Orders
+- Products
+- Insurance policies
+
+In a REST-style HTTP API, URLs identify resources,
+and HTTP methods describe operations.
+
+Examples:
+
+GET    /customers/101 → Retrieve customer 101.
+POST   /customers    → Create a customer.
+PUT    /customers/101 → Replace customer 101's details.
+PATCH  /customers/101 → Partially update customer 101.
+DELETE /customers/101 → Delete customer 101.
+
+REST is an architectural style, not a protocol.
+HTTP is a protocol commonly used to implement it.
+
+
+3. RESTful Services
+
+RESTful services are web services designed according
+to REST architectural constraints.
+
+Simple meaning:
+REST is the architectural style.
+A RESTful service is a service that follows that style.
+
+Example:
+
+Request:
+
+GET https://api.example.com/customers/101
+
+Response:
+
+{
+  "id": 101,
+  "name": "Suraj",
+  "city": "Pune"
+}
+
+The customer is the resource.
+The URL identifies that resource.
+GET retrieves its representation.
+JSON is the representation format in this example.
+
+
+4. Main REST Constraints
+
+Client–Server:
+The client handles user interaction, while the server
+handles resources and business functionality.
+
+Stateless:
+Each request contains the information needed to process
+it. The server does not depend on stored client session
+context from previous requests.
+
+Cacheable:
+Responses indicate whether they can be cached and reused.
+
+Uniform Interface:
+Resources are accessed through a consistent interface.
+This includes resource identification, representations,
+self-describing messages, and hypermedia links.
+
+Layered System:
+Communication can pass through layers such as gateways
+or proxies without the client needing to know every layer.
+
+Code on Demand — Optional:
+The server may send executable code to the client.
+
+Important:
+Using HTTP methods and JSON alone does not make an API
+fully RESTful. It must follow REST constraints.
+
+
+5. Difference Between API, REST, and RESTful Services
+
+Term              Meaning
+--------------------------------------------------------
+API               An interface for software interaction.
+
+REST              An architectural style for designing
+                  distributed systems and web APIs.
+
+RESTful service   A service that follows REST constraints.
+
+
+6. Does REST Support Only JSON?
+
+No. REST does not require a specific data format.
+
+A RESTful service can use:
+- JSON
+- XML
+- HTML
+- Plain text
+- Other formats
+
+JSON is commonly used in web APIs.
+
+
+7. Simple Interview Answer
+
+“An API defines how software components interact.
+REST is an architectural style commonly used to design
+web APIs. A RESTful service is a service that follows
+REST constraints, such as stateless communication,
+a uniform interface, and cacheable responses.”
+
+===============================================================================
+#. Request and Response Flow
+
+1. Client sends an HTTP request.
+2. Server receives and processes the request.
+3. Server accesses a database or another service if needed.
+4. Server returns an HTTP response.
+5. Client uses or displays the response.
+
+===============================================================================
+#.Statelessness
+
+“Statelessness means the server processes each request
+independently. Every request must contain the information
+needed to process it, such as authentication, parameters,
+and the request body when required.
+
+For example, when testing a protected banking API using
+REST Assured, I send the bearer token with every request.
+The server does not assume I am authenticated just because
+my previous request was successful.
+
+To test this, I send a request with a valid token and verify
+it succeeds. Then I send a separate request without a token
+or session cookies and verify it is rejected according to
+the API contract, usually with 401 Unauthorized.”
+
+Remember:
+Stateless does not mean the server cannot store data.
+It means the server does not depend on stored client
+session context from previous requests.
+
+===============================================================================
+#.What is the static import
+
+Static Import in Java
+
+1. What Is a Static Import?
+
+A static import allows us to use static methods and
+static variables of a class without writing the class name
+every time.
+
+
+2. Without Static Import
+
+import io.restassured.RestAssured;
+
+RestAssured.given()
+        .when()
+        .get("https://api.example.com/users")
+        .then()
+        .statusCode(200);
+
+Here, we write:
+RestAssured.given()
+
+
+3. With Static Import
+
+import static io.restassured.RestAssured.given;
+
+given()
+        .when()
+        .get("https://api.example.com/users")
+        .then()
+        .statusCode(200);
+
+Here, we directly write:
+given()
+
+Both examples perform the same operation.
+The URL is an example.
+
+
+4. Syntax
+
+Import one static member:
+
+import static packageName.ClassName.memberName;
+
+Import all accessible static members:
+
+import static packageName.ClassName.*;
+
+
+5. Common Static Imports in REST Assured
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+
+Example:
+
+given()
+        .baseUri("https://api.example.com")
+.when()
+        .get("/users/101")
+.then()
+        .statusCode(200)
+        .body("name", equalTo("Suraj"));
+
+given() belongs to the RestAssured class.
+equalTo() belongs to the Matchers class.
+
+Static imports allow us to call both without class names.
+
+
+6. Normal Import vs Static Import
+
+Normal import:
+Imports a type, such as a class or interface.
+
+Example:
+import io.restassured.RestAssured;
+
+Usage:
+RestAssured.given();
+
+Static import:
+Imports accessible static members of a type.
+
+Example:
+import static io.restassured.RestAssured.given;
+
+Usage:
+given();
+
+
+7. Important Point
+
+Static import does not make a method static.
+The method or variable must already be static.
+
+
+8. Simple Interview Answer
+
+“Static import is a Java feature that allows us to use
+static methods and variables without specifying their
+class name. For example, in REST Assured, we statically
+import given() so we can write given() directly instead
+of RestAssured.given().”
+
+===============================================================================
+9. What Is Logging?
+
+Logging displays request and response details in the console.
+
+Request logs help us check what we sent.
+Response logs help us check what the server returned.
+
+===============================================================================
+10.Query Parameters and Path Parameters in REST Assured
+
+1. What Is a Path Parameter?
+
+A path parameter is a variable part of the URL path.
+It commonly identifies a specific resource.
+
+Example:
+https://api.example.com/users/101
+
+Here:
+101 is the user ID used as a path parameter.
+
+URL template:
+/users/{id}
+
+{id} is replaced with the actual value.
+
+
+2. Path Parameter Example in REST Assured
+
+import static io.restassured.RestAssured.given;
+
+public class PathParameterExample {
+
+    public static void main(String[] args) {
+
+        given()
+                .baseUri("https://api.example.com")
+                .pathParam("id", 101)
+        .when()
+                .get("/users/{id}")
+        .then()
+                .statusCode(200);
+    }
+}
+
+Final URL:
+https://api.example.com/users/101
+
+3. What Is a Query Parameter?
+
+A query parameter is a key-value pair added after
+the question mark (?) in a URL.
+
+It commonly filters, sorts, searches, or paginates results.
+
+Example:
+https://api.example.com/users?role=QA&page=2
+
+Here:
+role=QA → Filter users by role.
+page=2  → Request page 2.
+
+? starts the query string.
+& separates multiple query parameters.
+
+
+4. Query Parameter Example in REST Assured
+
+import static io.restassured.RestAssured.given;
+
+public class QueryParameterExample {
+
+    public static void main(String[] args) {
+
+        given()
+                .baseUri("https://api.example.com")
+                .queryParam("role", "QA")
+                .queryParam("page", 2)
+        .when()
+                .get("/users")
+        .then()
+                .statusCode(200);
+    }
+}
+
+Final URL:
+https://api.example.com/users?role=QA&page=2
+
+===============================================================================
+#Pagination 
+
+Pagination means dividing a large amount of data into smaller parts called pages. 
+Each API request returns one page instead of all records at once.
+For example, an API has 100 employees. If each page contains 10 employees, there will be 10 pages.
+
+GET /employees?page=1&limit=10
+page=1 → Get the first page.
+limit=10 → Return a maximum of 10 employees.
+
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.*;
+
+public class PaginationTest {
+
+    public static void main(String[] args) {
+
+        given()
+            .baseUri("https://api.example.com")
+            .queryParam("page", 1)
+            .queryParam("limit", 10)
+        .when()
+            .get("/employees")
+        .then()
+            .statusCode(200)
+            .body("page", equalTo(1))
+            .body("limit", equalTo(10))
+            .body("employees.size()", lessThanOrEqualTo(10));
+    }
+}
+===============================================================================
+
+
+
+
+

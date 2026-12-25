@@ -1,0 +1,33 @@
+import java.time.Duration;
+
+import static io.restassured.RestAssured.given;
+import static org.awaitility.Awaitility.await;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.notNullValue;
+
+// Inside a TestNG @Test method with your API base URI configured
+String jobId = given()
+        .contentType("application/json")
+        .body("""
+              {"productId": 101, "quantity": 1}
+              """)
+.when()
+        .post("/orders")
+.then()
+        .statusCode(202)
+        .body("jobId", notNullValue())
+        .extract().path("jobId");
+
+await()
+        .alias("Order job " + jobId + " completes")
+        .atMost(Duration.ofSeconds(15))
+        .pollInterval(Duration.ofMillis(500))
+        .untilAsserted(() -> {
+            given()
+                    .pathParam("jobId", jobId)
+            .when()
+                    .get("/jobs/{jobId}")
+            .then()
+                    .statusCode(200)
+                    .body("status", equalTo("COMPLETED"));
+        });

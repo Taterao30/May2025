@@ -1,0 +1,39 @@
+ROOT CAUSE ANALYSIS (RCA) — SENIOR SDET INTERVIEW ANSWER
+
+What is Root Cause Analysis?
+
+Root Cause Analysis is the process of finding the underlying reason
+a defect or test failure happened. The goal is to fix the cause and
+prevent the same problem from happening again.
+
+How to answer in the interview
+
+"When a test fails, I first try to reproduce the issue. I review
+evidence such as logs, Playwright traces, and API responses to check
+whether the failure comes from the application, the automation script,
+the test data, or the environment.
+
+Once I confirm the root cause, I document it, work with the team on
+the fix, and rerun the affected tests. I also suggest a preventive
+action based on what caused the failure."
+
+Example
+
+"A Playwright login test passed locally but failed in Jenkins.
+The trace showed that the login API returned 401 Unauthorized.
+I found that the test account password had changed, but Jenkins
+was still using the old password.
+
+We updated the password saved in Jenkins and reran the test.
+The test passed. To prevent the issue from happening again, we
+included the Jenkins password update in the password change process
+and added a quick login check before running the full test suite."
+
+Example breakdown
+
+Symptom           - The dashboard did not load after login in Jenkins.
+Evidence          - The login API returned 401 Unauthorized.
+Root cause        - The password change process missed the Jenkins update.
+Corrective action - Update the saved password and verify the test passes.
+Preventive action - Update Jenkins whenever the test password changes
+                    and check that login works before the full suite runs.

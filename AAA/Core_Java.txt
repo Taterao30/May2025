@@ -1,0 +1,31 @@
+Top 30 Core Java interview questions for SDET and QA with 6 years of experience
+1. How have you applied encapsulation, inheritance, polymorphism, and abstraction in your test automation framework?
+2. What is the difference between an abstract class and an interface? When would you use each in your framework?
+3. What is the difference between method overloading and overriding? Give a framework example of each.
+4. What is the difference between static and dynamic binding? Can you override a static method?
+5. What is the difference between this and super? How do this() and super() work in constructors?
+6. What are the Java access modifiers, and how would you use them in a Page Object class?
+7. What is the difference between final, finally, and finalize()?
+8. How is Java’s exception hierarchy organized, and what is the difference between checked and unchecked exceptions?
+9. What is the difference between throw and throws? How would you create a custom exception for invalid test data?
+10. Why is String immutable, and what is the String pool?
+11. What is the difference between == and equals() when comparing Java objects?
+12. When would you use String, StringBuilder, or StringBuffer?
+13. What is the difference between List, Set, and Map? Where have you used each in automation?
+14. How would you choose between ArrayList and LinkedList?
+15. How does HashMap work internally, and how does it handle collisions?
+16. What is the contract between equals() and hashCode(), and why does it matter for HashMap and HashSet?
+17. How would you choose between HashMap and ConcurrentHashMap in a parallel test suite?
+18. What is the difference between Comparable and Comparator? How would you sort test data objects by two fields?
+19. What causes ConcurrentModificationException, and how do fail-fast iterators behave?
+20. What is a functional interface, and how do lambda expressions and method references work with it?
+21. How do filter(), map(), and collect() work in Java Streams? Show an example using test data.
+22. How would you implement a thread-safe Singleton, and where would you use it in an automation framework?
+23. How does ThreadLocal<WebDriver> isolate browser sessions during parallel execution, and when should you call remove()?
+24. Write a Java program to reverse a string without reverse(), keeping spaces at their original positions.
+25. Write a Java program to count the occurrences of each character and find the first non-repeating character.
+26. Write a Java program to remove duplicate characters while preserving their first occurrence.
+27. Write a Java program to check whether a string is a palindrome, ignoring case and spaces.
+28. Write a Java program to check whether two strings are anagrams.
+29. Write a Java program to find the second-largest distinct number in an array without sorting it.
+30. Write a Java program to move all zeros to the end of an array while preserving the order of the nonzero elements.

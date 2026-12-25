@@ -1,0 +1,57 @@
+Feature: Get employee details
+
+  Scenario: Verify the details of an active employee
+    When I send a GET request for employee ID 101
+    Then the response status code should be 200
+    And the response should contain employee ID 101 with first name "Amit", last name "Sharma", and contact "9876543210"
+    And the employee should be active
+
+==============================================================================
+
+
+import io.cucumber.java.Before;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+
+import static org.hamcrest.Matchers.equalTo;
+
+public class EmployeeSteps {
+
+    private Response response;
+
+    @Before
+    public void setUp() {
+        RestAssured.baseURI = "https://api.example.com";
+    }
+
+    @When("I send a GET request for employee ID {int}")
+    public void sendGetEmployeeRequest(int empId) {
+        response = RestAssured.given()
+                .pathParam("empId", empId)
+                .when()
+                .get("/employees/{empId}");
+    }
+
+    @Then("the response status code should be {int}")
+    public void verifyStatusCode(int expectedStatusCode) {
+        response.then().statusCode(expectedStatusCode);
+    }
+
+    @Then("the response should contain employee ID {int} with first name {string}, last name {string}, and contact {string}")
+    public void verifyEmployeeDetails(
+            int empId, String firstName, String lastName, String contact) {
+
+        response.then()
+                .body("empId", equalTo(empId))
+                .body("firstName", equalTo(firstName))
+                .body("lastName", equalTo(lastName))
+                .body("contact", equalTo(contact));
+    }
+
+    @Then("the employee should be active")
+    public void verifyEmployeeIsActive() {
+        response.then().body("active", equalTo(true));
+    }
+}

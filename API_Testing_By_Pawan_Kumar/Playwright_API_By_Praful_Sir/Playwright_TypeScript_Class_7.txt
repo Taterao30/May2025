@@ -1,0 +1,172 @@
+﻿import {test, request, type APIResponse} from '@playwright/test';
+
+test("TC Name", async ()=>{
+
+    const apiContext = await request.newContext();
+
+    const response = await apiContext.get("https://api.fake-rest.refine.dev/inferences/1");
+
+    //capture response payload
+    const responsePayload = await response.json();
+
+    //capture title values
+    const title = responsePayload.title;
+    console.log(title);
+
+    //capture status value
+    const status = responsePayload.thumbnail.status;
+    console.log(status);
+
+    //capture lottery first values
+
+    const value1 = responsePayload.lottery[0];
+    console.log(value1);
+
+    //capture response payload values
+    const property = responsePayload.unknown_fields[0].someProperty;
+    console.log(property);
+
+
+});
+=========================================================================
+
+	//it convert json format into JavaScript object format
+    const responsePayload = await response.json();
+
+	const responsePayload = 
+				{
+					"id": 1,
+					"name": "Hilpert, Weber and Beer",
+					"owner_name": "Dayne Cummerata",
+					"owner_email": "dayne_cummerata@hilpert-weber-and-beer.com",
+					"country": "United States",
+					"address": "64200 Brooklyn Estate Suite 612",
+					"phone": "(268) 931-2534",
+					"organization": 1
+			}
+
+	const id = responsePayload.id;
+
+	const name = responsePayload.name;
+
+export class JsonPath
+{
+	//JavaScript it is considering responsePayload and path are different objects/variables are present
+  static async getValues(responsePayload: unknown, path: string): Promise<unknown>
+    {
+
+	//split path using dot symbol
+	return path.split(".").reduce<unknown>((current, key)=>{
+
+			return (current as Record<string, unknown> | null | undefined)?.[key];
+		}, responsePayload)
+	
+    }
+}
+
+	JsonPath.getValues(responsePayload, "name");
+
+
+				{
+					"id": 1,
+					"name": "Hilpert, Weber and Beer",
+					"owner_name": "Dayne Cummerata",
+					"owner_email": "dayne_cummerata@hilpert-weber-and-beer.com",
+					"country": "United States",
+					"address": "64200 Brooklyn Estate Suite 612",
+					"phone": "(268) 931-2534",
+					"organization": 1
+			}
+===================================================================
+export class JsonPath 
+{
+                                        //thumbnail.type
+    static async getValues(responsePayload: unknown, path: string): Promise<unknown>
+    {
+        const arr = path.split(".");  //["thumbnail", "type"] 
+
+        //image/jpeg
+        return arr.reduce<unknown>((current, key) =>{
+            return (current as Record<string, unknown> | null | undefined)?.[key];
+        }, responsePayload);
+
+    }
+}
+
+    ["thumbnail", "type"] 
+
+    /*
+    //current = responsePayload
+    key = arr[0]    //thumbnail
+
+    //current = thumbnail
+    key = arr[1]    //type
+
+    arr.reduce<unknown>((current, key)=>{
+        return current[key]
+    }, responsePayload);
+
+    */
+   //result = responsePayload[thumbnail]
+   /*
+
+   //current = 
+    "thumbnail": {
+            "url": "http://lo   remflickr.com/640/480/abstract",
+            "name": "badaa057-0f98-4305-9278-a225b0803c0d",
+            "status": "done",
+            "type": "image/jpeg",
+            "uid": "184027d4-b85e-4669-9bff-7cbcf9314f85"
+            }
+
+    return thumbnail[type];
+   */
+
+=================================================================================
+import type { APIResponse } from '@playwright/test';
+
+export class JsonPath 
+{
+    static async getValues(response: APIResponse, path: string): Promise<unknown>
+    {
+        const responsePayload = await response.json();
+            //We are using dot OR starting square bracket OR ending square bracket to split the values
+
+            //split values using . or [  or ]               //names[0]
+        const arr = path.split(/\.|\[|\]/).filter(Boolean);      //["names", 0]
+
+       
+       const pathValue = arr.reduce<unknown>((current, arrValue)=>{
+
+            return (current as Record<string, unknown> | null | undefined)?.[arrValue];           //names[0]
+        }, responsePayload)
+        
+
+        return pathValue;
+
+    }
+
+}
+================================================
+import {test, request, type APIResponse} from '@playwright/test';
+import { JsonPath } from './JsonPath';
+
+test("TC Name", async ()=>{
+
+    const apiContext = await request.newContext();
+
+    const response = await apiContext.get("https://api.fake-rest.refine.dev/inferences/1");
+
+    //capture response payload
+
+    const aa = await JsonPath.getValues(response, "categories[0].id");
+    console.log(aa);
+
+
+
+});
+================================================
+
+
+
+

@@ -1,0 +1,375 @@
+#.Data types in the typescript:
+
+Primitive types:number, string, boolean, null, undefined, bigint, symbol
+Special types	any, unknown, void, never
+
+Non Primitive: Array, Tuple, Class,Function and Inerface
+
+
+#.Array: 
+
+
+An array in TypeScript stores multiple values in one variable. We usually specify the type of values it can contain.
+
+
+let names: string[] = ["Suraj", "Amit", "Naveen"];
+let numbers: number[] = [10, 20, 30];
+
+Another way to declare an array:
+
+let numbers: Array<number> = [10, 20, 30];
+
+TypeScript checks the element type:
+
+numbers.push(40);      // Allowed
+// numbers.push("Hi"); // Error: string is not a number
+
+Array indexing starts from 0:
+
+let names: string[] = ["Suraj", "Amit", "Naveen"];
+
+console.log(names[0]);     // Suraj
+console.log(names[1]);     // Amit
+console.log(names.length); // 3
+
+
+TYPESCRIPT ARRAY METHODS
+
+An array stores multiple values in one variable.
+Array indexing starts from 0.
+
+Declaration:
+let numbers: number[] = [10, 20, 30, 40];
+
+NOTE: Each example below uses a fresh original array.
+
+
+1. push() - Add an element at the end
+
+Syntax:
+array.push(element);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+numbers.push(50);
+
+console.log(numbers);
+// [10, 20, 30, 40, 50]
+
+Returns: The new array length.
+Changes original array: Yes.
+
+
+2. pop() - Remove the last element
+
+Syntax:
+array.pop();
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+let removed = numbers.pop();
+
+console.log(removed); // 40
+console.log(numbers); // [10, 20, 30]
+
+Returns: The removed element, or undefined if empty.
+Changes original array: Yes.
+
+
+3. unshift() - Add an element at the beginning
+
+Syntax:
+array.unshift(element);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+numbers.unshift(5);
+
+console.log(numbers);
+// [5, 10, 20, 30, 40]
+
+Returns: The new array length.
+Changes original array: Yes.
+
+
+4. shift() - Remove the first element
+
+Syntax:
+array.shift();
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+let removed = numbers.shift();
+
+console.log(removed); // 10
+console.log(numbers); // [20, 30, 40]
+
+Returns: The removed element, or undefined if empty.
+Changes original array: Yes.
+
+
+5. slice() - Copy a portion of an array
+
+Syntax:
+array.slice(startIndex, endIndex);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+let result = numbers.slice(1, 3);
+
+console.log(result);  // [20, 30]
+console.log(numbers); // [10, 20, 30, 40]
+
+The end index is excluded.
+Returns: A new array.
+Changes original array: No.
+
+
+6. splice() - Add, remove, or replace elements
+
+Syntax:
+array.splice(startIndex, deleteCount, ...items);
+
+Remove elements:
+let numbers: number[] = [10, 20, 30, 40];
+numbers.splice(1, 2);
+console.log(numbers); // [10, 40]
+
+Add an element:
+let numbers: number[] = [10, 20, 30, 40];
+numbers.splice(1, 0, 15);
+console.log(numbers); // [10, 15, 20, 30, 40]
+
+Replace an element:
+let numbers: number[] = [10, 20, 30, 40];
+numbers.splice(1, 1, 99);
+console.log(numbers); // [10, 99, 30, 40]
+
+Returns: An array containing the removed elements.
+Changes original array: Yes.
+
+
+7. includes() - Check whether a value exists
+
+Syntax:
+array.includes(value);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+
+console.log(numbers.includes(20)); // true
+console.log(numbers.includes(99)); // false
+
+Returns: true or false.
+Changes original array: No.
+
+
+8. indexOf() - Find the first index of a value
+
+Syntax:
+array.indexOf(value);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+
+console.log(numbers.indexOf(30)); // 2
+console.log(numbers.indexOf(99)); // -1
+
+Returns: The first matching index, or -1 if absent.
+Changes original array: No.
+
+
+9. find() - Find the first matching element
+
+Syntax:
+array.find((element) => condition);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+let result = numbers.find((num) => num > 20);
+
+console.log(result); // 30
+
+Returns: The first matching element, or undefined.
+Changes original array: No.
+
+
+10. filter() - Find all matching elements
+
+Syntax:
+array.filter((element) => condition);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+let result = numbers.filter((num) => num > 20);
+
+console.log(result); // [30, 40]
+
+Returns: A new array of matching elements.
+Returns an empty array if no elements match.
+Changes original array: No.
+
+
+11. map() - Transform each element
+
+Syntax:
+array.map((element) => expression);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+let result = numbers.map((num) => num * 2);
+
+console.log(result); // [20, 40, 60, 80]
+
+Returns: A new array of transformed values.
+Changes original array: No, in this example.
+
+
+12. reduce() - Calculate one accumulated result
+
+Syntax:
+array.reduce((accumulator, element) => expression, initialValue);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+let total = numbers.reduce((sum, num) => sum + num, 0);
+
+console.log(total); // 100
+
+Here:
+sum = accumulated total.
+num = current element.
+0 = initial value of sum.
+
+Returns: The final accumulated result.
+Changes original array: No, in this example.
+
+
+13. sort() - Sort the array
+
+Syntax for ascending numeric order:
+array.sort((a, b) => a - b);
+
+Syntax for descending numeric order:
+array.sort((a, b) => b - a);
+
+Example:
+let numbers: number[] = [30, 10, 40, 20];
+
+numbers.sort((a, b) => a - b);
+console.log(numbers); // [10, 20, 30, 40]
+
+numbers.sort((a, b) => b - a);
+console.log(numbers); // [40, 30, 20, 10]
+
+Returns: The same array after sorting.
+Changes original array: Yes.
+
+
+14. reverse() - Reverse the element order
+
+Syntax:
+array.reverse();
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+numbers.reverse();
+
+console.log(numbers); // [40, 30, 20, 10]
+
+Returns: The same array after reversing.
+Changes original array: Yes.
+
+
+15. concat() - Combine arrays
+
+Syntax:
+array.concat(otherArray);
+
+Example:
+let first: number[] = [10, 20];
+let second: number[] = [30, 40];
+
+let result = first.concat(second);
+
+console.log(result); // [10, 20, 30, 40]
+
+Returns: A new combined array.
+Changes original arrays: No.
+
+
+16. join() - Convert an array into a string
+
+Syntax:
+array.join(separator);
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+let result = numbers.join("-");
+
+console.log(result); // "10-20-30-40"
+
+Returns: A string.
+Changes original array: No.
+
+
+17. forEach() - Execute code for each element
+
+Syntax:
+array.forEach((element) => {
+    // Statements
+});
+
+Example:
+let numbers: number[] = [10, 20, 30, 40];
+
+numbers.forEach((num) => {
+    console.log(num);
+});
+
+// Output:
+// 10
+// 20
+// 30
+// 40
+
+Returns: undefined.
+Changes original array: Only if the callback modifies it.
+
+
+OTHER ARRAY OPERATIONS
+
+These are not methods.
+
+Access an element:
+let numbers: number[] = [10, 20, 30, 40];
+console.log(numbers[0]); // 10
+
+Update an element:
+numbers[0] = 100;
+console.log(numbers); // [100, 20, 30, 40]
+
+Get array length:
+console.log(numbers.length); // 4
+
+Loop using for...of:
+for (let num of numbers) {
+    console.log(num);
+}
+
+
+IMPORTANT MEMORY TIPS
+
+push()    = Add at the end.
+pop()     = Remove from the end.
+unshift() = Add at the beginning.
+shift()   = Remove from the beginning.
+slice()   = Copy a portion.
+splice()  = Add, remove, or replace.
+find()    = First matching element.
+filter()  = All matching elements.
+map()     = Transform elements into a new array.
+reduce()  = Calculate one accumulated result.
+
+=================================================================================================
+

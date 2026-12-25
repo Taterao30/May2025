@@ -1,0 +1,568 @@
+Implement this as one scenario that creates 10 contacts. For each contact:
+1. Generate unique values.
+2. POST the payload.
+3. Capture _id.
+4. Validate every payload field in the POST response.
+5. GET using _id and validate every field again.
+6. Delete all created contacts in cleanup.
+
+
+
+1. Add this scenario to contact.feature
+
+@bulkContacts
+Scenario: Create and validate ten dynamic contacts
+
+  When I create 10 dynamic contacts and validate every field
+
+2. Add these imports to ContactSteps.java
+
+Keep your existing imports and add:
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+3. Add this field inside ContactSteps
+
+===========================================================
+
+
+Below are the three complete files:
+1. contact.feature — CRUD and bulk scenarios.
+2. ContactSteps.java — requests and cleanup.
+3. ResponseValidationUtil.java — reusable field validation.
+
+
+1. contact.feature
+
+Path: src/test/resources/features/contact.feature
+
+@contacts
+Feature: Contact API operations
+
+  @crud
+  Scenario: Create retrieve update and delete a contact
+
+    When I create a contact with payload
+      """
+      {
+        "firstName": "Suraj",
+        "lastName": "Practice",
+        "birthdate": "1993-02-15",
+        "email": "suraj.practice@example.com",
+        "phone": "9876543210",
+        "street1": "MG Road",
+        "street2": "Near Mall",
+        "city": "Pune",
+        "stateProvince": "MH",
+        "postalCode": "411001",
+        "country": "India"
+      }
+      """
+    Then the response status should be 201
+    And every submitted contact field should match the response
+
+    When I get the contact
+    Then the response status should be 200
+    And every submitted contact field should match the response
+
+    When I update the contact with payload
+      """
+      {
+        "firstName": "Suraj Updated",
+        "lastName": "Practice",
+        "birthdate": "1993-02-15",
+        "email": "suraj.practice@example.com",
+        "phone": "9876543210",
+        "street1": "MG Road",
+        "street2": "Near Mall",
+        "city": "Mumbai",
+        "stateProvince": "MH",
+        "postalCode": "400001",
+        "country": "India"
+      }
+      """
+    Then the response status should be 200
+    And every submitted contact field should match the response
+
+    When I get the contact
+    Then the response status should be 200
+    And every submitted contact field should match the response
+
+    When I update specific contact fields with payload
+      """
+      {
+        "firstName": "Suraj Patched"
+      }
+      """
+    Then the response status should be 200
+    And every submitted contact field should match the response
+
+    When I get the contact
+    Then the response status should be 200
+    And every submitted contact field should match the response
+
+    When I delete the contact
+    Then the response status should be 200
+
+    When I get the contact
+    Then the response status should be 404
+
+
+  @bulkContacts
+  Scenario: Create and validate ten dynamic contacts
+
+    When I create 10 dynamic contacts and validate every field
+
+For PATCH, the Java code merges the changed fields into the expected data. Validation therefore checks changed and unchanged fields.
+
+=================================================================================================
+
+2. ResponseValidationUtil.java
+
+Path: src/test/java/utils/ResponseValidationUtil.java
+
+
+package utils;
+
+import java.util.Map;
+
+import org.testng.Assert;
+
+import io.restassured.response.Response;
+
+public class ResponseValidationUtil
+{
+    public static void validateStatus(
+            Response response,
+            int expectedStatus)
+    {
+        Assert.assertNotNull(
+                response,
+                "No response available"
+        );
+
+        Assert.assertEquals(
+                response.statusCode(),
+                expectedStatus,
+                "Unexpected HTTP status"
+        );
+    }
+
+    public static void validateField(
+            Response response,
+            String jsonPath,
+            String expectedValue)
+    {
+        Assert.assertNotNull(
+                response,
+                "No response available"
+        );
+
+        Assert.assertEquals(
+                response.jsonPath().getString(jsonPath),
+                expectedValue,
+                "Unexpected value at: " + jsonPath
+        );
+    }
+
+    public static void validateContactFields(
+            Response response,
+            Map<String, String> expectedFields,
+            String expectedId)
+    {
+        Assert.assertNotNull(
+                response,
+                "No response available"
+        );
+
+        Assert.assertNotNull(
+                expectedFields,
+                "Expected contact fields are missing"
+        );
+
+        Assert.assertNotNull(
+                expectedId,
+                "Expected contact ID is missing"
+        );
+
+        Assert.assertFalse(
+                expectedId.isBlank(),
+                "Expected contact ID is blank"
+        );
+
+        Assert.assertTrue(
+                response.contentType().contains("application/json"),
+                "Expected a JSON response"
+        );
+
+        validateField(response, "_id", expectedId);
+
+        for (Map.Entry<String, String> field
+                : expectedFields.entrySet())
+        {
+            validateField(
+                    response,
+                    field.getKey(),
+                    field.getValue()
+            );
+        }
+    }
+}
+
+
+This validates all supplied contact fields plus _id. Server-generated fields such as owner or __v are not included unless you add assertions for them.
+
+====================================================================================
+3. ContactSteps.java
+
+Path: src/test/java/steps/ContactSteps.java
+
+
+package steps;
+
+import static endpoints.ContactEndpoints.CONTACTS;
+import static endpoints.ContactEndpoints.CONTACT_BY_ID;
+import static utils.RequestSpecUtil.createRequest;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import org.testng.Assert;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import io.cucumber.java.After;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import io.restassured.response.Response;
+
+import utils.ResponseValidationUtil;
+
+public class ContactSteps
+{
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    private final List<String> createdContactIds =
+            new ArrayList<>();
+
+    private Map<String, String> expectedContact =
+            new LinkedHashMap<>();
+
+    private String contactId;
+
+    private Response response;
+
+    private Map<String, String> readPayload(String requestPayload)
+            throws Exception
+    {
+        return mapper.readValue(
+                requestPayload,
+                new TypeReference<Map<String, String>>()
+                {
+                }
+        );
+    }
+
+    private void checkContactId()
+    {
+        Assert.assertNotNull(
+                contactId,
+                "Create a contact before using its ID"
+        );
+
+        Assert.assertFalse(
+                contactId.isBlank(),
+                "Contact ID must not be blank"
+        );
+    }
+
+    private String trackCreatedContact(Response createdResponse)
+    {
+        String id = null;
+
+        if (createdResponse.statusCode() == 201)
+        {
+            id = createdResponse.jsonPath().getString("_id");
+
+            if (id != null && !id.isBlank())
+            {
+                createdContactIds.add(id);
+            }
+        }
+
+        return id;
+    }
+
+    // POST: payload comes from the feature-file DocString.
+    @When("I create a contact with payload")
+    public void createContact(String requestPayload)
+            throws Exception
+    {
+        Assert.assertNull(
+                contactId,
+                "This workflow already has a created contact"
+        );
+
+        expectedContact = readPayload(requestPayload);
+
+        response = createRequest()
+                .body(requestPayload)
+                .post(CONTACTS);
+
+        // Capture and track the ID before test assertions.
+        contactId = trackCreatedContact(response);
+    }
+
+    // GET: retrieve the contact created by this scenario.
+    @When("I get the contact")
+    public void getContact()
+    {
+        checkContactId();
+
+        response = createRequest()
+                .pathParam("id", contactId)
+                .get(CONTACT_BY_ID);
+    }
+
+    // PUT: replace expected data with the complete new payload.
+    @When("I update the contact with payload")
+    public void updateContact(String requestPayload)
+            throws Exception
+    {
+        checkContactId();
+
+        expectedContact = readPayload(requestPayload);
+
+        response = createRequest()
+                .pathParam("id", contactId)
+                .body(requestPayload)
+                .put(CONTACT_BY_ID);
+    }
+
+    // PATCH: merge changed fields with previously expected data.
+    @When("I update specific contact fields with payload")
+    public void updateSpecificContactFields(String requestPayload)
+            throws Exception
+    {
+        checkContactId();
+
+        Map<String, String> changedFields =
+                readPayload(requestPayload);
+
+        expectedContact.putAll(changedFields);
+
+        response = createRequest()
+                .pathParam("id", contactId)
+                .body(requestPayload)
+                .patch(CONTACT_BY_ID);
+    }
+
+    // DELETE: retain the ID for GET-after-delete verification.
+    @When("I delete the contact")
+    public void deleteContact()
+    {
+        checkContactId();
+
+        response = createRequest()
+                .pathParam("id", contactId)
+                .delete(CONTACT_BY_ID);
+
+        if (response.statusCode() == 200)
+        {
+            createdContactIds.remove(contactId);
+        }
+    }
+
+    @Then("the response status should be {int}")
+    public void responseStatus(int expectedStatus)
+    {
+        ResponseValidationUtil.validateStatus(
+                response,
+                expectedStatus
+        );
+    }
+
+    @Then("every submitted contact field should match the response")
+    public void validateAllContactFields()
+    {
+        checkContactId();
+
+        ResponseValidationUtil.validateContactFields(
+                response,
+                expectedContact,
+                contactId
+        );
+    }
+
+    // Optional: supports individual field assertions in other scenarios.
+    @Then("response field {string} should equal {string}")
+    public void responseField(String jsonPath, String expected)
+    {
+        ResponseValidationUtil.validateField(
+                response,
+                jsonPath,
+                expected
+        );
+    }
+
+    @When("I create {int} dynamic contacts and validate every field")
+    public void createDynamicContacts(int count)
+            throws Exception
+    {
+        Assert.assertTrue(
+                count > 0,
+                "Record count must be positive"
+        );
+
+        for (int i = 1; i <= count; i++)
+        {
+            Map<String, String> expected =
+                    createDynamicPayload(i);
+
+            String requestPayload =
+                    mapper.writeValueAsString(expected);
+
+            // POST: create the current record.
+            Response postResponse = createRequest()
+                    .body(requestPayload)
+                    .post(CONTACTS);
+
+            // Track before assertions for cleanup on failure.
+            String createdId =
+                    trackCreatedContact(postResponse);
+
+            ResponseValidationUtil.validateStatus(
+                    postResponse,
+                    201
+            );
+
+            ResponseValidationUtil.validateContactFields(
+                    postResponse,
+                    expected,
+                    createdId
+            );
+
+            // GET: verify the values saved by the server.
+            Response getResponse = createRequest()
+                    .pathParam("id", createdId)
+                    .get(CONTACT_BY_ID);
+
+            ResponseValidationUtil.validateStatus(
+                    getResponse,
+                    200
+            );
+
+            ResponseValidationUtil.validateContactFields(
+                    getResponse,
+                    expected,
+                    createdId
+            );
+
+            System.out.println(
+                    "Validated record " + i
+                            + ", contact ID: " + createdId
+            );
+        }
+    }
+
+    private Map<String, String> createDynamicPayload(int number)
+    {
+        Map<String, String> payload = new LinkedHashMap<>();
+
+        payload.put("firstName", "Suraj" + number);
+        payload.put("lastName", "Automation" + number);
+        payload.put("birthdate", "1993-02-15");
+
+        payload.put(
+                "email",
+                "contact" + UUID.randomUUID() + "@example.com"
+        );
+
+        payload.put(
+                "phone",
+                String.valueOf(9000000000L + number)
+        );
+
+        payload.put("street1", "Street " + number);
+        payload.put("street2", "Building " + number);
+
+        payload.put(
+                "city",
+                number % 2 == 0 ? "Mumbai" : "Pune"
+        );
+
+        payload.put("stateProvince", "MH");
+        payload.put("postalCode", "411001");
+        payload.put("country", "India");
+
+        return payload;
+    }
+
+    @After("@contacts")
+    public void cleanup()
+    {
+        List<String> failures = new ArrayList<>();
+
+        // Attempt every deletion even if another deletion fails.
+        for (String id : new ArrayList<>(createdContactIds))
+        {
+            try
+            {
+                Response cleanupResponse = createRequest()
+                        .pathParam("id", id)
+                        .delete(CONTACT_BY_ID);
+
+                int status = cleanupResponse.statusCode();
+
+                if (status != 200 && status != 404)
+                {
+                    failures.add(
+                            id + " returned HTTP " + status
+                    );
+                }
+            }
+            catch (RuntimeException e)
+            {
+                failures.add(
+                        "Unable to delete contact: " + id
+                );
+            }
+        }
+
+        createdContactIds.clear();
+        contactId = null;
+
+        Assert.assertTrue(
+                failures.isEmpty(),
+                "Cleanup failures: " + failures
+        );
+    }
+}
+
+Execute only the 10-record scenario:
+
+
+Execute only the CRUD scenario:
+
+mvn clean test -Denv=dev "-Dcucumber.filter.tags=@crud"
+
+Execute both:
+
+mvn clean test -Denv=dev
+
+
+
+
+

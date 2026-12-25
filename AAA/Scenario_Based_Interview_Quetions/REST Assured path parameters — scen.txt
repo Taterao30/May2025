@@ -1,0 +1,29 @@
+REST Assured path parameters — scenario-based interview questions
+1. You create an employee using POST. How do you fetch that same employee using GET?
+Extract the ID from the POST response and pass it to .pathParam(). Then verify that the GET response contains the same ID.
+
+
+int employeeId = createEmployeeResponse.jsonPath().getInt("id");
+
+given()
+    .pathParam("employeeId", employeeId)
+.when()
+    .get("/employees/{employeeId}")
+.then()
+    .statusCode(200)
+    .body("id", equalTo(employeeId));
+
+=====================================================================================
+
+2. How do you pass two path parameters in the same request?
+For an endpoint such as /departments/10/employees/101, supply a value for each named placeholder.
+
+given()
+    .pathParam("departmentId", 10)
+    .pathParam("employeeId", 101)
+.when()
+    .get("/departments/{departmentId}/employees/{employeeId}")
+.then()
+    .statusCode(200);
+
+=====================================================================================

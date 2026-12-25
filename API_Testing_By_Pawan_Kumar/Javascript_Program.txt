@@ -1,0 +1,110 @@
+Top 20 JavaScript String Programs
+
+1. Reverse a string.
+2. Check whether a string is a palindrome.
+3. Check whether two strings are anagrams.
+4. Count the frequency of each character in a string.
+5. Find the first non-repeating character in a string.
+6. Find the first repeating character while scanning from left to right.
+7. Remove duplicate characters from a string.
+8. Find duplicate characters and their counts.---More Practice
+9. Count vowels and consonants in a string.
+10. Count the words in a sentence.
+11. Reverse the order of words in a sentence.
+12. Reverse each word without changing the word order.
+13. Find the longest word in a sentence.
+14. Capitalize the first letter of each word.--More practice
+15. Check whether a string contains only digits.
+16. Extract numbers from a string.
+17. Count occurrences of a substring in a string.
+18. Check whether one string is a rotation of another.
+19. Find the longest substring without repeating characters.
+20. Compress consecutive repeating characters in a string.
+21)Reverse only string keep numbers in there positions: Auto1m2a3tion;
+
+
+20 JavaScript Array Programs for SDET QA
+
+1. Remove duplicate numbers from an array.
+2. Find duplicate numbers and their counts.
+3. Count the frequency of every element in an array.
+4. Find the largest and smallest numbers in an array.
+5. Find the second-largest distinct number in an array.
+6. Reverse an array without using reverse().
+7. Sort numbers in ascending and descending order.
+8. Find the missing number in a sequence from 1 to N.
+9. Move all zeros to the end while preserving the order of other elements.
+10. Separate even and odd numbers into two arrays.
+11. Find common distinct elements between two arrays.
+12. Merge two arrays and remove duplicates.
+13. Find elements present in the first array but missing from the second.
+14. Check whether two arrays contain the same values, including duplicate counts, regardless of order.
+15. Flatten a nested array.
+16. Rotate an array to the right by K positions.
+17. Find all unique number pairs whose sum equals a target.
+18. Filter failed test cases from an array of test result objects.
+19. Remove duplicate API response objects based on id, keeping the first occurrence.
+20. Group test results by status and calculate the count for each status.
+21) Palindrom number check 121 -> true, 123 -> false
+
+============================================================================
+
+#.Find the longest substring without repeating characters.
+
+public class LongestSubstring {
+
+    public static void main(String[] args) {
+
+        String str = "abcabcbb";
+        String current = "";
+        String longest = "";
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            while (current.indexOf(ch) != -1) {
+                current = current.substring(1);
+            }
+
+            current = current + ch;
+
+            if (current.length() > longest.length()) {
+                longest = current;
+            }
+        }
+
+        System.out.println("Longest substring: " + longest);
+        System.out.println("Length: " + longest.length());
+    }
+}
+======================================================================================
+
+
+public class LongestSubstring {
+
+    public static void main(String[] args) {
+
+        String str = "abcabcbb";
+        String current = "";
+        String longest = "";
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            while (current.indexOf(ch) != -1) {
+                current = current.substring(1);
+            }
+
+            current = current + ch;
+
+            if (current.length() > longest.length()) {
+                longest = current;
+            }
+        }
+
+        System.out.println("Longest substring: " + longest);
+        System.out.println("Length: " + longest.length());
+    }
+}

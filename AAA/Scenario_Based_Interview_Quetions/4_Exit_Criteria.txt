@@ -1,0 +1,20 @@
+TEST EXIT CRITERIA — CHECKOUT RELEASE
+
+Criterion                  Target          Actual          Result
+------------------------------------------------------------------
+Planned tests executed      100 of 100      100 of 100      Met
+Overall pass rate           At least 95%    98%             Met
+Critical flows passed       All 3           2 of 3          Not met
+Open blocker defects        0               1               Not met
+
+Evidence
+- Jenkins run #128 contains the Playwright test results.
+- Jira defect QA-241 tracks the payment failure.
+
+Overall exit status: Not met
+Reason: Payment is a critical flow and it failed.
+
+QA recommendation: Fix the payment defect, retest payment,
+and run regression tests on related checkout scenarios.
+
+Sign-off: Pending

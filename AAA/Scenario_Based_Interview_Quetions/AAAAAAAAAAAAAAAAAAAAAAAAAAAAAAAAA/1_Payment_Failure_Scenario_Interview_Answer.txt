@@ -1,0 +1,99 @@
+UNIQUE SCENARIO-BASED QA, SDET & AUTOMATION TESTING INTERVIEW QUESTIONS
+======================================================================
+72 Questions
+
+1. MANUAL TESTING
+-----------------
+1. A requirement is unclear, and the Business Analyst is unavailable. How would you proceed?
+2. You have 100 test cases but only three hours before release. How would you prioritize testing?
+3. Login functionality is broken and blocks further testing. What would you do?
+4. Smoke testing fails after a new build deployment. What would be your next action?
+5. A developer rejects your defect, saying the functionality is working as expected. How would you handle it?
+6. A customer reports a production defect that you cannot reproduce in QA. How would you investigate?
+7. Requirements change at the last minute after test cases are prepared. How would you manage this?
+8. Functionality works in one testing environment but fails in another. How would you investigate?
+9. All functional test cases pass, but customers still experience issues. How would you identify the testing gaps?
+10. You discover that the expected result documented in the requirement is incorrect. What would you do?
+
+2. AUTOMATION FRAMEWORK
+-----------------------
+11. You are asked to build an automation framework from scratch for 5,000 test cases. How would you design it?
+12. Your regression suite takes six hours to execute. How would you reduce execution time by 50%?
+13. Frequent UI changes cause automation scripts to fail. How would you reduce script maintenance?
+14. Your organization wants to migrate from Selenium Java to Playwright TypeScript. How would you approach it?
+15. You need to integrate UI, API and database testing into a single automation framework. How would you design it?
+16. You have five different applications and need to maintain one common automation framework. How would you implement it?
+17. You are asked to automate functionality that is still under development. How would you proceed?
+18. Your manager demands 100% automation coverage. How would you decide which test cases should remain manual?
+19. You inherit an existing automation framework without documentation. How would you evaluate and improve it?
+
+3. SELENIUM & PLAYWRIGHT AUTOMATION
+-----------------------------------
+20. An element's attributes change every time the page loads. How would you create a reliable locator?
+21. A button becomes enabled only after multiple API calls complete. How would you handle synchronization without a hard wait?
+22. An element is visible, but a loading spinner prevents clicking it. How would you handle this?
+23. An automation test passes sometimes and fails sometimes. How would you identify and resolve the root cause?
+24. Clicking a link opens multiple browser tabs. How would you switch between them and validate data?
+25. A dynamic web table contains hundreds of records. How would you locate a particular record and click its corresponding Edit button?
+26. A verification email is generated after registration. How would you automate email verification?
+27. A PDF file is downloaded from an application. How would you validate its contents?
+28. An application contains a third-party iframe. How would you interact with its elements?
+29. User A sends a message to User B in real time. How would you automate this scenario?
+30. Application behaviour depends on the current date, time and timezone. How would you make your tests reliable?
+31. Your automation script passes even though the application has a defect. How would you investigate?
+32. An application requires camera, microphone and location permissions. How would you automate permission-related scenarios?
+33. You need to validate an element's colour, font and position. How would you automate it?
+34. An application supports multiple user roles. How would you automate role-based testing without duplicating scripts?
+
+4. API TESTING & API AUTOMATION
+-------------------------------
+35. An API returns HTTP 200 OK, but the response contains incorrect business data. How would you validate it?
+36. An OAuth 2.0 token expires during test execution. How would you handle token refresh automatically?
+37. An authentication token is valid for one hour. How would you test its expiration without waiting for one hour?
+38. An API works in Postman but fails from the application. How would you troubleshoot?
+39. You need to extract a value from one API response and pass it into subsequent API requests. How would you automate this?
+40. An API occasionally responds slowly. How would you stabilize your tests without hiding performance issues?
+41. An API returns HTTP 500 along with internal database exception details. How would you investigate?
+42. Submitting the same API request multiple times creates duplicate transactions. How would you test this behaviour?
+43. An API request containing thousands of records fails because the payload is too large. How would you investigate?
+44. An API returns nested JSON with dynamically generated values. How would you validate the response?
+45. API response structures differ across testing environments. How would you maintain reliable assertions?
+46. An API allows only 100 requests per minute. How would you test rate limiting?
+47. A third-party service becomes unavailable and causes HTTP 504 errors. How would you test failure handling and retry behaviour?
+48. An API returns 1,000 records, but the UI displays only 50 records per page. How would you validate pagination and data consistency?
+49. An API contract changes and breaks dependent services. How would you detect such changes before production?
+
+5. JENKINS, CI/CD & PARALLEL EXECUTION
+-------------------------------------
+50. Your automation scripts pass locally but fail in Jenkins. How would you investigate?
+51. You need to execute 500 test cases in parallel. What challenges would you face, and how would you resolve them?
+52. Parallel test execution causes test-data conflicts in a shared environment. How would you prevent them?
+53. Two automated test cases depend on each other. How would you manage their execution?
+54. Your team wants to execute automated tests on every pull request without delaying development. How would you design the CI/CD pipeline?
+55. You need to log in once and reuse the authenticated session across hundreds of test cases. How would you implement it?
+56. Your automation reports a 95% pass rate, but stakeholders do not trust the results. How would you improve confidence?
+57. Your nightly regression suite fails only on Mondays. How would you investigate?
+58. A flaky automated test blocks a production release. How would you decide whether to fix it, skip it or postpone the release?
+
+6. DATABASE TESTING
+-------------------
+59. An API successfully creates a customer record. How would you verify the record in the database?
+60. Data displayed on the UI differs from the database. How would you investigate the mismatch?
+61. You suspect duplicate records exist in a database table. How would you identify them using SQL?
+62. Data is migrated from one database table to another. How would you identify missing records?
+63. Your automated test requires a specific database state. How would you prepare and clean up test data?
+64. Data is transformed through an ETL process. How would you validate the accuracy of the transformed data?
+
+7. BANKING & PAYMENT GATEWAY TESTING
+------------------------------------
+65. Money is deducted from a customer's bank account, but the application displays the transaction as failed. How would you investigate?
+66. A payment gateway processes a payment successfully, but its callback never reaches the application. How would you test this?
+67. An internet connection is interrupted during a payment transaction. How would you verify transaction recovery and reconciliation?
+68. Two users simultaneously attempt to purchase the last available product. How would you test this concurrency scenario?
+
+8. SENIOR SDET & MANAGERIAL SCENARIOS
+------------------------------------
+69. A critical defect is discovered in production despite successful regression testing. How would you perform root cause analysis?
+70. Development is delayed, but the production release date remains unchanged. How would you manage testing?
+71. Multiple critical defects are reported simultaneously. How would you prioritize them?
+72. Business stakeholders insist on releasing an application with unresolved critical defects. How would you handle the situation?

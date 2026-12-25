@@ -1,0 +1,61 @@
+public class TestDataException extends RuntimeException {
+
+    public TestDataException(String message) {
+        super(message);
+    }
+
+    public TestDataException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
+
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import org.apache.poi.EncryptedDocumentException;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.apache.poi.ss.util.CellReference;
+
+public class ExcelUtils {
+
+    public static String readRequiredCell(
+            Path file, String sheetName, int rowIndex, int columnIndex) {
+
+        String cellAddress = new CellReference(rowIndex, columnIndex).formatAsString();
+        String location = String.format("%s [%s!%s]", file, sheetName, cellAddress);
+
+        try (InputStream input = Files.newInputStream(file);
+             Workbook workbook = WorkbookFactory.create(input)) {
+
+            Sheet sheet = workbook.getSheet(sheetName);
+            if (sheet == null) {
+                throw new TestDataException("Excel sheet is missing in " + location);
+            }
+
+            Row row = sheet.getRow(rowIndex);
+            Cell cell = row == null ? null : row.getCell(columnIndex);
+
+            DataFormatter formatter = new DataFormatter();
+            String value = formatter.formatCellValue(
+                    cell, workbook.getCreationHelper().createFormulaEvaluator());
+
+            if (value.isBlank()) {
+                throw new TestDataException(
+                        "Required Excel cell is missing or blank in " + location);
+            }
+
+            return value;
+
+        } catch (IOException | EncryptedDocumentException e) {
+            throw new TestDataException("Unable to read test data from " + location, e);
+        }
+    }
+}

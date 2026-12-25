@@ -1,0 +1,101 @@
+Feature: OpenCart account registration
+
+  Scenario Outline: Register a new account with valid details
+    Given the user is on the OpenCart registration page
+    When the user enters first name "<firstName>", last name "<lastName>", a unique email, and telephone "<telephone>"
+    And the user enters password "<password>" and confirms it
+    And the user accepts the Privacy Policy
+    And the user clicks Continue
+    Then the registration success heading should be "<expectedHeading>"
+
+    Examples:
+      | firstName | lastName | telephone  | password  | expectedHeading                |
+      | Suraj     | Gaikwad  | 9876543210 | Test@1234 | Your Account Has Been Created! |
+      | Amit      | Sharma   | 9876543211 | Test@5678 | Your Account Has Been Created! |
+
+
+==============================================================================================
+
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+
+import java.time.Duration;
+import java.util.UUID;
+
+public class RegistrationSteps {
+
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    @Before
+    public void setUp() {
+        driver = new ChromeDriver();
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    @Given("the user is on the OpenCart registration page")
+    public void openRegistrationPage() {
+        driver.get("https://naveenautomationlabs.com/opencart/index.php?route=account/register");
+    }
+
+    @When("the user enters first name {string}, last name {string}, a unique email, and telephone {string}")
+    public void enterPersonalDetails(String firstName, String lastName, String telephone) {
+        String email = "qa-" + UUID.randomUUID() + "@example.com";
+
+        driver.findElement(By.id("input-firstname")).sendKeys(firstName);
+        driver.findElement(By.id("input-lastname")).sendKeys(lastName);
+        driver.findElement(By.id("input-email")).sendKeys(email);
+        driver.findElement(By.id("input-telephone")).sendKeys(telephone);
+    }
+
+    @When("the user enters password {string} and confirms it")
+    public void enterPassword(String password) {
+        driver.findElement(By.id("input-password")).sendKeys(password);
+        driver.findElement(By.id("input-confirm")).sendKeys(password);
+    }
+
+    @When("the user accepts the Privacy Policy")
+    public void acceptPrivacyPolicy() {
+        WebElement checkbox = driver.findElement(By.name("agree"));
+        if (!checkbox.isSelected()) {
+            checkbox.click();
+        }
+    }
+
+    @When("the user clicks Continue")
+    public void submitRegistration() {
+        driver.findElement(By.cssSelector("input[type='submit'][value='Continue']")).click();
+    }
+
+    @Then("the registration success heading should be {string}")
+    public void verifySuccessHeading(String expectedHeading) {
+        wait.until(ExpectedConditions.urlContains("route=account/success"));
+
+        WebElement heading = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#content h1"))
+        );
+
+        String actualHeading = heading.getText().trim();
+        Assert.assertEquals(actualHeading, expectedHeading,
+                "Registration success heading did not match");
+    }
+
+    @After
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}
+
+

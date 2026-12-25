@@ -1,0 +1,248 @@
+1) POST Request
+2) GET Request
+--------------------------------------------------------------------------------------------------------------------------
+3) DELETE Request
+		- DELETE Request used to delete existing entity
+
+		- URL : 	http://localhost:9191/api/employees/{id}
+		- Path Parameter :  {id}
+		- Request Type : DELETE
+					
+	- We test apis in Postman tool
+	- We verify different information as like
+					i) status code				204
+					ii) status line				204 No Content
+					iii) response time			in milliseconds
+					iv) response size				in byte	
+					v) response header			we verify meta data information
+		
+--------------------------------------------------------------------------------------------------------------------------
+4) PUT Request
+	- PUT Request used to update existing whole information/ entity / employees
+	- Swagger Documentations
+					URL : 	http://localhost:9191/api/employees/{id}
+					Path Parameter :  {id}
+					Request Type : PUT
+					Request Payload:
+										{
+											  "firstName": "string",
+											  "lastName": "string",
+											  "email": "string",
+											  "mobileNumber": 9007199254740991,
+											  "city": "string",
+											  "country": "string",
+											  "projectName": "string",
+											  "username": "string",
+											  "password": "string"
+										}	
+	- We test apis in Postman tool
+	- We verify different information as like
+					i) status code				200
+					ii) status line				200 OK
+					iii) response time			in milliseconds
+					iv) response size				in byte	
+					v) response payload / body	JSON format
+					vi) response header			we verify meta data information
+
+=====================================================================================
+Facebook Application 
+	- Register APIs.
+	-create Facebook database
+	- Swagger URL			http://localhost:9195/swagger-ui/index.html
+
+
+
+5) PATCH Request
+	- PATCH Request used to update partial information.
+	
+	Request type			: PATCH Request
+	URL					: http://localhost:9195/api/register/{id}
+	Path Parameter 			: {id}
+	Request Payload
+							{
+								"firstName" : "string"
+							}
+
+
+	-  We test apis in Postman tool
+	- We verify different information as like
+					i) status code				200
+					ii) status line				200 OK
+					iii) response time			in milliseconds
+					iv) response size				in byte	
+					v) response payload / body	JSON format
+					vi) response header			we verify meta data information
+==================================================================================
+
+capture response payload 
+
+	syntax;
+			const responsePayload = pm.response.json();
+
+
+- capture id from response payload
+
+	syntax
+			const userid = responsePayload.id;
+
+- store userid globally
+
+	syntax:
+			pm.globals.set("USER_ID", userid);
+
+--------------------------------------------------------------------------------------
+user Global variables
+
+		http://localhost:9195/api/register/{{USER_ID}}
+
+
+==================================================================================
+POST Request						201					201 Created
+GET/PUT/PATCH					200					200 OK
+DELETE								204					204 No Content
+==================================================================================
+
+If enter invalid username or password (Expiry Access token/ bearer token) then we will get 401 status code and 401 unauthorized status Line
+
+unauthorized means we dont have any permission to access this api.
+==================================================================================
+Employee API with Basic Authentications
+	username 		admin
+	password 		admin123
+
+POST Request
+				URL :		http://localhost:9196/api/employees
+				Request Payload
+								{
+									  "firstName": "string",
+									  "lastName": "string",
+									  "address": "string",
+									  "mobileNumber": "4253394534",
+									  "country": "string",
+									  "email": "string"
+								}
+
+		- We test this in API in postman tool
+		- We verify
+							i) status code
+							ii) status line
+							iii) respons time
+							iv) response size
+							v) response payload
+							vi)response header
+
+
+		- capture response payload
+						const responsePayload = pm.response.json();
+	
+		- capture id
+						const empid = responsePayload.id;
+
+		- store id globally
+			
+						pm.globals.set("EMPLOYEE_ID", empid);		
+	
+------------------------------------------------------------------------------------------------------------------
+GET Request
+				URL :		http://localhost:9196/api/employees/{id}
+				Path Parameter 		{id}
+
+
+------------------------------------------------------------------------------------------------------------------
+PUT Request
+				URL :		http://localhost:9196/api/employees/{id}
+				Path Parameter 		{id}
+				Request Payload
+								{
+									  "firstName": "string",
+									  "lastName": "string",
+									  "address": "string",
+									  "mobileNumber": "5498348964",	
+									  "country": "string",
+									  "email": "string"
+								}
+
+------------------------------------------------------------------------------------------------------------------
+DELETE Request
+				URL :		http://localhost:9196/api/employees/{id}
+				Path Parameter 		{id}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

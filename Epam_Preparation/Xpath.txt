@@ -1,0 +1,9 @@
+1)Xpath axes to locate the ele
+
+//span[text()='Apple iPhone 14 256GB (Product) RED']/parent::a/parent::h2/parent::div/following-sibling::div[@class="sg-row"]/descendant::span[@class="a-price-whole"]
+
+
+2)Normalized space
+
+(//span[normalize-space(.)='Apple iPhone 16 128 GB: 5G Mobile Phone with Camera C…']/ancestor::div[@class='_c2Itd_productWrapper_2YcYM'][1])[1]
+

@@ -1,0 +1,378 @@
+1)What is the javscript?
+
+“JavaScript is a dynamically typed programming language used
+to build interactive web applications. It runs in browsers
+and in environments like Node.js. As an SDET, I use it with
+Playwright to automate user workflows and validate API responses.
+
+===================================================================================
+
+2)Function in javscript?
+
+JAVASCRIPT FUNCTIONS
+====================
+
+A function is a reusable block of code that performs a task.
+It can receive inputs and return a result.
+
+
+1. FUNCTION DECLARATION
+-----------------------
+
+function add(a, b) {
+  return a + b;
+}
+
+const result = add(10, 20);
+console.log(result); // 30
+
+- add is the function name.
+- a and b are parameters. They receive the inputs.
+- 10 and 20 are arguments. They are the values passed in.
+- add(10, 20) calls the function.
+- return sends the result back to the caller.
+- console.log() prints the result.
+- A function that finishes without returning a value returns undefined.
+
+
+2. FUNCTION EXPRESSION AND ANONYMOUS FUNCTION
+--------------------------------------------
+
+const multiply = function (a, b) {
+  return a * b;
+};
+
+console.log(multiply(4, 5)); // 20
+
+This is a function expression because the function is created as
+a value and assigned to a variable. The function is anonymous
+because there is no name written after the function keyword.
+You call it using the variable multiply.
+
+
+3. ARROW FUNCTION
+-----------------
+
+const square = (number) => number * number;
+
+console.log(square(6)); // 36
+
+The arrow is written as =>. With a single expression and no braces,
+JavaScript returns the expression's value automatically.
+
+When you use braces, write return to send back the result.
+
+const squareWithBraces = (number) => {
+  return number * number;
+};
+
+console.log(squareWithBraces(6)); // 36
+
+
+4. CALLBACK FUNCTION
+--------------------
+
+A callback is a function you pass to another function so it can
+call it.
+
+const statusCodes = [200, 404, 201];
+const results = statusCodes.map((code) => code >= 200 && code < 300);
+
+console.log(results); // [true, false, true]
+
+- The arrow function is the callback.
+- map() calls it once for each status code.
+- map() collects the returned values into a new array.
+- map() is a higher-order function because it accepts a function
+  as an argument.
+
+
+INTERVIEW ANSWER
+----------------
+
+A function is a reusable block of code that performs a specific task.
+It can accept inputs through parameters and send a result back using
+return. In Playwright, I use functions to reuse actions like logging in.
+I pass a callback to test() to define the steps Playwright should run.
+
+===============================================================================================
+3)Data types in javscript
+
+DATA TYPES IN JAVASCRIPT
+
+A data type tells you what kind of value you are working with.
+JavaScript has seven primitive types and one Object type.
+
+1. PRIMITIVE TYPES
+
+   Type        Example             Meaning
+   --------------------------------------------------------------
+   String      "Admin"             Text
+   Number      200, 99.5           Numbers, including decimals
+   Boolean     true, false         A true or false value
+   Undefined   undefined           Default value of a variable
+                                   declared with let and no value
+   Null        null                A value used to represent
+                                   intentional absence
+   BigInt      9007199254740993n   An integer that can exceed
+                                   Number's safe integer range
+   Symbol      Symbol("id")        A unique value often used
+                                   as an object property key
+
+2. OBJECT TYPE
+
+   Objects can group related values. Arrays and functions
+   are also objects in JavaScript.
+
+   const employee = { id: 101, name: "Asha" };  // Object
+   const roles = ["Admin", "Tester"];          // Array
+   const getStatus = () => 200;                // Function
+
+3. JAVASCRIPT IS DYNAMICALLY TYPED
+
+   A variable declared with let can hold values of different
+   types at different times.
+
+   let status = 200;               // Number
+   status = "200";                  // String
+
+   console.log(typeof 200);         // "number"
+   console.log(typeof "200");       // "string"
+   console.log(200 === "200");       // false
+
+4. COMMON INTERVIEW POINTS
+
+   typeof null           // "object" due to historical behavior
+                         // null is still a primitive.
+
+   typeof []             // "object"
+   Array.isArray([])     // true
+
+   typeof (() => {})     // "function"
+
+5. SDET EXAMPLE
+
+   Suppose an API contract says employeeId must be a number.
+   If the API returns "101", a type assertion catches the issue
+   even though the value looks like a number.
+
+   expect(typeof body.employeeId).toBe("number");
+
+SHORT INTERVIEW ANSWER
+
+“JavaScript has seven primitive types: string, number, boolean,
+undefined, null, bigint, and symbol. It also has the Object type,
+which includes arrays and functions. JavaScript is dynamically
+typed, so the type belongs to the value.”
+
+===============================================================================================
+4)Difference between == and ===?
+
+“== is loose equality and can perform type coercion. === is strict equality and does not perform type coercion. I generally use === in test code so an unexpected data type cannot silently pass the comparison.”
+
+===============================================================================================
+
+5)What is the hoisting?
+Hoisting means accessing a variable or function before
+its declaration in the code.
+
+e.g:
+
+console.log(browser); // undefined
+var browser = "Chromium";
+
+runTest(); // Test started
+function runTest() {
+  console.log("Test started");
+}
+
+console.log(username); // ReferenceError
+let username = "Admin";
+
+===============================================================================================
+6)Scope in javscript?
+
+JavaScript has global, module, function, and block scope. Inside a function, var is scoped to the whole function, while let and const are scoped to the block where they are declared. For example, in a Playwright test file that uses import, a top-level const belongs to that module.
+
+function runTest() {
+    if (true) {
+        var status = "Passed";
+        const testName = "Login test";
+        console.log(testName); // Login test
+    }
+
+    console.log(status); // Passed
+    // console.log(testName); // ReferenceError
+}
+
+runTest();
+// console.log(status); // ReferenceError
+
+===============================================================================================
+7)Difference between Function Declaration and
+   Function Expression?
+
+ Function Declaration:
+   A function defined using the "function" keyword with
+   a function name.
+
+   Example:
+
+   function login() {
+   console.log("Login");
+   }
+
+   Function Expression:
+   A function assigned to a variable.
+
+   Example:
+
+   const login = function() {
+   console.log("Login");
+   };
+===============================================================================================
+8)What are Arrow Functions?
+
+ Arrow functions are a shorter way to write functions.
+
+   Example:
+
+   const add = (a, b) => a + b;
+===============================================================================================
+9) Difference between null and undefined?
+
+    null:
+    Represents an intentional absence of value.
+
+    undefined:
+    Represents a variable that has been declared but has
+    not been assigned a value.
+===============================================================================================
+10)what is NAN
+
+NaN stands for Not a Number. In JavaScript, it’s a special value you can get when a calculation or a conversion to a number fails.
+
+console.log(Number("hello")); // NaN
+console.log(0 / 0);           // NaN
+console.log(typeof NaN);      // "number"
+
+Even though NaN represents an invalid numeric result, it belongs to JavaScript’s number type.
+How do you check for NaN?
+Use Number.isNaN(). Comparing with === fails because NaN is unequal to every value, including itself.
+
+NaN === NaN;             // false
+Number.isNaN(NaN);       // true
+Number.isNaN("hello");   // false
+
+
+
+OR
+
+
+    NaN = Not a Number.
+
+    It represents an invalid numeric operation.
+
+===============================================================================================
+11) What is Type Coercion?
+
+ Type coercion is JavaScript automatically converting
+    one data type into another when required.
+
+    Example:
+
+    console.log("shree" + 2);
+
+===============================================================================================
+12)Difference between map(), filter(), and reduce()?
+
+map(), filter(), and reduce() are JavaScript array methods. I use map() to transform each item, filter() to keep items that match a condition, and reduce() to combine all items into one final result.
+
+For example, if an API returns a list of employees, I use map() to extract their IDs, filter() to get only active employees, and reduce() to count how many employees belong to each department.
+
+If the interviewer asks how reduce() works
+reduce() carries a value called an accumulator from one item to the next. In the employee example, I start with an empty object and update the department count for each employee. The final object contains the counts for all departments.
+
+====================================================================================
+13) Difference between forEach() and map()?
+
+I use forEach() when I want to perform an action for every item, like logging each test result. I use map() when I need a new array, like extracting employee IDs from a list of API response objects. forEach() ignores what the callback returns, while map() collects those returned values into a new array.
+
+const numbers = [1, 2, 3];
+
+// Print each number
+numbers.forEach(number => console.log(number));
+
+// Create a new array with doubled values
+const doubled = numbers.map(number => number * 2);
+console.log(doubled); // [2, 4, 6]
+
+====================================================================================
+14)What is the return type of split()?
+
+ Answer: Array
+
+====================================================================================
+15) What is the return type of join()?
+
+ Answer: String
+====================================================================================
+16) What is Template Literal?
+
+ Template literals are strings declared using backticks.
+
+    Example:
+
+    let name = "Suraj";
+
+    console.log(`Hello ${name}`);
+
+
+====================================================================================
+17) What is Destructuring?
+
+ Destructuring is extracting values from arrays or
+    objects in a clean way.
+
+    Example:
+
+    let arr = [10, 20];
+
+    let [a, b] = arr;
+
+====================================================================================
+18)Difference between Spread and Rest Operator?
+
+
+    SPREAD OPERATOR (...):
+
+    Used to expand elements of an array or object.
+
+    Example:
+
+    const arr1 = [1, 2, 3];
+
+    const arr2 = [...arr1, 4, 5];
+
+    console.log(arr2);
+
+    REST OPERATOR (...):
+
+    Used to collect multiple values into a single array.
+
+    Example:
+
+    function sum(...numbers) {
+    return numbers.reduce((acc, num) => acc + num, 0);
+    }
+
+    console.log(sum(1, 2, 3, 4));
+
+====================================================================================
+19)
+====================================================================================
+
+====================================================================================
+
+====================================================================================
+

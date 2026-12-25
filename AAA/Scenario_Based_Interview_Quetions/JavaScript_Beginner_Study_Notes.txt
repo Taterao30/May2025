@@ -1,0 +1,4055 @@
+JAVASCRIPT BEGINNER STUDY INDEX
+===============================
+
+Start at lesson 01 and follow the numbered topics. Each lesson points to
+the original session file. When a lesson lists more than one file, read
+them in the order shown. Files that import each other share a folder.
+
+In the extracted ZIP, open 00 - Start Here.txt first. Each topic folder
+contains numbered lesson folders. package.json sits at the ZIP root so
+its ES module settings apply to the JavaScript examples.
+
+From the extracted ZIP root, run your first example with Node.js:
+  node "01 - Getting started/01 - Hello World and console output/test.js"
+
+The original class examples may include deliberate errors, repeated
+declarations or demonstrations intended to be read in smaller blocks.
+
+JavaScript topics adapted from Naveen AutomationLabs' course outline:
+https://naveenautomationlabs.com/playwright-training/
+Syllabus topic to prepare separately: the Map and Set collection types.
+
+01 - Getting started
+  01. Hello World and console output
+      test.js
+  02. Project settings and ES module mode
+      package.json (ZIP root)
+
+02 - Variables, types and operators
+  03. Variables and data types
+      datatype.js
+  04. BigInt
+      bigint.js
+  05. Arithmetic and remainder
+      mathOperators.js
+  06. Concatenation and type conversion
+      concat.js
+  07. Template literals
+      templateLiterals.js
+  08. Escape characters
+      JS_EscapeCharacter.png (open from the ZIP)
+  09. Increment and decrement
+      incrementalDecremental.js
+  10. Increment and decrement practice
+      incrdecrinterview.js
+  11. Loose and strict equality
+      compare.js
+
+03 - Conditions and loops
+  12. If, else if and else
+      conditionaloperators.js
+  13. Truthy and falsy values
+      falsevalues.js
+  14. Switch and case
+      switchcase.js
+  15. Ternary operator
+      ternary.js
+  16. For, while and do while loops
+      loops.js
+
+04 - Arrays
+  17. Create and read arrays
+      array.js
+  18. Iterate through arrays
+      arrayIterate.js
+  19. Two-dimensional arrays
+      twodimarray.js
+
+05 - Functions
+  20. Function declarations, parameters and returns
+      functions.js
+  21. Function calls, JSDoc and the call stack
+      functionconcept.js
+  22. Default parameters
+      defaultparam.js
+  23. Function expressions
+      functionexpression.js
+  24. Anonymous functions
+      annonymousfunctions.js
+  25. Arrow functions and rest parameters
+      arrowfunction.js
+  26. Immediately invoked function expressions
+      IIFE.js
+
+06 - Objects and destructuring
+  27. Object properties and nested data
+      objects.js
+  28. Iterate through object properties
+      objectIteration.js
+  29. Object methods and nested destructuring
+      objectfunctions.js
+  30. Pass objects to functions and destructure parameters
+      callbyref.js
+  31. Copy objects and use spread
+      objectcopy.js
+  32. Object references and merging with spread
+      objectrefchange.js
+
+07 - Callbacks and array methods
+  33. Callbacks and higher-order functions
+      callbackfunc.js
+  34. Array methods including push, pop and forEach
+      arrayfunctions.js
+  35. Map, filter and reduce array methods
+      arraymapfilterreduce.js
+
+08 - Modules
+  36. Named, default and namespace imports and exports
+      utils.js
+      StringUtils.js
+      app.js
+
+09 - Classes and objects
+  37. Classes, constructors and imports
+      classconcept.js
+      myuser.js
+      testemp.js
+  38. Static properties and methods
+      classwithstatic.js
+  39. Encapsulation and private fields
+      encapsulation.js
+  40. Inheritance
+      inheritance.js
+
+10 - Asynchronous JavaScript
+  41. Asynchronous callbacks and callback hell
+      callbackhell.js
+  42. Promise states, then, catch and finally
+      Promises.js
+  43. Promise chaining with a coffee machine example
+      coffeemachinewithPromises.js
+  44. Async and await
+      asyncawait.js
+  45. Promise combinators
+      PromisesMethods.js
+  46. Promise combinators visual reference
+      promises_Methods_combinators.html (open from the ZIP)
+
+48 text files and 2 visual references from the original ZIP.
+
+ORIGINAL SESSION TEXT
+=====================
+Each block keeps the original file text. Open the PNG and HTML references from the ZIP.
+
+========================================================================
+01. Hello World and console output | test.js
+========================================================================
+
+
+console.log('hello world');
+
+console.log(10);
+
+
+console.log(100000);
+
+========================================================================
+02. Project settings and ES module mode | package.json
+========================================================================
+{
+  "name": "aprilbatch2026jssessions",
+  "version": "1.0.0",
+  "description": "this is used to create my JS coding practice",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Naveen Khunteta",
+  "type": "module"
+}
+
+========================================================================
+03. Variables and data types | datatype.js
+========================================================================
+
+
+//data types: type of data
+//1. Primitive Data type: memory is fixed - pre defined data types
+//number
+//string
+//boolean: true/false
+//BigInt
+//undefined
+//null
+
+
+//2. Non Primitve Data type: Reference Type memory is not fixed(dynamic):
+//Array
+//objects
+//functions
+//map/list/set
+
+
+//3 indentifiers: var, let, const
+//1. number:
+//size: 8 bytes = 8x8 = 64 bits
+// let x = 10;
+// console.log(x);
+// console.log(typeof x);
+
+// let y = 12.33;
+// console.log(y);
+// console.log(typeof y);
+
+// let i = -100;
+// console.log(i);
+// console.log(typeof i);
+
+// //2. string/characters: 
+// // "" and ''
+// //size: for each char 2 bytes
+// let name = 'Naveen'; //6x2 = 12 bytes
+// console.log(name);
+// console.log(typeof name);
+
+// let mesg = 'welcome to NAL';
+// console.log(mesg);
+// console.log(typeof mesg);
+
+// let m1 = '$';//2 bytes
+// console.log(m1);
+// console.log(typeof m1);
+
+// let m2 = '10000';
+// console.log(typeof m2);
+
+// let m3 = 10000;
+// console.log(typeof m3);
+
+// let test = "i love javascript coding";
+// console.log(test);
+// console.log(typeof test);
+
+// //
+
+// let p;
+// console.log(p); //undefined
+// console.log(typeof p);//undefined
+
+// //3. boolean: true/false
+// //4 bytes
+// let flag = true;
+// console.log(flag);
+// console.log(typeof flag);
+
+// let isElementExist = false;
+// console.log(isElementExist);
+
+// //4. undefined: 
+// //size: 0 bytes
+// let firstName = undefined;//0
+// console.log(firstName);
+// console.log(typeof firstName);
+
+// firstName = 'Pooja';//10 bytes
+// console.log(firstName);
+// console.log(typeof firstName);
+
+// //null: no values
+// //size: 0 bytes
+// let obj = null;
+// console.log(obj);
+// console.log(typeof obj);//object //existing bug in JS..legacy bug
+
+// //Re-initialization:
+// let c = 10;
+// c = 20;
+// c = 30;
+// c = 100;
+// c = 'naveen';
+// console.log(c);
+
+
+// //var -- old js way of declaring the variables
+// var i = 10;
+// var i = 20;
+// console.log(i);
+
+// var lastName = 'sharma';
+// var toolName = 'Playwright';
+// var toolName = 'Selenium';
+// console.log(toolName);
+
+// //const... fixed value:
+// const pi = 3.14;
+// console.log(pi);
+// console.log(typeof pi);
+// pi = 5.56;
+// console.log(pi);
+
+// const trainerName = 'Naveen';
+// trainerName = 'Asha';
+// console.log(trainerName);
+
+// const title = 'LoginPage';
+// console.log(title);
+
+
+//const: 
+// redeclaration: No
+// reassignment: no
+
+//let:
+// redeclaration: No
+// reassignment: Yes
+
+//var: not a good practice
+// redeclaration: Yes
+// reassignment: Yes
+
+
+//Hoisting: 
+console.log(m);
+let m;
+console.log(m);
+m = 10;
+console.log(m);//10
+
+//var: allowed -- undefined -- no error
+//let: not allowed
+//const: not allowed
+
+========================================================================
+04. BigInt | bigint.js
+========================================================================
+
+
+console.log(Number.MAX_SAFE_INTEGER);
+//9007199254740991
+
+console.log(9007199254740991 + 12232);
+
+//2^53-1
+
+let num = 100n;
+console.log(typeof num);//bigint
+console.log(num);
+
+let n1 = BigInt(2000);
+console.log(n1);
+console.log(typeof n1);
+
+
+//console.log(num + 10);//100n + 10
+console.log(num + 10n);//100n + 10n = 110n
+
+console.log(10n * 2n);
+
+console.log(10n / 2n);
+
+console.log(-10n);
+
+console.log(90071992547409911212n + 1212121n);
+
+console.log(+"100n" + 10n);//100 + 10n
+
+
+let phone = "9876765432";
+//SSN, Aadhar card, CC, Debit, FAX, 
+//string
+
+let ssn = "121212121212";
+//let cc = "1213 1212 3434 5454";
+let tel = "+101 (2343-2323-12)";
+
+let cc = "1213 1212 3434 5454";
+console.log(cc.length);
+
+console.log(phone.length);
+console.log(tel.length);
+
+========================================================================
+05. Arithmetic and remainder | mathOperators.js
+========================================================================
+
+
+
+console.log(1 + 1);
+console.log(1 - 1);
+console.log(10 / 2);
+console.log(10 / 3);
+console.log(5 / 2);
+
+console.log(5.0 / 2);
+console.log(5.0 / 2.0);
+console.log(5 / 2.0);
+
+console.log(0 / 9);//0
+console.log(9 / 0);//Infinity
+console.log(9.2 / 0); //Infinity
+console.log(9.2 / 0.0); //Infinity
+console.log(0 / 0); //NaN
+console.log(0.0 / 0.0);//NaN
+
+console.log(10 % 2);
+console.log(10 % 3);
+console.log(100 % 4);
+
+========================================================================
+06. Concatenation and type conversion | concat.js
+========================================================================
+
+let x = 100;
+let y = 200;
+
+let a = 'selenium';
+let b = 'playwright';
+
+console.log(x + y);
+console.log(a + b);//seleniumplaywright
+console.log(x + a);//100selenium
+console.log(a + y);//selenium200
+
+console.log(x + y + a + b);//300seleniumplaywright
+
+console.log(a + b + x + y);//seleniumplaywright100200
+
+console.log(a + b + (x + y));//seleniumplaywright300
+
+console.log(`${a}${b}${x + y + 80}`);
+
+console.log(x + y + a + b + x + y);//300seleniumplaywright100200
+
+console.log(1 + "1");//11
+console.log("1" + 1);//11
+console.log(1 + 1);
+console.log("1" + "1");//11
+
+console.log("--------------");
+
+console.log(1 - "1"); //1 - 1 = 0
+console.log("5" - 2); //5 - 2 = 3
+console.log("10" - "4"); //10 - 4 = 6
+console.log("hello" - 2); //NaN -- not a number
+console.log(10 - "naveen");//NaN
+
+
+console.log("--------------");
+
+console.log(10 / "2"); //10 / 2 = 5
+console.log("20" / "5"); //20 / 5 = 4
+console.log("20" / "testing"); //NaN
+
+console.log("--------------");
+
+console.log(10 * "2"); //10 * 2 = 20
+console.log(10 * "hello"); //NaN
+
+//exponential **
+console.log(2 ** 3);//2x2x2=8
+console.log("2" ** 3);// 2 ** 3 = 8
+
+
+//Unary Plus (+): converts to a number:
+console.log(+"42" + 5);//42 + 5 = 47
+let d = "45";
+console.log(+d + 10);
+
+let totalAmount = "2000";
+console.log(+totalAmount + 200); //2000 + 200 = 2200
+
+//Unary Negation (-) : 
+console.log(-"42" + 100); //-42 + 100=58
+console.log(-"130" - 20);//-130 - 20 = -150
+
+let salary = "30000";
+console.log(+salary + 2000);
+
+console.log(100 - -"40");//100 - -40 => 100+40 = 140
+
+console.log(1 + +"2");//1 + +2 = 3
+
+console.log(+"hello" + 2);
+
+
+let marks = "-100";
+console.log(-marks + 20);
+
+
+
+let number = '100';
+console.log(`${-number + 20}`);
+
+
+
+========================================================================
+07. Template literals | templateLiterals.js
+========================================================================
+
+
+//Template Literals : backtick : ``
+//'' "" ``
+
+let mesg = `this my js code and I love it`;
+console.log(mesg);
+
+let address = `101 new bhuilding
+whitefield, east bangalore
+banaglore 56990 
+Karnatana, India`;
+
+console.log(address);
+
+let a = 100;
+let b = 200;
+
+console.log('the value of a: ' + a);
+console.log('the value of b: ' + b);
+console.log('the sum is : ' + (a + b));
+
+console.log(`the value of a is ${a}`);
+console.log(`the value of b is ${b}`);
+console.log(`the sum is = ${a + b}`);
+
+console.log(`the result is ${a}${b}`);
+
+let name = 'Garima';
+let age = 30;
+let salary = 34.44;
+
+console.log(`the emp name is "${name}" and age is ${age} and salary ${salary}`);
+
+console.log('I love \'javascript\' coding');
+
+//I love 'javascript' coding
+
+console.log(`I love 'Javascript' coding `);
+
+console.log("I love 'javascript' coding");
+
+
+let username = 'Virat Kohli';
+//input[text()='Virat Kohli']
+
+console.log("//input[text()='Virat Kohli']");
+
+console.log(`//input[text()="${username}"]`);
+
+// hi it's my js code
+console.log("hi it's my js code");
+console.log(`hi it's my js code`);
+
+
+
+
+========================================================================
+09. Increment and decrement | incrementalDecremental.js
+========================================================================
+
+
+//++ and --
+
+//1. post(later) increment:
+//first assign and increase
+let a = 1;
+let b = a++;
+
+console.log(a);//2
+console.log(b);//1
+
+let x = -99;
+let y = x++;
+
+console.log(x);
+console.log(y);
+
+let num = 10;
+console.log(num++);//10
+
+console.log(num);
+
+
+//2. pre(before) increment: 
+//first increase and then assign
+let m = 1;
+let n = ++m;
+console.log(m);
+console.log(n);
+
+let u = -1000;
+let v = ++u;
+console.log(u);
+console.log(v);
+
+//3. post(later) decrement:
+let w = 2;
+let r = w--;
+console.log(w);//1
+console.log(r);//2
+
+//4. pre(first) decrement:
+let s = 2;
+let c = --s;
+console.log(s);//1
+console.log(c);//1
+
+
+let pop = 10;
+console.log(++pop);
+console.log(pop);
+
+
+let rest = -9;
+console.log(--rest);
+console.log(rest);
+
+========================================================================
+10. Increment and decrement practice | incrdecrinterview.js
+========================================================================
+
+
+// let i = 11;
+// let j = i++ + ++i;
+
+// console.log(i);
+// console.log(j);
+
+// console.log('--------');
+
+// let a = 11, b = 22, c;
+// c = a + b + a++ + b++ + ++a + ++b;
+
+// console.log(a);//13
+// console.log(b);//24
+// console.log(c);//103
+
+
+// let i = 0;
+// let j = i++ - --i + ++i - i--;
+
+// console.log(i);
+// console.log(j);
+
+
+let i = 1, j = 2, k = 3;
+let m = i-- - j-- - k--;
+
+console.log("i=" + i);
+console.log("j=" + j);
+console.log("k=" + k);
+console.log("m=" + m);
+
+
+
+let m = 0, n = 0;
+let p = --m * --n * n-- * m--;
+
+
+console.log(p);//1
+console.log(m);//-2
+console.log(n);//-2
+
+let d = 1.5, D = 2.5;
+console.log(d++ + ++D); //1.5 + 3.5 = 5
+
+
+console.log(++true);
+
+console.log(7n / 2n);//3n
+
+let pop = 10n;
+console.log(++pop);
+
+let bill = 1000;
+console.log(String(bill));
+//number to string:
+let finalBill = bill + "";
+console.log(typeof finalBill);//string
+
+let marks = "100";
+//string to number:
+console.log(+marks + 20);//100+20=120
+
+let marks = 100;
+//number to string
+console.log("" + marks);//"100"
+console.log(typeof marks);//number
+
+let myNum = 1000n;
+console.log(myNum + "" + 200);//"1000"+200=1000200
+
+console.log(typeof myNum);
+
+
+console.log(myNum + 10n);//1010n
+
+//string + anything ===> string
+//anything + stirng ===> string
+//string + string ===> string
+//number + number ===> number
+//bigint + bigint ==> bigint
+//bigint + number ==> error
+
+//EsLint
+
+let distance = 100000000n;//bigInt
+//dribver.fe(...).sendkeys(distance+"");//100000000
+
+console.log(typeof test);//bigint
+console.log(test);//100n
+//100n --> string : "100"
+
+console.log(+"100n" + 10);//NaN + 10 = Nan
+
+console.log(10 !== "10");
+
+========================================================================
+11. Loose and strict equality | compare.js
+========================================================================
+
+
+//==  vs ===
+// == loose equality : it will check only the value
+// === strict equality : it will check value + type
+
+console.log(10 == 10);
+console.log(10 == "10");//10 == 10 ==> true
+console.log("10" == 10); //10 == 10 ==> true
+
+console.log(10 === 10); //true
+console.log("10" === 10); //string === number ==> false
+
+//true = 1
+//false = 0
+console.log(true == 1); //1 ==1
+console.log(true === 1);//boolean bs number
+console.log(false == 0); //0==0 true
+console.log(0 === false);
+
+console.log("" == 0); //0 == 0
+console.log("" === 0); //
+console.log([] == 0); //0 == 0
+console.log([] === 0);//false
+
+let n1 = 10;
+let n2 = "10";
+console.log(n1 == n2);
+console.log(n1 === n2);
+
+console.log(null == undefined); //true
+console.log(null === undefined);//false
+
+console.log(typeof null);//object
+console.log(typeof undefined);//undefined
+
+console.log([] == ""); //0 == 0 true
+console.log([] === ""); //object === string
+console.log([] == []); //121212 == 1212343
+
+console.log([] === []); //121212 == 1212343 //false
+
+console.log(typeof []); //object
+
+console.log("" == ""); //0 == 0 : true
+console.log([] == []); //
+
+
+
+
+
+
+
+========================================================================
+12. If, else if and else | conditionaloperators.js
+========================================================================
+
+
+
+
+console.log(10 === 10);
+
+console.log(10 > 5);
+console.log(true === true);
+
+let age = 10;
+
+if (age >= 16) {
+    console.log('you are eligible for voting');
+}
+else {
+    console.log('you are not eligible for voting');
+}
+
+if (true) {
+    console.log('hello NAL');
+}
+else { //dead code/unreachable
+    console.log('Bye!!');
+}
+
+if (false) { //dead code/unreachable
+    console.log('hello NAL');
+}
+else {
+    console.log('Bye!!');
+}
+
+//
+let isElementPresnet = false; //web page
+
+if (isElementPresnet) {
+    console.log('click on the element');
+}
+else {
+    console.log('ele is missing on the page...');
+}
+
+// cross browser logic:
+
+let browser = 'chrome';
+
+if (browser === 'chrome') {
+    console.log('launch chrome');
+}
+if (browser === 'firefox') {
+    console.log('launch firefox');
+}
+if (browser === 'edge') {
+    console.log('launch edge');
+}
+if (browser === 'safari') {
+    console.log('launch safari');
+}
+else {
+    console.log('plz pass the right browser....');
+}
+
+//if - else if:
+
+let browser = 'ie';
+
+if (browser === 'chrome') {
+    console.log('launch chrome');
+}
+else if (browser === 'ie') {
+    console.log('launch ie');
+}
+else if (browser === 'firefox') {
+    console.log('launch firefox');
+}
+else if (browser === 'edge') {
+    console.log('launch edge');
+}
+else if (browser === 'safari') {
+    console.log('launch safari');
+}
+else {
+    console.log('plz pass the right browser....');
+}
+
+//switch -- case: break
+
+
+
+
+========================================================================
+13. Truthy and falsy values | falsevalues.js
+========================================================================
+
+
+//falsy values: 8 values:
+//true: 1
+//false, 0, -0, 0n, "", null, undefined, NaN
+//only applicable in the context of if-else
+
+if ("naveen") {
+    console.log('hi');
+}
+else {
+    console.log('bye');
+}
+
+
+========================================================================
+14. Switch and case | switchcase.js
+========================================================================
+
+let browser = 'chrome';
+
+switch (browser) {
+    case 'chrome':
+        console.log('launch chrome');
+        break;
+    case 'edge':
+        console.log('launch edge');
+        break;
+    case 'safari':
+        console.log('launch safari');
+        break;
+
+    case 'brave':
+        console.log('launch brave');
+        break;
+    case 'opera':
+        console.log('launch opera');
+        break;
+
+    default:
+        console.log('invalid browser...plz pass the right browser..');
+        break;
+
+}
+
+
+//0 to 100
+let marks = 10;
+switch (marks) {
+    case 10:
+        console.log('pass');
+        break;
+
+    default:
+        break;
+}
+
+let flag = true;
+switch (flag) {
+    case true:
+
+        break;
+
+    default:
+
+        break;
+}
+
+// //switch case use cases:
+// //1. cross browser
+// //2. multi env: QA, DEV, STAGE, UAT, PROD
+// //3. multi user (RBAC): user, admin, customer, vendor, partner
+// //4. Localization: eng, spanish, arabic, chinese
+// //5. uber: booking: mini, sedna, suv, luxury, 
+// //6. payment: upi, cc, db, paypal, stripe, wire
+// //7. api status code: 200, 400, 500, 300
+// //8. OS: mac, windows, linux, cloud, server
+// //9. laon type: home, car, edu
+//10. AB testing
+
+
+
+//a e i o u - vowels
+let ch = 'x';
+switch (ch) {
+    case 'a':
+    case 'e':
+    case 'i':
+    case 'o':
+    case 'u':
+        console.log(ch + '  is a vowel');
+        break;
+
+    default:
+        console.log(ch + ' is a consonant');
+        break;
+}
+
+========================================================================
+15. Ternary operator | ternary.js
+========================================================================
+
+
+//ternary operator --> ? :
+
+let amount = 5;
+let flag = amount >= 10 ? 'naveen' : 'waseem';
+console.log(flag);
+
+let element = 'link';
+let action = element === 'link' ? 'click' : 'ignore';
+console.log(action);
+
+console.log(100, 'naveen', 12.33, true, 'IBM');
+console.log(100);
+
+let name = 'poonam';
+let age = 30;
+let salary = 33.44;
+let isActive = true;
+
+console.log(name, age, salary, isActive);
+console.log(name + age + salary + isActive);
+console.log('user data ', name, age);
+
+
+let bill = 50;
+let flag = (bill >= 50) ? true : bill > 1 ? 'hi' : 'bye';
+console.log(flag);
+
+
+let age = 20;
+let name = 'xyz';
+console.log(age, '\n', name);
+
+========================================================================
+16. For, while and do while loops | loops.js
+========================================================================
+
+
+//1 to 10:
+//while, for, do-while
+
+//while:
+
+let i = 1;
+while (i <= 10) {
+    console.log(i);//1 2 3 4...6.7.8 9 10
+    i++;//11
+    //++i;
+    // i = i + 1;
+}
+
+//
+while (true) {
+    console.log('welcome to NAL');
+    break;
+}
+
+//10 to 1
+let j = 10;
+while (j >= 1) {
+    console.log(j);//10 9 8 7 6 5 4 3 2 1
+    j--;//0
+}
+
+//
+let l = 1;
+while (l <= 10) {
+    console.log(l);//1
+    if (l === 5) {
+        console.log('bye!!');
+        break;
+    }
+    l++;
+}
+
+//for loop:
+//1 to 10:
+for (let m = 1; m <= 10; m++) {
+    console.log(m);
+}
+
+//interview question
+for (; ;) {
+    console.log('welcome to Hotel Taj');
+    break;
+}
+
+
+for (let n = 1; n <= 100; n++) {
+    console.log(n);
+    if (n % 5 === 0) {
+        console.log('hi');
+    }
+
+}
+
+
+//while vs for loop:
+//while use cases: when number of iterations are not fixed
+//wait for element on the page: 
+//wait for page loading: 
+//webtable pagination: back 1 2 3 4..7.10 next
+//infinite scrolling: 
+//calendar: march 2027
+//carousel: 
+
+//for loop use cases: when number of iterations are fixed
+//month dropdown jan to dec: 1 to 12
+//day: 1 to 31
+//footer links
+//array : 5 : 0 to 4
+
+
+//for .. of
+//for .. in 
+//foreach method
+
+
+console.log('hello');
+process.stdout.write('hello');
+
+
+let name = 'naveen';
+while (name === 'naveen') {
+    console.log(name);
+    break;
+}
+
+
+//do-while loop:
+//1 to 10:
+let p = 1;
+do {
+    console.log(p);// 1
+    ++p;
+    break;
+}
+while (p <= 10);//T
+
+//10 to 1:
+
+//use cases: do-while: iterations are not fixed....
+//waiting for the element: is already on the page
+
+
+
+========================================================================
+17. Create and read arrays | array.js
+========================================================================
+
+
+//Array: collections of data:
+//data: similar data type : Homogeneous 
+//data: different data type : Hetrogenous
+
+let num = [1, 2, 3, 4, 5]; //5; 0-4
+console.log(num.length);
+
+let len = num.length;
+console.log("Hi = ", len - 1);
+console.log("Li = ", 0);
+
+console.log(num[0]);
+console.log(num[4]);
+console.log(num[5]);//undefined
+console.log(num[10]);//undefined
+console.log(num[-1]);//undefined
+
+console.log('-------------');
+console.log(num);
+num[0] = 10;
+num[4] = 50;
+console.log(num);
+
+console.log('-------------');
+console.log(num);
+num[10] = 100;
+console.log(num);
+console.log(num.length);
+
+console.log(num[5]);
+
+num[50] = 1000;
+console.log(num);
+console.log(num.length);
+
+
+console.log('-----------');
+
+let marks = [10, 20, 30, 40];
+
+console.log(marks);
+
+marks[-1] = 5;
+
+console.log(marks);
+
+console.log(marks.length);//4
+
+console.log(marks[-1]);
+//key: value
+//-1: 5
+
+marks[-100] = 9000;
+console.log(marks);
+
+console.log(marks.length);
+
+marks[100] = 400;
+console.log(marks);
+console.log(marks.length);
+
+//string array:
+let products = ['macbook pro', 'imac', 'iphone 17', 'canon', 'macbook air'];
+console.log(products);
+console.log(products.length);
+
+console.log(typeof products); //object
+
+//emp data:
+let empData = ['vivek', 30, 23.44, true];
+console.log(empData);
+console.log(empData[0]);
+
+//---------------------//
+
+
+
+let number = [10, 20, 30, 40, 50, 60, 70, 80];
+console.log(number);
+
+
+//iterate the array: using for loop:
+for (let i = 0; i <= number.length - 1; i++) {
+    console.log(number[i]);
+}
+
+console.log('-----------------');
+
+for (let i = number.length - 1; i >= 0; i--) {
+    console.log(number[i]);
+}
+
+//for .. of
+// for ..in
+//forEach
+//map, reduce, fitler
+
+
+let pop = [];
+//console.log(pop.length);//0
+
+pop[100] = 1000;
+// console.log(pop.length);
+// console.log(pop);
+
+for (let i = 0; i <= pop.length - 1; i++) {
+    console.log(pop[i]);
+}
+
+
+
+
+let num = [1, 2, 3, 4, 5];
+
+let i = 0;
+while (i <= num.length - 1) {
+    console.log(num[i]);
+    i++;
+}
+
+
+//for ...of
+//for each
+//for .. in
+
+
+let arr = [1, 2, 3, 4, 5];
+arr[-1] = 100;
+arr[-2] = 300;
+console.log(Object.getOwnPropertyNames(arr));
+
+
+========================================================================
+18. Iterate through arrays | arrayIterate.js
+========================================================================
+
+let products = ['macbook pro', 'imac', 'iphone 17', 'canon', 'macbook air'];//0-4: 5
+
+console.log(products);
+
+//1. index based loop:
+for (let i = 0; i <= products.length - 1; i++) {
+    console.log(products[i]);
+    if (products[i] === 'iphone 17') {
+        console.log('found the product');
+        break;
+    }
+}
+
+console.log('-----------');
+
+//2. for .. of loop:
+for (let e of products) {
+    console.log(e);
+    if (e === 'iphone 17') {
+        console.log('found the product');
+        break;
+    }
+}
+
+console.log('-----------');
+
+//Reverse order:
+for (let i = products.length - 1; i >= 0; i--) {
+    console.log(products[i]);
+}
+
+//using for ... of loop:
+
+
+
+//
+let num = [1, 2, 3, 4, 5]; //5; 0-4
+
+for (let e of num) {
+    console.log(e);
+}
+
+//for ... of
+let empData = ['Tom', 34.44, true, 101, 'Pune'];
+console.log(empData);
+
+for (let e of empData) {
+    console.log(e);
+}
+
+console.log(empData);
+
+//for ... in
+let prods = ['macbook pro', 'imac', 'iphone 17', 'canon', 'macbook air'];//0-4: 5
+
+for (let e in prods) {
+    console.log(prods[e]);
+}
+
+
+
+========================================================================
+19. Two-dimensional arrays | twodimarray.js
+========================================================================
+
+
+//two Dim: 2D array:
+let num = [
+    [1, 2, 3, 4],
+    [10, 20, 30, 40],
+    [100, 200, 300, 400]
+];
+//3x4
+// console.log(num[0][0]);
+// console.log(num[0][3]);
+// console.log(num[2][3]);
+// //console.log(num[3][3]);
+
+// console.log(num.length);//row count=3
+// console.log(num);
+
+//print/iterate the 2D array:
+for (let i = 0; i <= num.length - 1; i++) {
+    for (let j = 0; j <= num[i].length - 1; j++) {
+        process.stdout.write(num[i][j] + ' ');//1
+    }
+    console.log();//new line
+}
+console.log('===============');
+//for .. of loop:
+for (let u of num) {
+    for (let v of u) {
+        process.stdout.write(v + ' ');
+    }
+    console.log();
+}
+
+
+//jagged array:
+let data = [
+    [1, 2, 3, 4, 5],
+    [10, 20, 30],
+    [100, 200],
+    [1000]
+];
+
+console.log(data);
+
+for (let u of data) {
+    for (let v of u) {
+        process.stdout.write(v + ' ');
+    }
+    console.log();
+}
+console.log('---------------');
+for (let i = 0; i <= data.length - 1; i++) {
+    for (let j = 0; j <= data[i].length - 1; j++) {
+        process.stdout.write(data[i][j] + ' ');//1
+    }
+    console.log();//new line
+}
+
+//
+let prods = ['macbook pro', 'imac', 'iphone 17', 'canon', 'macbook air'];//0-4: 5
+
+//reverse order: using for .. of loop:
+
+let count = prods.length - 1;//4
+for (let e of prods) {
+    e = count;
+    console.log(prods[e]);//macbook air
+    count--;
+}
+
+//for .. in loop:
+
+//1d: 1 for loop
+//2d: 2 for loops
+//3d: 3 for loops
+//nd: n for loops
+
+
+console.log(typeof prods);
+
+
+
+
+let numarray = [4, 6, 7, 8];
+numarray[-1] = 100;
+numarray[-100] = 200;
+
+console.log(numarray);
+
+console.log(Object.getOwnPropertyNames(numarray));
+
+console.log(numarray.length);
+
+
+
+
+let prods = ['macbook pro', 'imac', 'iphone 17', 'canon', 'macbook air'];//0-4: 5
+
+let count = prods.length - 1; //4
+for (let x in prods) {
+    x = count;
+    console.log(prods[x]);
+    count--;
+}
+
+
+let testing = [
+    [
+        [1, 2, 3],
+        [2, 3, 4]
+    ],
+
+    [
+        [1, 2, 3],
+        [2, 3, 4]
+    ],
+
+    [
+        [1, 2, 3],
+        [2, 3, 4]
+    ],
+
+]
+
+
+// let prods = ["mac", "pen", "ipad"]
+// prods[-1] = "hi";
+
+// console.log(prods[-1]);
+
+// console.log(prods);
+// let count = prods.length - 1; //2
+
+// for (let e in prods) {
+//     e = count;//-1
+//     console.log(prods.at(e));
+//     count--;
+// }
+
+========================================================================
+20. Function declarations, parameters and returns | functions.js
+========================================================================
+
+//a piece of code which is doing something/logic...resuable
+
+//function/method
+//function without class : function
+//function within a class: method
+
+//1. simple function: 
+//zero input param, no return (void)
+
+function test() {
+    console.log('hello test');
+}
+
+console.log(typeof test); //function
+
+//call function:
+test();
+console.log('bye!!!');
+
+function click() {
+    console.log('click on the element');
+}
+click();
+
+//2. zero input, but some return:
+//zero input param; return type: number
+function getNumber() {
+    console.log('getting some number');
+    return 100;
+}
+
+console.log(getNumber());
+let res = getNumber();
+console.log(res + 100);
+
+//name: launchBrowser, type: boolean; ip param: 0
+function launchBrowser() {
+    console.log('launching chrome');
+    return false;
+}
+
+let isLaunched = launchBrowser();
+console.log(isLaunched);
+
+if (isLaunched) {
+    console.log('enter the url: https://www.google.com');
+}
+else {
+    console.log('no need enter url');
+}
+
+function getTrainerName() {
+    return 'Naveen';
+}
+
+let name = getTrainerName();
+console.log(name);
+console.log(getTrainerName);
+console.log(typeof getTrainerName); //function
+
+//3. some input param and some return:
+//input params: 2; return type: any
+function add(x, y) {
+    console.log('adding two numbers....');
+    let z = x + y;
+    return z;
+}
+
+let m1 = add(10, 20);
+console.log(m1);
+
+let m2 = add(100, 'Naveen');
+console.log(m2);
+
+let m3 = add('hello', 'world');
+console.log(m3);
+
+//
+function calculateBilling(foodBill, drinksBill, tax) {
+    console.log('calculating the billing amount...');
+    return foodBill + drinksBill + tax;
+}
+
+let totalAmt = calculateBilling(1000, 500, 50);
+console.log(totalAmt);
+
+totalAmt = calculateBilling(2000, 600, 0);
+console.log(totalAmt);
+
+totalAmt = calculateBilling(5000, 1000);
+console.log(totalAmt);
+
+
+//
+console.log('----------------');
+
+//WAF: AC
+//launch a browser: 
+//input params: (browserName): valid: chrome, firefox, edge, safari
+//return true
+//print: browser is launched successfully
+//return: true/false (boolean)
+//wrong browserName: print: invalid browser, return false
+
+/**
+ * 
+ * @param {string} browserName 
+ * @returns 
+ */
+function launchBrowser(browserName) {//CHROME
+    console.log('launching browser....' + browserName);
+
+    switch (browserName.trim().toLowerCase()) { //chrome
+        case 'chrome':
+            console.log('chrome browser is launched successfully');
+            return true;
+        case 'edge':
+            console.log('edge browser is launched successfully');
+            return true;
+        case 'safari':
+            console.log('safari browser is launched successfully');
+            return true;
+        case 'firefox':
+            console.log('firefox browser is launched successfully');
+            return true;
+        default:
+            console.log('invalid browser...', browserName);
+            console.log('plz pass the valid browser name: chrome, firefox, edge, safari');
+            return false;
+    }
+}
+
+//call the function:
+let isBrowserLaunched = launchBrowser('chrome');
+console.log(isBrowserLaunched);
+
+if (isBrowserLaunched) {
+    console.log('enter url : https://www.nal.com');
+}
+
+//name: printing
+function printing() {//0
+    console.log('printing 1');
+}
+
+function printing(name) {//1
+    console.log('printing 2');
+    console.log('bye');
+}
+
+
+function printing(name, age) {//2
+    console.log('printing 2');
+    console.log('bye');
+}
+
+//printing('naveen');
+printing('tom', 20);
+
+
+
+
+========================================================================
+21. Function calls, JSDoc and the call stack | functionconcept.js
+========================================================================
+
+
+/**
+ * This func is used to add two variables
+ * @param {number} x 
+ * @param {number} y 
+ * @returns it returns addition of two numbers
+ */
+function addition(x, y) {
+    return x + y;
+}
+
+// let m1 = addition(10, 20);
+// console.log(m1);
+
+// let m2 = addition(10, 'naveen');
+// console.log(m2);
+
+// let m3 = addition('hello', 'naveen');
+// console.log(m3);
+
+let t1 = addition(10, 20);
+console.log(t1);
+
+let t2 = addition('hello', 'tom');
+console.log(t2);
+
+
+
+/**
+ * 
+ * @param {string} browserName 
+ * @returns 
+ */
+function launchBrowser(browserName) {//CHROME
+    console.log('launching browser....' + browserName);
+
+    switch (browserName.trim().toLowerCase()) { //chrome
+        case 'chrome':
+            console.log('chrome browser is launched successfully');
+            return true;
+        case 'edge':
+            console.log('edge browser is launched successfully');
+            return true;
+        case 'safari':
+            console.log('safari browser is launched successfully');
+            return true;
+        case 'firefox':
+            console.log('firefox browser is launched successfully');
+            return true;
+        default:
+            console.log('invalid browser...', browserName);
+            console.log('plz pass the valid browser name: chrome, firefox, edge, safari');
+            return false;
+    }
+}
+
+launchBrowser('chrome');//calling the function -- call stack
+
+
+
+//function calling in a circular way
+function m1() {
+    console.log('m1 function');
+    m2();
+}
+
+function m2() {
+    console.log('m2 function');
+    m3();
+}
+
+function m3() {
+    console.log('m3 function');
+    m1();
+}
+
+m1();
+
+//stack:
+let x = 10;
+let name = 'dinesh';
+
+
+//a function is calling itself: recursive function: recursion
+// function login() {
+//     console.log('login to app');
+//     login();
+// }
+
+// login();
+
+
+//function with param:
+//function name: calculateBilling
+//parameetrs: 2 : amount, tax
+function calculateBilling(amount, tax) {
+    let totalAmt = amount + tax;
+}
+
+calculateBilling(10000, 20); //calling function by passing values/arguments
+//call by value
+
+========================================================================
+22. Default parameters | defaultparam.js
+========================================================================
+
+//default param - with default value
+function greet(name = 'hiwad') {
+    console.log('hello ' + name);
+}
+
+
+greet();//hello hiwad
+greet('smita');//hello smita
+
+function openBrowser(browserName = 'chrome') {
+    console.log('launching browser....' + browserName);
+
+    switch (browserName.trim().toLowerCase()) { //chrome
+        case 'chrome':
+            console.log('chrome browser is launched successfully');
+            return true;
+        case 'edge':
+            console.log('edge browser is launched successfully');
+            return true;
+        case 'safari':
+            console.log('safari browser is launched successfully');
+            return true;
+        case 'firefox':
+            console.log('firefox browser is launched successfully');
+            return true;
+        default:
+            console.log('invalid browser...', browserName);
+            console.log('plz pass the valid browser name: chrome, firefox, edge, safari');
+            return false;
+    }
+};
+
+
+let res = openBrowser('IE');
+console.log(res);
+
+
+
+function voting(name, age = 16) {
+    console.log(name, age);
+}
+
+voting('Tom');
+voting('peter', 30);
+
+//multiple default params:
+
+function createUser(name = 'Anonymous', role = 'viewer') {
+    console.log(name, role);
+}
+
+createUser();
+createUser('naveen', 'admin');
+
+
+
+function add(a, b = 10) {
+    return a + b;
+}
+
+let t1 = add(5);
+console.log(t1);//15
+
+let t2 = add(5, undefined); //undefined wil trigger the default value
+console.log(t2);//15
+
+let t3 = add(5, null); ////undefined wil not trigger the default value
+console.log(t3);//5
+
+console.log(10, 20, 30);
+
+
+function add(a, b = 10) {
+    return a + b;
+}
+
+let r1 = add(5, NaN);
+console.log(r1);
+
+
+
+
+function launchBrowser(browserName) {//CHROME
+    console.log('launching browser....' + browserName);
+    let isLaunched = true;
+
+    switch (browserName.trim().toLowerCase()) { //chrome
+        case 'chrome':
+            console.log('chrome browser is launched successfully');
+            break;
+        case 'edge':
+            console.log('edge browser is launched successfully');
+            break;
+        case 'safari':
+            console.log('safari browser is launched successfully');
+            break;
+        case 'firefox':
+            console.log('firefox browser is launched successfully');
+            break;
+        default:
+            console.log('invalid browser...', browserName);
+            console.log('plz pass the valid browser name: chrome, firefox, edge, safari');
+            isLaunched = false;
+            break;
+    }
+
+    return isLaunched;
+};
+
+let open = launchBrowser('IE');
+console.log(open);
+
+
+function print(lastname, middlename, firstname = 'sachit') {
+    console.log(firstname, lastname);
+}
+
+print('sharma');
+print('sharma', 'naveen');
+
+
+========================================================================
+23. Function expressions | functionexpression.js
+========================================================================
+
+test('naveen');
+
+//simple function
+function test(name) {
+    console.log(name);
+}
+
+//getData('Tom');
+
+//function expression
+let getData = function gettingUserDetailsFromDashboardPage(name) {
+    console.log('hello user details', name);
+}
+
+getData('tom');//calling the function using ref name(expression name)
+
+console.log(typeof getData);//function
+console.log(typeof gettingUserDetailsFromDashboardPage);//undefined
+
+
+
+let getUserData = function getting_user_test_data_from_excel_sheet(name, age) {
+    console.log(name, age);
+};
+
+getUserData('Anshu', 20);
+
+console.log(getUserData.name);//getting_user_test_data_from_excel_sheet
+
+
+
+
+========================================================================
+24. Anonymous functions | annonymousfunctions.js
+========================================================================
+
+
+//anonymous function: a function has no name:
+//no name:
+//expression name: test
+
+let test = function () {
+    console.log('hello');
+}
+
+//calling it using expression name
+test();
+
+//
+let add = function (x, y) {
+    return x + y;
+};
+
+let r1 = add(100, 200);
+console.log(r1);
+
+console.log(add.name);//add
+//
+
+/**
+ * 
+ * @param {string} browserName 
+ */
+let launchBrowser = function (browserName) {
+    switch (browserName.trim().toLowerCase()) {
+        case 'chrome':
+            console.log('chrome is launched');
+            return true;
+        case 'edge':
+            console.log('edge is launched');
+            return true;
+        case 'firefox':
+            console.log('ff is launched');
+            return true;
+        default:
+            console.log('invalid browser');
+            return false;
+    }
+}
+
+let flag = launchBrowser('chrome');
+console.log(flag);
+
+//advanced version of anonymous function: arrow functions: =>
+
+
+========================================================================
+25. Arrow functions and rest parameters | arrowfunction.js
+========================================================================
+
+
+//arrow function: anonymous function
+//has no name
+// ()=>
+//has no function keyword
+//used in callback function
+
+let print = () => console.log('hello world');
+print();//calling function
+
+let pop = () => {
+    console.log('hello naveen');
+}
+
+pop();
+
+let test = function () {
+    console.log('hello world');
+}
+test();
+
+//arrow function with param:
+//param: 1 param --> name
+let printInfo = (name) => console.log(name + ' automation');
+printInfo('Naveen');
+
+//zero param:
+//param: 0
+let info = () => console.log('hello world');
+info();
+
+//1 param:
+//param: 1 - no need to use ()
+let printUser = username => console.log('hello ', username);
+printUser('naveenautomation');
+
+//param 1:
+//param: element
+let clickElement = element => {
+    console.log('check the ', element, ' is visible');
+    console.log('click on the ', element);
+    console.log('close the browser');
+};
+
+clickElement('loginButton');
+
+//add two numbers:
+//two params: x, y
+//return x+y
+
+/**
+ * 
+ * @param {number} x 
+ * @param {number} y 
+ * @returns 
+ */
+let add = (x, y) => x + y;
+let res = add(100, 200);
+console.log(res);
+
+let addition = (x, y) => {
+    console.log('adding two numbers....');
+    let z = x + y;
+    return z;
+}
+
+let r1 = addition(200, 300);
+console.log(r1);
+
+let division = (x, y) => x / y;
+let r2 = division(100, 2);
+console.log(r2);
+
+
+let findElement = id => `//div[@id='${id}']`;
+let xpath = findElement('naveenopencart');
+console.log(xpath);
+
+//launch browser: ch, ff, edge
+//browserName: 1 param
+//return boolean
+//found: true
+//not found: invalid browser, false
+
+/**
+ * 
+ * @param {string} browserName 
+ * @returns 
+ */
+let launchBrowser = (browserName) => {
+    console.log('trying to launch ', browserName);
+    switch (browserName) {
+        case 'chrome':
+            console.log('launch chrome');
+            return true;
+        case 'firefox':
+            console.log('launch firefox');
+            return true;
+        case 'edge':
+            console.log('launch edge');
+            return true;
+
+        default:
+            console.log('invalid browser', browserName);
+            return false;
+    }
+};
+
+let isBrowserLaunched = launchBrowser('IE');
+console.log(isBrowserLaunched);
+if (isBrowserLaunched) {
+    console.log('enter the url: ', 'https://www.nal.com');
+}
+
+//
+let sum = (a, b) => a + b;
+let sub = (a, b) => a - b;
+let mul = (a, b) => a * b;
+let div = (a, b) => a / b;
+
+let t1 = sum(100, 200);
+console.log(t1);
+
+let t2 = mul(10, 20);
+console.log(t2);
+
+//give a string and convert it to lowercase...and return
+let convertToLowerCase = name => name.toLowerCase();
+let u1 = convertToLowerCase('NAVEEN AUTOMATION LABS')
+console.log(u1);
+
+//
+/**
+ * 
+ * @param  {...string} empNames 
+ */
+let printEmpList = (...empNames) => {
+    console.log(empNames.length);
+    console.log(empNames);
+};
+
+printEmpList('senthil', 'pooja', 'nitin', 'deepti');
+
+//arrow function with objects:
+
+let user = {
+    name: 'tom',
+    age: 30,
+    salary: 12.33,
+    isActive: true
+};
+
+let printUserInfo = ({ name }) => {
+    console.log(name);
+};
+
+printUserInfo(user);
+
+
+
+
+
+let user = {
+    name: "Zain",
+    age: 25
+};
+
+(function ({ name, age }) {
+    console.log(name, age)
+})(user);
+
+
+let result = (function (name, rollNo) {
+    return name
+})("Zain");
+
+console.log(result);
+
+(function (name, age) {
+    console.log(name, age)
+})("Zain", 25);
+
+
+let res = (function (x, y) {
+    return x + y
+})(3, 4);
+console.log(res);
+
+========================================================================
+26. Immediately invoked function expressions | IIFE.js
+========================================================================
+
+
+//IIFE: Immediately Invoked function expression
+//anonymous function: no name of the function
+//this function will be invoked(called) by itself
+
+// (function () {
+//     console.log('Hello World');
+// })();
+
+(() => {
+    console.log('hello');
+})();
+
+(function () {
+    console.log('hello world');
+})();
+
+(function (username) {
+    console.log('hello ', username);
+})('Naveen');
+
+
+(function (name, age) {
+    console.log(name, age);
+})('naveen', 10);
+
+let result = (function (x, y) {
+    return x + y;
+})(100, 200);
+
+console.log(result);//300
+//
+let flag = ((browserName) => {
+    console.log('hello world', browserName);
+    console.log('bye');
+    return true;
+})('chrome');
+
+console.log(flag);
+
+
+//simple function
+//function expression
+//anoynymous function
+//IIFE
+//arrow functions
+//callback functions
+//aysnc await functions
+
+
+
+========================================================================
+27. Object properties and nested data | objects.js
+========================================================================
+
+//Objects in JS: non primitive 
+//collection of related data (key - value)...
+
+let user = {
+    name: 'Vinay',
+    age: 30,
+    city: 'pune',
+    zip: 1212,
+};
+
+// console.log(user);
+// console.log(user.name);
+// console.log(user.age); //dot notation
+// console.log(user['name']);//bracket notation
+// console.log(user['city']);
+// console.log(user['age']);
+
+//user = null;
+// user = undefined;
+//console.log(user.name);
+
+console.log(user);
+user.city = 'LA';
+
+user.zip = 9090;
+console.log(user);
+user.phone = 90909090;
+console.log(user);
+delete user.age;
+console.log(user);
+
+console.log('----------');
+//nested objects:
+//JS Objects
+let customer = {
+
+    name: 'Manish',
+    age: 25,
+    phone: '98989898',
+    salary: 12.33,
+    isActive: true,
+
+    address: {
+        flat: 101,
+        building: 'new building',
+        city: 'Bangalore',
+        zip: 10101
+    }
+};
+
+console.log(customer.name);
+console.log(customer.isActive);
+console.log(customer.address);
+console.log(customer.address.city);
+console.log(customer['address'].city);
+console.log(customer['address']['zip']);
+
+//
+console.log('----------');
+//JS object
+let user = {
+    name: 'Vinay',
+    age: 30,
+    city: 'pune',
+    zip: 1212,
+};
+console.log(user);
+//js object to JSON: serialization (marshelling)
+let userJson = JSON.stringify(user);
+console.log(userJson);
+console.log(typeof userJson);//string
+//POST API: JSON
+
+console.log('-------------');
+
+//JSON string ----> JS Object : De-serialization (Unmarshelling)
+let userObj = JSON.parse(userJson);
+console.log(userObj);
+console.log(typeof userObj);//object
+
+console.log(user.name === userObj.name);//true
+console.log(user === userObj); //false
+
+//POJO --- JSON
+//JSON --- POJO
+
+
+let emp = {
+    name: 'Vinay',
+    age: 30,
+    city: 'pune',
+    zip: 1212,
+    devices: ['airtel sim', 'iphone 17', 'connector']
+};
+
+console.log(emp.devices[1]);
+console.log(emp.devices.length);
+
+let empJson = JSON.stringify(emp);
+console.log(empJson);
+
+
+//heap dump
+//64 bit: ~2gb deafult Heap
+//32 bit: 512 MB
+
+const mem = process.memoryUsage();
+
+console.log("Heap Total:", (mem.heapTotal / 1024 / 1024).toFixed(2) + " MB");
+console.log("Heap Used:", (mem.heapUsed / 1024 / 1024).toFixed(2) + " MB");
+console.log("RSS:", (mem.rss / 1024 / 1024).toFixed(2) + " MB");
+
+========================================================================
+28. Iterate through object properties | objectIteration.js
+========================================================================
+
+
+let user = {
+    name: 'Tom',
+    age: 20,
+    salary: 12.33,
+    isActive: true
+}
+
+// console.log(user['name']);
+
+// //object iteration: for ... in loop:
+// for (let e in user) {
+//     console.log(user[e]);
+//     if (user[e] === 20) {
+//         console.log('bye');
+//         break;
+//     }
+// }
+
+// console.log('-------');
+console.log(Object.keys(user)); //keys
+console.log(Object.values(user)); //values
+console.log(Object.entries(user));//key-value pair
+
+//JS object to JSON:
+let userJson = JSON.stringify(user, null, 2);
+console.log(userJson);
+
+
+
+========================================================================
+29. Object methods and nested destructuring | objectfunctions.js
+========================================================================
+
+let emp = {
+    name: 'Shree',
+    age: 30,
+    salary: 12.33,
+    coding() {
+        console.log(this.name, ' is coding');
+        console.log(name);
+    },
+    testing() {
+        console.log(emp.name, ' is testing');
+        this.coding();
+    },
+    printData(x, y) {
+        return x + y;
+    },
+    data: function () {
+        console.log('hello ', this.name);
+    },
+
+    reading: () => {
+        console.log(emp.name, 'reading method.....');
+    }
+}
+
+console.log(emp.name, emp.age, emp.salary);
+emp.coding();
+emp.testing();
+let r1 = emp.printData(100, 200);
+console.log(r1);
+emp.data();
+emp.reading();
+
+
+//POM
+let loginPage = {
+    username: '#username',
+    password: '#password',
+    loginBtn: '//input[@id="login"]',
+
+    doLogin(appusername, apppassword) {
+
+    },
+    forgotPwd() {
+
+    },
+    getFooters() {
+
+    }
+
+};
+
+//object destructruing:
+let user = {
+    name: 'Tom',
+    age: 30,
+    address: {
+        flat: 101,
+        apartment: 'new apt',
+        city: 'LA',
+        location: {
+            lat: 12.33,
+            long: 45.44
+        }
+    },
+    coding() {
+        console.log(user.address.location.lat, ' is coding');
+        console.log(this.address.location);
+    }
+};
+
+
+let { name, address: { flat, location: { lat, long } } } = user;
+console.log(name, flat, lat, long);
+
+
+========================================================================
+30. Pass objects to functions and destructure parameters | callbyref.js
+========================================================================
+
+
+function test(name) {
+    console.log(name);
+}
+
+console.log(test.name);
+
+
+//call by value
+test('Tom');//calling a func by passing a value
+test(100);
+
+
+//call by reference: Object reference
+
+let user = {
+    name: 'Tom',
+    age: 30,
+    salary: 12.33,
+    isActive: true
+};
+
+
+function getUserDetails(userObj) {
+    console.log(userObj.name, userObj.age);
+    console.log(userObj);
+    userObj.name = 'Peter';
+}
+
+console.log(user.name);//Tom
+
+getUserDetails(user);//call function by passing object ref...
+
+console.log(user.name);//Peter
+
+//destructuring concept:
+
+//4 key-value pairs
+let person = {
+    name: 'Tom',
+    age: 30,
+    salary: 12.33,
+    isActive: true
+}
+
+function getPersonData({ name, age, salary }) {
+    console.log(name, age, salary);
+}
+
+//calling function:
+getPersonData(person);
+
+function getData({ name }) {
+    console.log(name);
+}
+
+getData(person);
+
+//
+let person = {
+    name: 'Tom',
+    age: 30,
+    salary: 12.33,
+    isActive: true
+}
+
+let { name, age } = person;
+console.log(name, age);//Tom 30
+
+let { name: username, age: userage } = person;
+console.log(username, userage);
+
+
+========================================================================
+31. Copy objects and use spread | objectcopy.js
+========================================================================
+
+
+let user = {
+    name: 'Vinay',
+    age: 30,
+    city: 'pune',
+    zip: 1212,
+};
+console.log(user);
+
+//shallow copy/cloning of the object
+// ... spread parameter
+// let myUser = { ...user };
+
+// console.log(myUser);
+// user.age = 35;
+
+// console.log('--------');
+// console.log(user);
+// console.log(myUser);
+
+//
+let newUser = structuredClone(user);
+console.log(newUser);
+
+console.log('----------------');
+
+
+let customer = {
+
+    name: 'Manish',
+    age: 25,
+    phone: '98989898',
+    salary: 12.33,
+    isActive: true,
+
+    address: {
+        flat: 101,
+        building: 'new building',
+        city: 'Bangalore',
+        zip: 10101
+    }
+};
+
+console.log(customer);
+// console.log('--------------');
+// //copy:
+// let newCustomer = { ...customer };
+// console.log(newCustomer);
+
+// console.log('----------');
+// newCustomer.address.city = 'Pune';
+// console.log(newCustomer);
+// console.log('----------');
+// console.log(customer);
+
+// console.log("----------");
+
+//deep copy : all levels
+let newCustomer = structuredClone(customer);
+console.log(newCustomer);
+newCustomer.address.city = 'Pune';
+console.log(newCustomer); //Manish - Pune
+console.log(customer); //Manish -- Bangalore
+
+========================================================================
+32. Object references and merging with spread | objectrefchange.js
+========================================================================
+
+
+
+let u1 = {
+    name: 'Vinay',
+    age: 30,
+    city: 'pune',
+    zip: 1442,
+};
+
+let u2 = {
+    name: 'Manish',
+    age: 35,
+    city: 'Bangalore',
+    zip: 1232,
+};
+
+let u3 = {
+    name: 'Pooja',
+    age: 32,
+    city: 'Delhi',
+    zip: 12122,
+};
+
+console.log(u1);//v
+console.log(u2);//m
+console.log(u3);//p
+
+console.log('--------');
+u1 = u2;
+
+console.log(u1);//M
+console.log(u2);//M
+console.log(u3);//P
+
+console.log('--------');
+u2 = u3;
+
+console.log(u1);//M
+console.log(u2);//P
+console.log(u3);//P
+
+console.log('--------');
+u3 = u1;
+
+console.log(u1);//M
+console.log(u2);//P
+console.log(u3);//M
+
+console.log('----------');
+
+let p1 = {
+    name: 'Vinay',
+    age: 30,
+    city: 'pune',
+    zip: 1442,
+};
+
+// let p2 = p1;
+
+// console.log(p1);
+// console.log(p2);
+
+// p2.name = 'Dilip';
+// p2.age = 40;
+
+// console.log(p1);
+// console.log(p2);
+
+console.log('----------');
+
+let n1 = {};
+console.log(n1);
+p1 = n1;
+console.log(p1);
+
+//GC:
+//1. null reference
+//2. undefined reference
+//3. no references
+
+let x = {
+    name: 'tom'
+}
+
+x = null;
+
+let info = {
+    name: 'tom'
+};
+
+let address = {
+    age: '23'
+};
+
+let comp = {
+    city: 'LA'
+};
+
+let userData = { ...info, ...address, ...comp };
+console.log(userData);
+
+
+
+========================================================================
+33. Callbacks and higher-order functions | callbackfunc.js
+========================================================================
+function testing(callback) {
+    console.log('hello');
+    callback();
+}
+
+function print() {
+    console.log('hello world');
+}
+
+//1. calling part: call by passing the function
+testing(print);
+
+let coding = function doCoding() {
+    console.log('im coding....');
+}
+
+//2. calling testing function by passing coding function -- callback
+testing(coding);
+
+//3. calling tesing funciton by passing another annoymous function
+testing(function () {
+    console.log('im running....');
+});
+
+//4. calling testing function by passing the arrow annoymous function
+testing(() => {
+    console.log('hello arrow js');
+});
+
+
+//internal features of calculator
+let add = (a, b) => a + b;
+let sub = (a, b) => a - b;
+let mul = (a, b) => a * b;
+let div = (a, b) => a / b;
+
+//generic function: helper function: utility function
+//user facing function
+function calcucator(callback, a, b) {
+    console.log('doing the calculation....');
+    return callback(a, b);
+};
+
+//user wants to use this calculator:
+let r1 = calcucator(add, 10, 20);
+console.log(r1);
+
+r1 = calcucator(sub, 100, 90);
+console.log(r1);
+
+r1 = calcucator(mul, 100, 20);
+console.log(r1);
+
+r1 = calcucator(div, 100, 20);
+console.log(r1);
+
+//
+function printing(callback, x, y) {
+    console.log('hello printing....');
+    callback(x, y);
+}
+
+printing((num1, num2) => {
+    console.log('hello...', num1 + num2);
+}, 100, 200);
+
+
+printing((num1, num2) => {
+    console.log('hello...', num1 + num2);
+}, 15, 25);
+
+//
+
+function finding(callback1, callback2, num) {
+    console.log('doing something.....');
+    callback1(num);
+    callback2(num);
+}
+
+function coding(num1) {
+    console.log('hello coding', num1);
+}
+
+function writing(num1) {
+    console.log('hello writing', num1);
+}
+
+finding(coding, writing, 100);
+finding(coding, writing, 200);
+
+
+//
+
+function click(element) {
+    console.log('click on ', element);
+}
+
+function perfomAction(callbackAction, element) {
+    console.log('do this action');
+    callbackAction(element);
+}
+
+perfomAction(click, 'loginButton');
+
+
+//
+
+function getUserDetails(callback, userObj) {
+    console.log('getting user details....');
+    callback(userObj);
+}
+
+//call it:
+getUserDetails((user) => {
+    console.log(user);
+}, { name: 'Manish', age: 30 });
+
+
+//function
+//callbacks
+//setTimeOut
+//callback hell
+//promises
+//async await
+
+function get() {
+    console.log('GET API');
+}
+
+function post() {
+    console.log('post API');
+}
+
+function put() {
+    console.log('put API');
+}
+
+function deletecall() {
+    console.log('deletecall api');
+}
+
+//user facing:
+function performAPICAll(callback) {
+    callback();
+}
+
+performAPICAll(get);
+performAPICAll(post);
+performAPICAll(put);
+performAPICAll(deletecall);
+
+//calling
+// makeCoffee(
+//     boildwater(){
+//         grindBeans({
+//             serveCoffee(){
+
+//             }, 200, 300
+//     }, 100, 200)
+// }, 100, 200)
+
+let num = [1, 2, 3];
+
+num.forEach((e) => {
+    console.log(e);
+});
+
+
+function add(x, y) {
+    console.log(x + y);
+}
+
+add(10);
+
+========================================================================
+34. Array methods including push, pop and forEach | arrayfunctions.js
+========================================================================
+//Mutator Methods: 
+//1. push: add the element to the end of the array
+let num = [1, 2, 3, 4, 5];
+console.log(num.length);//5
+
+let e1 = num.push(100);
+console.log(num);
+console.log(e1);//6
+
+//2. pop: remove the last element 
+let num = [1, 2, 3, 4, 5];
+let t1 = num.pop();
+console.log(t1);
+console.log(num);
+
+
+//3. unshift: add to the beginning of the array:
+let cart = ['imac', 'samsung', 'iphone', 'macbook'];
+cart.unshift('macbook air');
+console.log(cart);
+
+//4. shift: remove the 1st element
+let cart = ['imac', 'samsung', 'iphone', 'macbook'];
+cart.shift();
+console.log(cart);
+
+//5. splice: add, remove, replace:
+//splice(startindex, deletecount, itme(s))
+let cart = ['imac', 'samsung', 'iphone', 'macbook'];
+//cart.splice(0, 0, 'Naveen');
+// console.log(cart);
+
+// cart.splice(0, 0, 'Naveen', 'Tom');
+// console.log(cart);
+
+// cart.splice(0, 2, 'canon');
+// console.log(cart);
+
+// cart.splice(2, 1, 'canon');
+// console.log(cart);
+
+// cart.splice(0, cart.length, 'canon');
+// console.log(cart);
+
+// cart.splice(cart.length - 1, 1, 'canon');
+// console.log(cart);
+
+// cart.splice(2, 0, 'mouse');
+// console.log(cart);
+
+//6. slice:
+let cart = ['imac', 'samsung', 'iphone', 'macbook', 'keyboard'];
+// let newCart = cart.slice(0, 4);
+// console.log(newCart);
+
+// let newCart = cart.slice(2);
+// console.log(newCart);
+
+let newCart = cart.slice(-2);
+console.log(newCart);
+
+//7. reverse:
+let cart = ['imac', 'samsung', 'iphone', 'macbook', 'keyboard'];
+cart.reverse();
+console.log(cart);
+
+//8. indexof:
+
+let cart = ['imac', 'samsung', 'iphone', 'macbook', 'keyboard'];
+let i = cart.indexOf('imac');//0
+console.log(i);
+
+i = cart.indexOf('naveen');//-1
+console.log(i);
+
+let cart = ['imac', 'samsung', 'iphone', 'imac', 'macbook', 'keyboard', 'imac'];
+
+let k = cart.indexOf('imac');//1st occurrence of imac
+console.log(k);//0
+
+//2nd occurrence of imac:
+let p = cart.indexOf('imac', k + 1);
+console.log(p);//3
+
+//3rd occurrence of imac:
+let m = cart.indexOf('imac', p + 1);
+console.log(m);
+
+console.log(cart.lastIndexOf('imac'));
+
+//find out index of all imac using loop
+let cart = ['imac', 'samsung', 'iphone', 'imac', 'macbook', 'keyboard', 'imac', 'tom'];
+let i = 0;
+while (i <= cart.length - 1) {
+    let p = cart.indexOf('imac', i);
+    if (p == -1) break;
+    console.log(p);
+    i = p + 1;
+}
+
+//9. includes:
+let num = [1, 2, 3, 4, 5];
+console.log(num.includes(3));
+console.log(cart.includes('iphone'));
+
+//10. join: joins all the elements into a string with a separator:
+let arr = ['Naveen', 'Automation', 'Labs'];
+let newArr = arr.join('-');
+console.log(newArr);
+
+//11. toString:
+let arr = ['Naveen', 'Automation', 'Labs'];
+console.log(arr.toString());
+console.log(arr);
+
+//12. at: element at a given index..it supports negtive index
+let num = [1, 2, 3, 4, 5];
+
+console.log(num.at(-1));//5
+console.log(num.at(-5));//1
+console.log(num[-1]);//undefined
+
+//13. forEach method: 
+let cart = ['imac', 'samsung', 'iphone', 'macbook', 'keyboard', 'tom'];
+
+cart.forEach((e) => {
+    console.log(e.toUpperCase());
+});
+
+cart.forEach((e) => {
+    console.log(e.length);
+});
+
+let num = [1, 2, 3, 4, 5];
+num.forEach((e) => console.log(e * 2));
+
+========================================================================
+35. Map, filter and reduce array methods | arraymapfilterreduce.js
+========================================================================
+
+//1. map: transform every element of the given array
+//returns: new array with the same length
+
+let num = [1, 2, 3, 4, 5];
+
+let test = num.map((e) => {
+    return e * 2;
+});
+console.log(test);
+
+let newNum = num.map(e => e * 2);
+console.log(newNum);
+
+let sqrt = num.map(e => e * e);
+console.log(sqrt);
+
+let empNames = ['Uday', 'nitin', 'Tom', 'naveen', 'Poonam'];
+let namesUpper = empNames.map(e => e.toUpperCase());
+console.log(empNames);
+console.log(namesUpper);
+
+//2. filter:remove from the exisitng array on the basis of given condition
+//return: new array with same length or legth can be decreased
+let numbers = [10, 25, 30, 45, 50, 60];
+//give me all the numbers which are gr than 30.
+let grthan30 = numbers.filter(e => e > 30);
+console.log(grthan30);
+console.log(typeof grthan30);
+
+let even = numbers.filter(e => e % 2 === 0);
+console.log(even);
+
+let odd = numbers.filter(e => e % 2 === 1);
+console.log(odd);
+
+let empNames = ['Uday', 'nitin', 'Tom', 'naveen', 'Poonam', 'om'];
+let longNames = empNames.filter(e => e.length > 3);
+console.log(longNames);
+
+let productData = ['apple macbook', 'apple iph', 'samsung galaxy', 'canon', 'apple air'];//5
+
+let finalProd = productData
+    .filter(e => e.startsWith('apple')) //[apple macbook', 'apple iph', 'apple air']//3
+    .filter(e => e.includes('iph')) //['apple iph'] //1  --> apple iphone
+    .map(e => e.replace('iph', 'iphone'));
+console.log(finalProd);
+console.log(productData);
+
+//reduce: combine everything into ONE value
+//it will return a single value
+
+let numData = [10, 20, 30, 40, 50];
+
+let total = numData.reduce((sum, n) => sum = sum + n, 0);
+console.log(total);
+
+// let sum = 0;
+// sum = sum + n;//0+10=10--10+20=30 --30+30=60
+
+let productData = ['apple macbook', 'apple iph', 'samsung galaxy', 'canon'];
+
+let finalVal = productData.reduce((result, e) => result + e + " ", "Auto ");
+console.log(finalVal);
+
+
+
+
+========================================================================
+36. Named, default and namespace imports and exports | utils.js
+========================================================================
+
+import { totalBill } from "./app.js";
+
+const PI = 3.14;
+
+function driving() {
+    console.log('driver is driving');
+}
+
+function print() {
+    console.log('printing');
+}
+
+//we can have only one default function in a JS file
+//will not be part of object destructuring
+export default function coding() {
+    console.log('coding');
+}
+
+// let username = 'naveen';
+// export default username;
+
+export { PI, driving, print };
+
+//1. export from one file and import in another file
+//2. export {a,b,c} --> import {a,b,c} from 'utils.js'
+//3. can have only one default function or variable
+//will not be part of object destructuring
+// export default myname ---> import myname
+//4. rename: 
+//export {a,b,c} --> import {a as myA, b as myB, c as myC}
+//5. import all: import myname, * as MyApp
+//6. clg, clg ---> by default imported in calling file
+//7. rename the default --without as---just rename it with a new var name
+
+========================================================================
+36. Named, default and namespace imports and exports | StringUtils.js
+========================================================================
+
+
+function getRandomEmail() {
+    console.log('naveen@mail.com');
+}
+
+export { getRandomEmail };
+
+========================================================================
+36. Named, default and namespace imports and exports | app.js
+========================================================================
+
+//import username, { PI as MyPI, driving, print as doPrint } from './utils.js';
+
+import appusername, * as MyUtil from './utils.js';
+import { getRandomEmail as myEmail } from './StringUtils.js';
+
+
+// console.log(MyPI);
+// driving();
+// doPrint();
+
+console.log(MyUtil.PI);
+MyUtil.driving();
+MyUtil.print();
+
+
+appusername();
+
+myEmail();
+
+export let totalBill = 1000;
+
+========================================================================
+37. Classes, constructors and imports | classconcept.js
+========================================================================
+
+//class: Blueprint, category, template for the objects : Laptop
+//object: a physical entity - variables (properties), methods(actions): Macbook, HP, DELL
+
+export class Employee {
+
+    //class variables: global variables
+    name;
+    age;
+    salary;
+    isActive;
+
+    //constructor: it will help us to create the object and help us to init the global vars
+    //one const.. is allowed
+    constructor(name, age, salary, isActive) {
+        //this.global = local
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+        this.isActive = isActive;
+    }
+
+    //actions : Methods
+    coding() {
+        console.log(this.name, ' is coding');
+        console.log(url);
+    }
+
+    reading() {
+        console.log(this.name, ' is reading');
+        return 100;
+    }
+
+    running = function () {
+        console.log(this.name, ' is running');
+    }
+
+    printing = () => {
+        console.log(this.name, ' is printing');
+    }
+
+    add = (a, b) => {
+        return a + b;
+    }
+
+};
+
+//create the object of the class using new keyword:
+//create the object ---> const... of the class will be called
+let emp = new Employee('akshay', 30, 23.33, true);
+console.log(emp.name, emp.age, emp.salary, emp.isActive);
+
+emp.coding();
+let t1 = emp.reading();
+console.log(t1);
+emp.running();
+emp.printing();
+let t2 = emp.add(100, 200);
+console.log(t2);
+//console.log(emp);
+
+console.log('-------------');
+//
+let emp1 = new Employee();
+console.log(emp1.name, emp1.age, emp1.salary, emp1.isActive);
+
+console.log('-------------');
+//
+let emp2 = new Employee('Tom', 30);
+console.log(emp2.name, emp2.age, emp2.salary, emp2.isActive);
+
+console.log('-------------');
+
+// let emp3 = new Employee('Peter', 30, 23.33, false);
+// emp3 = null;
+// console.log(emp3.name); //null.name -- error
+
+========================================================================
+37. Classes, constructors and imports | myuser.js
+========================================================================
+
+export class User {
+
+    //no need to create the class global variables...
+
+    constructor(name, age, salary, isActive) {
+        //this.global = local
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+        this.isActive = isActive;
+    }
+}
+
+
+let u1 = new User('Tom', 20, 12.33, true);
+console.log(u1.name, u1.age);
+console.log(u1);
+
+class Person {
+
+    //default const....0 param const....
+    constructor() {
+        console.log('default const...');
+    }
+
+    constructor(name) {
+        console.log('1 param const...', name);
+    }
+    //SyntaxError: A class may only have one constructor
+
+}
+
+let p1 = new Person('naveen');
+
+
+
+class Test {
+    name;
+    age;
+}
+
+let t1 = new Test();
+t1.name = 'Naven';
+
+console.log(t1.name);
+
+
+========================================================================
+37. Classes, constructors and imports | testemp.js
+========================================================================
+
+import { Employee } from "./classconcept.js";
+import { User } from "./myuser.js";
+
+let emp = new Employee('tom', 20, 12.33, true);
+console.log(emp.name);
+
+
+========================================================================
+38. Static properties and methods | classwithstatic.js
+========================================================================
+
+//static in class:
+
+class Employee {
+
+    static compName = "Google";
+
+    constructor(name, age, salary, isActive) {
+        //this.global = local
+        this.name = name;
+        this.age = age;
+        this.salary = salary;
+        this.isActive = isActive;
+    }
+
+    //actions : Methods
+    coding() {
+        console.log(this.name, ' is coding');
+    }
+
+    reading() {
+        console.log(this.name, ' is reading');
+        return 100;
+    }
+
+    static billing() {
+        console.log('billing method');
+    }
+
+};
+
+let emp = new Employee('Tom', 30, 12.33, true);
+console.log(emp.name, emp.age, emp.salary, emp.isActive);
+console.log(Employee.compName);
+Employee.compName = 'IBM';
+console.log(Employee.compName);
+Employee.billing();
+
+
+let emp1 = new Employee('peter', 30, 12.33, true);
+let emp2 = new Employee('ravi', 30, 12.33, true);
+
+
+
+
+========================================================================
+39. Encapsulation and private fields | encapsulation.js
+========================================================================
+
+
+
+//Encapsulation: 
+
+class Employee {
+    name;//public
+    age; //public
+    #salary; //private var of the class
+
+    constructor(name, age, salary) {
+        this.name = name;
+        this.age = age;
+        this.#salary = salary;
+    }
+
+    //public getter and setter methods
+    setSalary(salary) {
+        this.#salary = salary;
+    }
+
+    getSalary() {
+        return this.#salary;
+    }
+
+}
+
+let emp = new Employee('Tom', 20, 12.33);
+console.log(emp.name, emp.age);
+
+let s1 = emp.getSalary();
+console.log(s1);//12.33
+
+emp.setSalary(23.44);//update salary
+
+s1 = emp.getSalary();
+console.log(s1);//23.44
+
+
+
+
+class LoginPage {
+    #username;
+    #password;
+
+    constructor(username, password) {
+        this.#username = username;
+        this.#password = password;
+    }
+
+    //getter:
+    getUsername() {
+        return this.#username;
+    }
+
+    getPassword() {
+        return this.#password;
+    }
+
+    //setter: to update the credentaials
+    setUsername(username) {
+        this.#username = username;
+    }
+
+    setPassword(password) {
+        this.#password = password;
+    }
+
+}
+
+//POST 
+let lp = new LoginPage('naveen@gmail.com', 'naveen@123');
+
+//GET
+let un = lp.getUsername();
+console.log(un);
+
+//GET
+let pwd = lp.getPassword();
+console.log(pwd);
+
+//PUT
+lp.setPassword('naveen@9090');
+//GET
+let newPwd = lp.getPassword();
+console.log(newPwd);
+
+
+
+
+
+class User {
+
+    name;
+    #age;
+    #salary
+
+    constructor(name, age, salary) {
+        this.name = name;
+        if (age >= 18) {
+            this.#age = age;
+        }
+
+        if (salary >= 10) {
+            this.#salary = salary;
+        }
+    }
+
+    setAge(age) {
+        if (age >= 18) {
+            this.#age = age;
+        }
+        else {
+            console.log('age must be gr than or eq to 18');
+        }
+    }
+
+    getAge() {
+        return this.#age;
+    }
+
+}
+
+let obj = new User('Tom', 21, 50);
+let t1 = obj.getAge();
+console.log(t1);
+
+
+
+
+class Browser {
+
+    launchBrowser() {
+        console.log('launching browser');
+        this.#checkOSComptible();
+        this.#checkRAMSize();
+        this.#checkUpgrade();
+        console.log('browser is launched');
+    }
+
+    #checkOSComptible() {
+        console.log('checkOSComptible');
+    }
+
+    #checkRAMSize() {
+        console.log('checkRAMSize');
+    }
+
+    #checkUpgrade() {
+        console.log('checkUpgrade');
+    }
+
+}
+
+//user is trying to access the browser....
+let obj = new Browser();
+obj.launchBrowser();
+
+========================================================================
+40. Inheritance | inheritance.js
+========================================================================
+
+
+//Inheritance -- 
+//child class is able to access the parent class properties
+//but parent can not access anything from the child
+
+// class Car {
+//     speed = 100;
+
+//     start() {
+//         console.log('car -- start');
+//     }
+
+//     stop() {
+//         console.log('car -- stop');
+//     }
+
+//     refuel() {
+//         console.log('car -- refuel');
+//     }
+
+//     #billing() {
+//         console.log('CAR -- billing');
+//     }
+
+// }
+
+// class BMW extends Car {
+//     speed = 200;
+
+//     //Method Overriding
+//     start() {
+//         console.log('BMW -- start');
+//     }
+
+//     parking() {
+//         console.log('BMW -- parking');
+//     }
+
+//     #billing() {
+//         console.log('BMW -- billing');
+//     }
+
+//     getBilling() {
+//         this.#billing();
+//     }
+// }
+
+// let bmw = new BMW();
+// console.log(bmw.speed);
+// bmw.start();//overridden
+// bmw.stop();//inherited
+// bmw.refuel();//inherited
+// bmw.parking();//individual
+// bmw.getBilling();
+
+// console.log('-------------');
+
+// let car = new Car();
+// console.log(car.speed);
+// car.start();
+// car.stop();
+// car.refuel();
+
+//
+
+class Car {
+    speed = 100;
+
+    start() {
+        console.log('car -- start');
+        console.log(this.speed);//100
+    }
+
+}
+
+class BMW extends Car {
+    speed = 200;
+
+    start() {
+        console.log('BMW -- start');
+    }
+
+    dashboard() {
+        this.start();//bmw start
+        super.start();//car start
+        console.log(this.speed);//200
+        console.log(super.myspeed);//undefined
+    }
+}
+
+let bmw = new BMW();
+bmw.dashboard();
+
+========================================================================
+41. Asynchronous callbacks and callback hell | callbackhell.js
+========================================================================
+//callback hell - pyramid of doom....
+
+function startMachine(callback) {
+    setTimeout(() => {
+        console.log('1. Machine Started');
+        callback();
+    }, 2000);
+}
+
+function boilWater(callback) {
+    setTimeout(() => {
+        console.log('2. Water Boiled');
+        callback();
+    }, 3000);
+}
+
+function addCoffeePowder(callback) {
+    setTimeout(() => {
+        console.log('3. Coffee powder added');
+        callback();
+    }, 4000);
+}
+
+function pourInCup(callback) {
+    setTimeout(() => {
+        console.log('4. Poured in Cup');
+        callback();
+    }, 2000);
+}
+
+function serveCoffee(callback) {
+    setTimeout(() => {
+        console.log('5. Coffee is served');
+        callback();
+    }, 1000);
+}
+
+// startMachine(boilWater(addCoffeePowder(pourInCup(serveCoffee(() => {
+//     console.log('Your coffee is ready....enjoy it...');
+// })))));
+
+//start the coffee preparation: callback chain:
+//callback hell -- pyramid of doom....
+startMachine(() => {
+    boilWater(() => {
+        addCoffeePowder(() => {
+            pourInCup(() => {
+                serveCoffee(() => {
+                    console.log('Your coffee is ready....enjoy it...');
+                })
+            })
+        })
+    })
+});
+
+
+//give me the user infomation after 4 secs....
+function getUserData(callback) {
+    console.log('fetching user from server/db....');
+    setTimeout(() => {
+
+        let user = {
+            id: 101,
+            name: 'Vaibhav',
+            email: 'vai@gmail.com',
+            role: 'SDET 3',
+            city: 'Delhi'
+        };
+
+        callback(user);
+    }, 4000);
+}
+
+getUserData((user) => {
+    console.log('user received....');
+    console.log(user);
+    console.log(user.id, user.name);
+});
+
+
+
+
+
+
+
+//callback with promises....
+
+
+========================================================================
+42. Promise states, then, catch and finally | Promises.js
+========================================================================
+
+//Promise:
+//1. Pending 
+//2. resolve -- fullfillment -- return the resource(data)
+//3. rejected -- reason (error reason)
+
+//create a Promise: using Promise
+
+let pizzaPromise = new Promise((resolve, reject) => {
+
+    //do something here.....
+    let success = true;
+    if (success) {
+        resolve('Pizza');
+    }
+    else {
+        reject('delivery boy is not available....');
+    }
+});
+
+pizzaPromise
+    .then((result) => console.log(result))
+    .catch((error) => console.log(error))
+    .finally(() => console.log('close the app...'));
+
+//
+function getUserInfo(userId, timeout) {
+
+    return new Promise((resolve, reject) => {
+        console.log('Fetching user data for....', userId);
+
+        setTimeout(() => {
+            if (userId <= 0) {
+                reject('Invalid user ID....204 No Content');
+            }
+            else {
+                let user = {
+                    id: userId,
+                    name: 'Shipra',
+                    city: 'Pune'
+                };
+                resolve(user);
+            }
+        }, timeout);
+    });
+}
+
+getUserInfo(101, 5000)
+    .then((user) => console.log(user))
+    .catch((error) => console.log(error))
+    .finally(() => console.log('close the DB connection'));
+
+//click -- promises with wait(30 secs)
+//fill -- promises 
+//textContent()
+//goto(url)
+
+//locactor().click();
+
+//let header = await textContent();
+
+//callback hell ----> Promises ----> async await
+
+
+
+function getNumber() {
+    return Promise.resolve(100);
+}
+
+getNumber()
+    .then(result => console.log(result));
+
+
+function getBrowserError() {
+    return Promise.reject('browser is not loaded -- 500 internal error');
+}
+
+getBrowserError().catch(error => console.log(error));
+
+
+//will alwys return a pizza with a resolve promise
+function getPizza() {
+
+    return new Promise((resolve) => {
+        resolve('veg pizza');
+    });
+}
+
+getPizza()
+    .then(res => console.log(res));
+
+
+
+
+let myPromise = new Promise(resolve => {
+    reject('404 error');
+});
+
+myPromise.catch(res => console.log(res));
+
+========================================================================
+43. Promise chaining with a coffee machine example | coffeemachinewithPromises.js
+========================================================================
+
+function startMachine() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('1. machine started');
+            resolve();
+        }, 2000);
+    });
+}
+
+function boilWater() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('2. water boiled');
+            resolve();
+        }, 3000);
+    });
+}
+
+function addCoffeePowder() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('3. coffee powder added');
+            resolve();
+        }, 1500);
+    });
+}
+
+function pourInCup() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('4. poured in the cup');
+            resolve();
+        }, 2000);
+    });
+}
+
+function serveCoffee() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('5. coffee served');
+            resolve();
+        }, 3000);
+    });
+}
+
+//this is a better version of writing the callback with promises - no callback hell...
+startMachine()
+    .then(() => boilWater())
+    .then(() => addCoffeePowder())
+    .then(() => pourInCup())
+    .then(() => serveCoffee())
+    .then(() => console.log('Your coffee is ready...enjoy!!'))
+    .catch((error) => console.log(error));
+
+//callback hell ---> promises chain----> async await concept.....
+
+// startMachine(() => {
+//     boilWater(() => {
+//         addCoffeePowder(() => {
+//             pourInCup(() => {
+//                 serveCoffee(() => {
+//                     console.log('Your coffee is ready....enjoy it...');
+//                 })
+//             })
+//         })
+//     })
+// });
+
+
+// async function makeCoffee() {
+//     await startMachine();
+//     await boilWater();
+//     await addCoffeePowder();
+//     await pourInCup();
+//     await serveCoffee();
+//     console.log('your coffee is ready...enjoy!!');
+// };
+
+========================================================================
+44. Async and await | asyncawait.js
+========================================================================
+
+
+
+//async-await: just a syntax on top of JS Promises to improve the callback hell and promises chain.
+//to aovid the pyramid of doom...
+
+//async with function --> It will always return a promise
+//await with steps
+
+
+async function print() {
+    console.log('hello print');
+}
+
+print();
+
+async function getNumber() {
+    return 100;
+}
+
+getNumber().then(t1 => console.log(t1));
+
+let t1 = await getNumber();
+console.log(t1);
+
+
+function getUser() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve({ name: 'Tom', age: 30 });
+        }, 2000);
+    })
+}
+
+//getUser().then(user => console.log(user));
+
+let user = await getUser();
+console.log(user);
+
+
+async function getTrainer() {
+    return 'naveen';
+}
+
+let trName = await getTrainer();
+console.log(trName);
+
+
+
+console.log('---------------------------');
+
+function startMachine() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('1. machine started');
+            resolve(true);
+        }, 2000);
+    });
+}
+
+function boilWater() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('2. water boiled');
+            resolve();
+        }, 3000);
+    });
+}
+
+function addCoffeePowder() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('3. coffee powder added');
+            resolve();
+        }, 1500);
+    });
+}
+
+function pourInCup() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('4. poured in the cup');
+            resolve();
+        }, 2000);
+    });
+}
+
+function serveCoffee() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            console.log('5. coffee served');
+            resolve();
+        }, 3000);
+    });
+}
+
+//async -- await
+async function makeCoffee() {
+    try {
+        let flag = await startMachine();
+        console.log(flag);
+        await boilWater();
+        await addCoffeePowder();
+        await pourInCup();
+        await serveCoffee();
+        console.log('your coffee is ready...enjoy!!');
+    }
+    catch (error) {
+        console.log(error);
+    }
+    finally {
+        console.log('close the DB');
+    }
+};
+
+await makeCoffee();
+
+//async await ---
+//1. if a function is wriiten with async -- alwys returns a promise --> call it using with await
+//2. if a function is returning a Promise (resolve, reject) ---> call it using with await
+//3. we should not write await without async function
+//4. async func -- its not mandatory to have await step --> will alwys return promise
+//5. if in a function, you have await steps --- then that function should be async
+
+
+function pop() {
+    console.log('hello world');
+    await boilWater();
+}
+
+pop();
+
+========================================================================
+45. Promise combinators | PromisesMethods.js
+========================================================================
+function getNumber() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            let flag = false;
+            if (flag) {
+                resolve(1000);
+            }
+            else {
+                reject('some error');
+            }
+        }, 2000);
+    })
+};
+
+function getTrainerName() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve('naveen');
+        }, 2000);
+    })
+};
+
+function getResponseCode() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve('200 ok');
+        }, 2000);
+    })
+};
+
+//1. Promise.all() --> "All or nothing"..
+//waits for ALL promises to succeed. If even one fails...the whole thing failed immediately...---fail-fast
+
+//Promise.all([p1, p2, p3])
+Promise.all([getResponseCode(), getTrainerName(), getNumber()])
+    .then((result) => console.log('ALL Resolved:', result))
+    .catch((error) => console.log('Failed:', error));
+
+
+//2. Promise.race() --> who is finishing the finish line...
+// Promise.race([getResponseCode(), getTrainerName(), getNumber()])
+//     .then((result) => console.log('ALL Resolved:', result))
+//     .catch((error) => console.log('Failed:', error));
+
+//3. Promise.allSettled() --> Tell me everything
+//wait for all the promises to finish...either resolved or rejected...
+// Promise.allSettled([getResponseCode(), getTrainerName(), getNumber()])
+//     .then((result) => console.log('ALL Resolved:', result))
+//     .catch((error) => console.log('Failed:', error));
+
+//4. Promise.any() --> "I just need one Winner"
+//returns the 1st promise to succeed...ignores the failures...   
+// Promise.any([getResponseCode(), getTrainerName(), getNumber()])
+//     .then((result) => console.log('ALL Resolved:', result))
+//     .catch((error) => console.log('Failed:', error));
+
+
+//Promise.all([p1, p2, p3])
+// try {
+//     let [a, b] = await Promise.all([getResponseCode(), getTrainerName(), getNumber()]);
+//     console.log(a, b);
+// }
+// catch (error) {
+//     console.log(error);
+// }
+
+
+//await click(ele) retruns promise (5000) ---> customClick() 

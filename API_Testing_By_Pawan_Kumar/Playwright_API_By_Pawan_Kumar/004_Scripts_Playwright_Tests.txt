@@ -1,0 +1,213 @@
+========================================================================
+Scripts/001_json_schema_validation.spec.ts
+========================================================================
+/*
+Prerequisites:
+Install the required packages:
+      npm install ajv
+
+
+AJV is used for JSON Schema validation.
+AJV stands for "Another JSON Schema Validator".
+
+ajv.compile(schema) returns a validator function.
+validate(data) checks if the response matches the schema.
+*/
+
+import { test, expect } from '@playwright/test';
+import Ajv from 'ajv';
+
+test("Schema validation", async ({ request }) => {
+    //step 1: send request and get the response
+
+    const response = await request.get('https://mocktarget.apigee.net/json');
+    const responsebody = await response.json();
+    console.log(responsebody)
+
+    //step 2: define the schema
+
+    const schema = {
+        "type": "object",
+        "properties": {
+            "firstName": {
+                "type": "string"
+            },
+            "lastName": {
+                "type": "string"
+            },
+            "city": {
+                "type": "string"
+            },
+            "state": {
+                "type": "string"
+            }
+        },
+        "required": [
+            "firstName",
+            "lastName",
+            "city",
+            "state"
+        ]
+    }
+
+
+    //step 3: check response against schema
+    const ajv=new Ajv()
+    const validate= ajv.compile(schema) //returns a validator function
+     const isValid= validate(responsebody)
+    expect(isValid).toBeTruthy() // assertion
+})
+
+//Example 2:  
+
+test.only('Validate JSON response with schema2', async ({ request }) => {
+    const response = await request.get('https://jsonplaceholder.typicode.com/posts/1');
+    const responsebody = await response.json();
+
+    // Define the JSON schema
+    const schema = {
+        type: 'object',
+        properties: {
+            userId: { type: 'integer' },
+            id: { type: 'integer' },
+            title: { type: 'string' },
+            body: { type: 'string' },
+        },
+        required: ['userId', 'id', 'title', 'body'],
+        additionalProperties: false,
+    };
+
+    const ajv = new Ajv();   // Initialize Ajv
+    const validate = ajv.compile(schema); //returns a validator function
+    const isValid = validate(responsebody); //checks if the response matches the schema
+
+    expect(isValid).toBeTruthy();
+
+});
+
+
+
+========================================================================
+Scripts/002_file_upload_and_download.spec.ts
+========================================================================
+/*
+File Upload & Download using API Chaining
+API Reference:
+https://fakeapi.platzi.com/en/rest/files/
+*/
+
+
+import { test, expect } from '@playwright/test';
+import fs from 'fs';
+
+
+test.describe.serial('File Upload and  Download', () => {
+
+    let uploadedTextFile = '';
+
+    test('Upload Text File', async ({ request }) => {
+
+        const response = await request.post(
+            'https://api.escuelajs.co/api/v1/files/upload',
+            {
+                multipart: {
+                    file: {
+                        name: 'Test2.txt',
+                        mimeType: 'text/plain',
+                        buffer: fs.readFileSync('./uploads/Test2.txt')
+                    }
+                }
+            }
+        );
+
+        expect(response.status()).toBe(201);
+
+        const responseBody = await response.json();
+
+        expect(responseBody.originalname).toBe('Test2.txt');
+
+        uploadedTextFile = responseBody.filename;
+
+        console.log("Uploaded Text File:", uploadedTextFile);
+    });
+
+
+    test('Download Text File', async ({ request }) => {
+
+        const response = await request.get(
+            `https://api.escuelajs.co/api/v1/files/${uploadedTextFile}`
+        );
+
+        expect(response.status()).toBe(200);
+
+        const fileContent = await response.text();
+
+        expect(fileContent).toContain('welcome to Palywright with TypeScript');
+    });
+
+})   
+
+========================================================================
+Scripts/003_Upload_And_Download_PDF_File_lab.spec.ts
+========================================================================
+/*
+File Upload & Download using API Chaining
+API Reference:
+https://fakeapi.platzi.com/en/rest/files/
+*/
+
+import { test, expect } from '@playwright/test';
+import fs from 'fs';
+
+test.describe.serial('File Upload & Download', () => {
+
+    let uploadedPdfFile: string;
+
+    test('Upload PDF File', async ({ request }) => {
+
+        const response = await request.post(
+            'https://api.escuelajs.co/api/v1/files/upload',
+            {
+                multipart: {
+                    file: {
+                        name: 'sample1.pdf',
+                        mimeType: 'application/pdf',
+                        buffer: fs.readFileSync('./uploads/sample1.pdf')
+                    }
+                }
+            }
+        );
+
+        expect(response.status()).toBe(201);
+
+        const responseBody = await response.json();
+
+        expect(responseBody.originalname).toBe('sample1.pdf');
+
+        uploadedPdfFile = responseBody.filename;
+
+        console.log("Uploaded PDF File:", uploadedPdfFile);
+    });
+
+
+    //========================================================
+    // Download PDF File (API Chaining)
+    //========================================================
+
+    test('Download Uploaded PDF File', async ({ request }) => {
+
+        expect(uploadedPdfFile).toBeTruthy();
+
+        const response = await request.get(
+            `https://api.escuelajs.co/api/v1/files/${uploadedPdfFile}`
+        );
+
+        expect(response.status()).toBe(200);
+
+        const fileContent = await response.text();
+
+        expect(fileContent).toContain('Simple PDF');
+    });
+
+
+});

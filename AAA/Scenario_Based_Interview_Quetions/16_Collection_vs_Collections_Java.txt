@@ -1,0 +1,115 @@
+COLLECTION VS COLLECTIONS IN JAVA
+=================================
+
+Collection is an interface, while Collections is a utility class in Java.
+Both belong to the java.util package.
+
+COMPARISON
+----------
+1. Type
+   Collection: Interface.
+   Collections: Utility class.
+
+2. Purpose
+   Collection: Represents a group of objects.
+   Collections: Provides static methods to work with collections.
+
+3. Relationship
+   Collection: Extended by List, Set, and Queue.
+   Collections: Contains methods such as sort(), reverse(), and max().
+
+4. Common methods
+   Collection: add(), remove(), size(), contains().
+   Collections: sort(), reverse(), shuffle(), min(), max().
+
+5. Usage
+   Collection<String> names = new ArrayList<>();
+   Collections.sort(namesList);
+
+1. COLLECTION EXAMPLE
+---------------------
+You cannot instantiate an interface directly, so use an implementation
+such as ArrayList.
+
+import java.util.ArrayList;
+import java.util.Collection;
+
+public class CollectionExample {
+    public static void main(String[] args) {
+
+        Collection<String> browsers = new ArrayList<>();
+
+        browsers.add("Chrome");
+        browsers.add("Firefox");
+        browsers.add("Edge");
+
+        System.out.println(browsers);
+        System.out.println(browsers.size());
+        System.out.println(browsers.contains("Chrome"));
+
+        browsers.remove("Edge");
+
+        System.out.println(browsers);
+    }
+}
+
+Output:
+[Chrome, Firefox, Edge]
+3
+true
+[Chrome, Firefox]
+
+Here, add(), remove(), size(), and contains() are operations defined by
+the Collection interface.
+
+2. COLLECTIONS EXAMPLE
+----------------------
+Call its static methods using the class name.
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class CollectionsExample {
+    public static void main(String[] args) {
+
+        List<Integer> responseTimes =
+                new ArrayList<>(Arrays.asList(300, 100, 200));
+
+        Collections.sort(responseTimes);
+        System.out.println("Sorted: " + responseTimes);
+
+        Collections.reverse(responseTimes);
+        System.out.println("Reversed: " + responseTimes);
+
+        System.out.println("Minimum: " + Collections.min(responseTimes));
+        System.out.println("Maximum: " + Collections.max(responseTimes));
+    }
+}
+
+Output:
+Sorted: [100, 200, 300]
+Reversed: [300, 200, 100]
+Minimum: 100
+Maximum: 300
+
+Important: Collections.sort() accepts a List, so a variable declared only
+as Collection<Integer> cannot be passed directly to it.
+
+INTERVIEW ANSWER
+----------------
+"Collection is the root interface of the collection hierarchy. It defines
+common operations such as add, remove, size, and contains. List, Set, and
+Queue extend it. Collections is a utility class that provides static
+methods such as sort, reverse, min, and max. In automation, I can store
+browser names in a Collection and use Collections methods to sort
+captured values or find the maximum response time."
+
+Remember: Map is part of the Java Collections Framework, but it does not
+extend Collection.
+
+Running the examples:
+Save each public class in its own matching .java file:
+- CollectionExample.java
+- CollectionsExample.java

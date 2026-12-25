@@ -1,0 +1,745 @@
+﻿Playwright tool
+	- by using Playwright tool we can achieve Web based Automation, API Automation and Database Automation'
+	- Playwright tool support for different language JavaScript, TypeScript, Java, Python, C# etc.
+
+==========================================================================================
+API Automation Using Playwright With TypeScript
+==========================================================================================
+EmployeeManagement APIs
+
+1) GET Request
+	-  GET Request used to retrieve resource / entity from server.
+	
+-------------------------------------------------------------------------------------------------------------------------------
+test module in playwright
+		- test module used to create test cases.
+	
+
+request module in playwright
+		- request module is used to create new API context so we can hit independently API Request.
+				or
+		- We can use request module directly to hit/select HTTP Request
+-------------------------------------------------------------------------------------------------------------------------------
+	step 1: import test, request module from playwright library
+
+		import { test, request } from '@playwright/test';
+		import { test, expect } from '@playwright/test';
+
+
+	step 2: create test cases using test module
+
+	test("TC Name", async ()=>{
+
+
+	step3 : create new Context by using newContext() method or function
+	
+			const apiContext = await request.newContext();
+
+		
+
+	step 3a) capture current time
+				const startTime = Date.now();
+
+
+	step 4: select HTTP GET Request by using URL
+
+			const response = await apiContext.get("http://localhost:9191/api/employees");
+
+	step 5: capture status code
+			const a = response.status();
+			console.log(a);
+
+	step 6: capture status Line
+			
+			const b = response.statusText();
+			console.log(b);
+
+			
+	step 7: capture response time  and before sending HTTP Request capture initial request time
+			
+			const endTime = Date.now();
+			const responseTime  = endTime - startTime;
+			console.log(responseTime);
+					
+	step 8: capture response payload / body
+
+			const responsePayload: unknown = await response.json();
+			console.log(responsePayload);
+
+	step 9: capture response headers
+
+			const responseHeaders = response.headers();
+			console.log(responseHeaders);
+
+});
+========================================================================================================
+	npm init playwright@latest
+
+========================================================================================================
+
+import { test, request } from '@playwright/test';
+
+
+test("TC Name", async () => {
+
+	let apiContext = await request.newContext();
+	
+	let startTime = Date.now();
+
+	
+	let response = await apiContext.get("http://localhost:9191/api/employees/1");
+
+	let a  = response.status();
+	console.log(a);
+
+	let b = response.statusText();
+	console.log(b);
+
+	let endTime = Date.now();	
+	let responseTime = endTime- startTime;
+	console.log(responseTime);
+
+	let responsePayload: { firstName: string; email: string } = await response.json();
+	console.log(responsePayload);
+
+	let  p1 = responsePayload.firstName;
+	console.log(p1);
+	
+	let p2 = responsePayload.email;
+	console.log(p2);
+	
+	let allHeader = response.headers();
+	console.log(allHeader);
+	
+
+});
+====================================================================
+	npm init playwright@latest
+
+	npx playwright test
+
+	npx playwright test Demo1.spec.ts
+
+====================================================================
+
+import { test, request } from '@playwright/test';
+
+
+
+test("Retrieve Employee as Per ID", async () =>{
+
+    const apiContext = await request.newContext();
+
+    const startTime = Date.now();
+
+    const response = await apiContext.get("http://localhost:9191/api/employee/1");
+
+    const a = response.status();
+    console.log(a);
+
+    const b = response.statusText();
+    console.log(b);
+
+    const endTime = Date.now();
+    const responseTime = endTime - startTime;
+    
+    console.log(responseTime);
+
+    const responsePayload: unknown = await response.json();
+    console.log(responsePayload);
+
+
+    const allHeaders = response.headers();
+    console.log(allHeaders);
+
+
+});
+====================================================================
+GET Request With Query Parameter
+	
+add Query parameter in GET Request
+
+		const response = await apiContext.get("URL", {
+		params :
+			{
+				city : "Pune"
+			}
+		});
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+import { test, request } from '@playwright/test';
+
+test("Retrieve all Pune Location Employee Details",  async ()=>{
+
+	const apiContext = await request.newContext();
+		
+	const startTime = Date.now();
+
+	const response = await apiContext.get("http://localhost:9191/api/employees/city", { params : { city : "Pune" }});
+
+	const a1 = response.status();
+
+	const a2 = response.statusText();
+	
+	const endTime = Date.now();
+	
+	const responseTime = endTime - startTime;
+
+	const a3 = await response.json();
+
+	const a4 = response.headers();
+
+		
+	console.log(a1);
+	console.log(a2);
+	console.log(responseTime);
+	console.log(a3);
+	console.log(a4);
+
+
+
+});
+
+import { test, request } from '@playwright/test';
+
+
+test("TC Name", async () =>{
+
+   const apiContext = await  request.newContext();
+
+    const startTime = Date.now();
+
+
+    const response = await apiContext.get("http://localhost:9191/api/employees/city", {params : { city : "Mumbai" }});
+
+    const a1 = response.status();
+    console.log(a1);
+
+    const a2 = response.statusText();
+    console.log(a2);
+
+    const endTime = Date.now();
+    const responseTime = endTime - startTime;
+    console.log(responseTime);
+
+    const responsePayload: unknown = await response.json();
+    console.log(responsePayload);
+
+    const allHeader = response.headers();
+    console.log(allHeader);
+
+
+
+});
+============================================================================================
+DELETE Request
+	- Delete Request used to delete entity from server
+
+
+import { test, request } from '@playwright/test';
+
+
+test("TC Name", async () =>{
+
+	const apiContext = await request.newContext();
+	
+	const startTime = Date.now();
+
+	const response = await apiContext.delete("http://localhost:9191/api/employees/2");
+
+	const a1 =response.status();
+	console.log(a1);
+	
+	const a2 = response.statusText();
+	console.log(a2);
+	
+	const endTime = Date.now();
+
+	const responseTime = endTime - startTime;
+	console.log(responseTime);
+
+	const a3 = response.headers();
+	console.log(a3);
+	
+
+});
+=================================================================================================
+
+import { request, test } from '@playwright/test';
+
+test('TC Name', async () =>{
+
+    const apiContext = await request.newContext();
+
+    const startTime = Date.now();
+
+
+    const response = await apiContext.delete('http://localhost:9191/api/employees/2');
+
+    const a1 = response.status();
+    console.log(a1);
+
+    const a2 = response.statusText();
+    console.log(a2);
+
+    const endTime = Date.now();
+
+    const responseTime = endTime - startTime;
+    console.log(responseTime);
+
+    const allHeaders = response.headers();
+    console.log(allHeaders);
+
+
+
+
+});
+===========================================================================================================
+POST Request
+	- POST Request used to create new entity in server
+
+add Request Payload in Post Request
+	
+	const requestPayload = 
+						{
+							    "firstName": "Bhavana",
+							    "lastName": "Patel",
+							    "email": "Bhavana@gmail.com",
+							    "mobileNumber": 9090901122,
+							    "city": "Pune",
+							    "country": "India",			
+							    "projectName": "CRM",
+							    "username": "Bhavana",
+							    "password": "Bhavana@123"
+						  }
+
+
+	const response = await apiContext.post("URL", { data : requestPayload});
+
+==================================================================================================
+
+
+
+
+import { test, request } from '@playwright/test';
+
+
+test("TC Name", async () =>{
+	
+	const apiContext = await request.newContext();
+	
+	const startTime = Date.now();
+
+
+	const requestPayload = 
+						{
+							  "firstName": "Anuja",		
+							  "lastName": "Pandit",
+							  "email": "anuja@gmail.com",
+							  "mobileNumber": 9090901122,
+							  "city": "Pune",
+							  "country": "India",
+							  "projectName": "CRM",
+							  "username": "anuja@gmail.com",
+							  "password": "Anuja@123"
+						};
+
+
+
+	const response = await apiContext.post("http://localhost:9191/api/employees", { data : requestPayload  });
+	
+	const a1 = response.status();
+	console.log(a1);
+
+	const a2 = response.statusText();
+	console.log(a2);
+
+	const endTime = Date.now();
+	
+	const responseTime = endTime - startTime;
+	console.log(responseTime);
+
+	const abc = await response.json();
+	console.log(abc);
+
+	const p1 =response.headers();
+	console.log(p1);
+
+
+
+
+
+});
+
+
+
+import { test, request } from '@playwright/test';
+
+test("Create New Employee Resource" , async () =>{
+
+    const apiContext = await request.newContext();
+
+    const startTime = Date.now();
+
+    const requestPayload = 
+						{
+							  "firstName": "Anuja",		
+							  "lastName": "Pandit",
+							  "email": "anuja@gmail.com",
+							  "mobileNumber": 9090901122,
+							  "city": "Pune",
+							  "country": "India",
+							  "projectName": "CRM",
+							  "username": "anuja@gmail.com",
+							  "password": "Anuja@123"
+						};
+
+
+    const response = await apiContext.post("http://localhost:9191/api/employees", { data : requestPayload});
+    
+    
+    const a1 = response.status();
+    console.log(a1);
+
+
+    const a2 = response.statusText();
+    console.log(a2);
+    
+    const endTime = Date.now();
+    const responseTime = endTime - startTime;
+    console.log(responseTime);
+    
+    const responsePayload: unknown = await response.json();
+    
+    console.log(responsePayload);
+
+
+
+    const allHeaders = response.headers();
+    console.log(allHeaders);
+                   
+
+
+
+});
+=====================================================================================================================
+4) PUT Request
+	- Used to update whole existing entity 
+
+	
+add request payload in PUT Request
+	
+	const requestPayload  = 
+							{	
+								  "firstName": "Anuj",
+								  "lastName": "Kadam",
+								  "email": "anuj",
+								  "mobileNumber": 9090112233,
+								  "city": "Delhi",
+								  "country": "India",
+								  "projectName": "BSS",
+								  "username": "anuj@gmail.com",
+								  "password": "Anuj@123"	
+							};
+
+
+
+
+	const response = await apiContext.put("http://localhost:9191/api/employees/3", { data : requestPayload});
+
+
+=================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+import { test, request } from '@playwright/test';
+
+
+test("TC Name", async () =>{
+	
+	const apiContext = await request.newContext();
+		
+	const startTime = Date.now();
+
+		
+	const requestPayload  = 
+							{	
+								  "firstName": "Anuj",
+								  "lastName": "Kadam",
+								  "email": "anuj",
+								  "mobileNumber": 9090112233,
+								  "city": "Delhi",
+								  "country": "India",
+								  "projectName": "BSS",
+								  "username": "anuj@gmail.com",
+								  "password": "Anuj@123"	
+							};
+
+
+
+	const response = await apiContext.put("http://localhost:9191/api/employees/3", { data : requestPayload});
+
+	const a1 = response.status();
+
+	const a2 = response.statusText();
+	
+	const endTime = Date.now();
+
+	const responseTime = endTime - startTime;
+
+	const a3 = await response.json();
+
+	const a4 = response.headers();
+
+});
+
+====================================================================================
+import { test, request } from '@playwright/test';
+
+test("Update Employee Existing Resource", async () =>{
+
+    const apiContext = await request.newContext();
+
+    const startTime = Date.now();
+
+    const requestPayload  = 
+							{	
+								  "firstName": "Anuj",
+								  "lastName": "Kadam",
+								  "email": "anuj",
+								  "mobileNumber": 9090112233,
+								  "city": "Delhi",
+								  "country": "India",
+								  "projectName": "BSS",
+								  "username": "anuj@gmail.com",
+								  "password": "Anuj@123"	
+							};
+
+
+    const response = await apiContext.put("http://localhost:9191/api/employees/3", { data : requestPayload });
+
+    const a1 = response.status();
+    console.log(a1);
+
+    const a2 = response.statusText();
+   console.log(a2);
+
+   const endTime = Date.now();
+
+   const responseTime = endTime - startTime;
+    console.log(responseTime);
+
+    const responsePayload: unknown = await response.json();
+   console.log(responsePayload);
+
+     const allHeaders = response.headers();
+   console.log(allHeaders);
+
+
+});
+
+============================================================================================================
+Diff betweeen workers and sharding?			
+
+
+workers used to execute test cases file parallelly
+			npx playwright test --workers=4
+
+
+sharding used to split the test cases in different machine or on agent in CI-CD Pipeline
+
+			npx playwright test --shard=agentShardNumber/totalShardNumber
+
+
+			npx playwright test --shard=1/2
+
+			npx playwright test --shard=1/3
+
+			npx playwright test --shard=1/4
+
+============================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

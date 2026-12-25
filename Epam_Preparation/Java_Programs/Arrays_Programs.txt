@@ -1,0 +1,1021 @@
+Java Array Programs
+
+Contents
+
+01. Program_01_FindMaxEle.java
+02. Program_02_FindMinEle.java
+03. Program_03_SecondMaxNumber.java
+04. Program_04_SecondMin.java
+05. Program_05_Bubble_Sort_AscendingOrder.java
+06. Program_06_BubbleSort_Descending_Order.java
+07. Program_07_SortAndReversedString.java
+08. Program_08_TwoArraysAreEquals.java
+09. Program_09_FindDuplicateElementsFromAnArray.java
+10. Program_10_Remove_Duplicate.java
+11. Program_11_MergeTwoArrayInOne.java
+12. Program_12_ShiftAllZerosAtLast.java
+13. Program_13_Odd_And_Even_Numbers.java
+14. Program_14_Copy_One_Array_To_Another.java
+15. Program_15_SumOfAnArray.java
+16. Program_16_RemoveDuplicateElementsFromAnArrayList.java
+17. Program_17_FirstNonRepeatingElement.java
+18. Program_18_Rotate_Array_To_Left.java
+19. Program_19_RotateArray_To_Right.java
+20. Program_20_InterSection.java
+21. Program_21_UnionOfArrays.java
+22. Program_22_string_into_an_integer_array_IMP.java
+23. Program_23_CountEvenOdd.java
+24. Program_24_CheckSortedArray.java
+25. Program_25_DifferenceLargestSmallest.java
+26. Program_26_SwapFirstLast.java
+27. Program_27_EvenIndexElements.java
+28. Program_27_OddIndexElements.java
+29. Program_28_ElementsGreaterThanNumber.java
+30. Program_29_FindMissingValue.java
+31. Program_30_FindMissingValue2.java
+
+============================================================================
+01. Program_01_FindMaxEle.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_01_FindMaxEle {
+	
+	public static void main(String[] args) {
+		
+		int arr[]= {1,3,4,2,5};
+		
+		int max=arr[0];
+		
+		for(int i=1;i<arr.length;i++)
+		{
+			if(max<arr[i])
+			{
+				max=arr[i];
+			}
+		}
+		System.out.println("Max number of an array is: "+max);
+	}
+
+}
+
+
+============================================================================
+02. Program_02_FindMinEle.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_02_FindMinEle {
+
+	public static void main(String[] args) {
+
+		int arr[] = {  3, 4, 2, 5 };
+
+		int min = arr[0];
+
+		for (int i = 0; i < arr.length; i++) {
+			if (min > arr[i]) {
+				min = arr[i];
+			}
+		}
+		System.out.println("Min number of an array is: " + min);
+
+	}
+
+}
+
+
+============================================================================
+03. Program_03_SecondMaxNumber.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_03_SecondMaxNumber {
+
+	public static void main(String[] args) {
+
+		int arr[] = { 1, 3, 4, 2, 5 };
+
+		int max = arr[0];
+		int secMax = Integer.MIN_VALUE;
+
+		for (int i = 1; i < arr.length; i++) {
+
+			if (max < arr[i]) {
+				secMax = max;
+				max = arr[i];
+			} else if (arr[i] > secMax && arr[i] != max) {
+				secMax = arr[i];
+			}
+
+		}
+		System.out.println("Max number from an array: " + max);
+		System.out.println("Second max number of an array: " + secMax);
+	}
+
+}
+
+
+============================================================================
+04. Program_04_SecondMin.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_04_SecondMin {
+
+	public static void main(String[] args) {
+
+		int arr[] = { 1, 3, 4, 5 };
+
+		int min = arr[0];
+
+		int secMin = Integer.MAX_VALUE;
+
+		for (int i = 1; i < arr.length; i++) {
+			if (min > arr[i]) {
+				secMin = min;
+				min = arr[i];
+			} else if (arr[i] < secMin && arr[i] != min) {
+				secMin = arr[i];
+			}
+		}
+		System.out.println("Second min ele is an array: " + secMin);
+	}
+
+}
+
+
+============================================================================
+05. Program_05_Bubble_Sort_AscendingOrder.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_05_Bubble_Sort_AscendingOrder {
+
+	public static void main(String[] args) {
+
+		int temp = 0;
+
+		int arr[] = { 1, 4, 3, 2, 5, 6 };
+
+		for (int i = 0; i < arr.length - 1; i++) {
+			for (int j = 0; j < arr.length - 1; j++) {
+				if (arr[j] > arr[j + 1]) {
+					temp = arr[j];
+					arr[j] = arr[j + 1];
+					arr[j + 1] = temp;
+				}
+			}
+		}
+		for (int i = 0; i < arr.length; i++) {
+			System.out.print(arr[i] + " ");
+		}
+	}
+
+}
+
+
+============================================================================
+06. Program_06_BubbleSort_Descending_Order.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_06_BubbleSort_Descending_Order {
+
+	public static void main(String[] args) {
+
+		int temp = 0;
+
+		int arr[] = { 1, 4, 3, 2, 5, 6 };
+
+		for (int i = 0; i < arr.length - 1; i++) {
+			for (int j = 0; j < arr.length - 1; j++) {
+				if (arr[j] < arr[j + 1]) {
+					temp = arr[j];
+					arr[j] = arr[j + 1];
+					arr[j + 1] = temp;
+				}
+			}
+		}
+		for (int i = 0; i < arr.length; i++) {
+			System.out.print(arr[i] + " ");
+		}
+	}
+
+}
+
+
+============================================================================
+07. Program_07_SortAndReversedString.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_07_SortAndReversedString {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 100, 10, 20, 30, 40, 50 };
+
+		// Step 1: Sort the array in ascending order
+		for (int i = 0; i < arr.length - 1; i++) {
+
+			for (int j = 0; j < arr.length - 1 - i; j++) {
+
+				if (arr[j] > arr[j + 1]) {
+
+					int temp = arr[j];
+					arr[j] = arr[j + 1];
+					arr[j + 1] = temp;
+				}
+			}
+		}
+
+		System.out.println("Sorted array:");
+
+		for (int number : arr) {
+			System.out.print(number + " ");
+		}
+
+		// Step 2: Reverse the sorted array
+		int start = 0;
+		int end = arr.length - 1;
+
+		while (start < end) {
+
+			int temp = arr[start];
+			arr[start] = arr[end];
+			arr[end] = temp;
+
+			start++;
+			end--;
+		}
+
+		System.out.println("\nReversed sorted array:");
+
+		for (int number : arr) {
+			System.out.print(number + " ");
+		}
+	}
+}
+
+============================================================================
+08. Program_08_TwoArraysAreEquals.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_08_TwoArraysAreEquals {
+
+	public static void main(String[] args) {
+
+		int[] a = { 1, 2, 3 };
+		int[] b = { 1, 2, 3 };
+
+		boolean flag = true;
+
+		if (a.length != b.length) {
+			flag = false;
+		} else {
+			for (int i = 0; i < a.length; i++) {
+				if (a[i] != b[i]) {
+					flag = false;
+				}
+			}
+
+		}
+		if (flag == true) {
+			System.out.println("Arrays are equals");
+		} else {
+			System.out.println("Arrays are not equals");
+		}
+
+	}
+}
+
+============================================================================
+09. Program_09_FindDuplicateElementsFromAnArray.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Program_09_FindDuplicateElementsFromAnArray {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 20, 30, 10, 40, 20 };
+
+		System.out.println("Duplicate elements: ");
+
+//		for (int i = 0; i < arr.length; i++) {
+//			for (int j = i + 1; j < arr.length; j++) {
+//				if (arr[i] == arr[j]) {
+//
+//					System.out.println(arr[i]);
+//					break;
+//				}
+//			}
+//		}
+//	}
+		Map<Integer, Integer> map = new TreeMap<Integer, Integer>();
+
+		for (int number : arr) {
+			map.put(number, map.getOrDefault(number, 0) + 1);
+		}
+
+		for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+			if (entry.getValue() > 1) {
+				System.out.println(entry.getKey());
+			}
+		}
+	}
+}
+
+
+============================================================================
+10. Program_10_Remove_Duplicate.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.*;
+
+public class Program_10_Remove_Duplicate {
+
+	public static void main(String[] args) {
+
+		// Integer[] arr = { 10, 20, 30, 10, 20 };
+		Integer[] arr = { 10, 20, 30, 10, 40, 20 };
+
+		Set<Integer> uniqueElements = new LinkedHashSet<>(Arrays.asList(arr));
+		System.out.println(uniqueElements);
+	}
+
+}
+
+
+============================================================================
+11. Program_11_MergeTwoArrayInOne.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.Arrays;
+
+public class Program_11_MergeTwoArrayInOne {
+
+	public static void main(String[] args) {
+
+		int[] first = { 10, 20, 30 };
+		int[] second = { 40, 50, 60 };
+
+		int index = 0;
+
+		int result[] = new int[first.length + second.length];
+
+		for (int i = 0; i < first.length; i++) {
+			result[index] = first[i];
+			index++;
+		}
+
+		// System.out.println(Arrays.toString(result));
+
+		for (int i = 0; i < second.length; i++) {
+			result[index] = second[i];
+			index++;
+		}
+
+		System.out.println(Arrays.toString(result));
+
+	}
+
+}
+
+
+============================================================================
+12. Program_12_ShiftAllZerosAtLast.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.Arrays;
+
+public class Program_12_ShiftAllZerosAtLast {
+
+	public static void main(String[] args) {
+		int arr[] = { 1, 2, 0, 4, 0, 0 };
+
+		int index = 0;
+
+		int newArr[] = new int[arr.length];
+
+		for (int i = 0; i < arr.length; i++) {
+			if (arr[i] != 0) {
+				newArr[index] = arr[i];
+				index++;
+			}
+		}
+		System.out.println(Arrays.toString(newArr));
+	}
+
+}
+
+
+============================================================================
+13. Program_13_Odd_And_Even_Numbers.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.Arrays;
+
+public class Program_13_Odd_And_Even_Numbers {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 1, 2, 3, 4, 5, 6, 7, 8 };
+
+		int[] result = new int[arr.length];
+
+		int evenIndex = 0;
+		int oddIndex = arr.length - 1;
+
+		// Only one loop
+		for (int number : arr) {
+
+			if (number % 2 == 0) {
+				result[evenIndex] = number;
+				evenIndex++;
+			} else {
+				result[oddIndex] = number;
+				oddIndex--;
+			}
+		}
+
+		System.out.println(Arrays.toString(result));
+	}
+}
+
+
+============================================================================
+14. Program_14_Copy_One_Array_To_Another.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.Arrays;
+import java.util.*;
+public class Program_14_Copy_One_Array_To_Another {
+	
+	
+	public static void main(String[] args) {
+
+		int[] original = { 10, 20, 30, 40, 50 };
+
+		int[] copied = new int[original.length];
+
+		for (int i = 0; i < original.length; i++) {
+			copied[i] = original[i];
+		}
+
+		System.out.println("Original array: " + Arrays.toString(original));
+		System.out.println("Copied array: " + Arrays.toString(copied));
+	}
+
+}
+
+
+============================================================================
+15. Program_15_SumOfAnArray.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_15_SumOfAnArray {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 20, 30, 40, 50 };
+
+		int sum = 0;
+
+		for (int number : arr) {
+			sum = sum + number;
+		}
+
+		System.out.println("Sum of array elements: " + sum);
+	}
+
+}
+
+
+============================================================================
+16. Program_16_RemoveDuplicateElementsFromAnArrayList.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class Program_16_RemoveDuplicateElementsFromAnArrayList {
+
+	public static void main(String[] args) {
+
+		ArrayList<Integer> list = new ArrayList<>(Arrays.asList(1, 2, 4, 5, 6, 3, 2));
+
+//		list.add(10);
+//		list.add(20);
+//		list.add(10);
+//		list.add(30);
+//		list.add(20);
+//		list.add(40);
+
+		System.out.println("Original list: " + list);
+
+		Set<Integer> uniqueSet = new LinkedHashSet<>(list);
+
+		list.clear();
+		list.addAll(uniqueSet);
+
+		System.out.println("After removing duplicates: " + list);
+	}
+}
+
+
+============================================================================
+17. Program_17_FirstNonRepeatingElement.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_17_FirstNonRepeatingElement {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 1, 1, 2, 3, 4 };
+
+		for (int i = 0; i < arr.length; i++) {
+
+			int count = 0;
+
+			for (int j = 0; j < arr.length; j++) {
+
+				if (arr[i] == arr[j]) {
+					count++;
+				}
+			}
+
+			if (count == 1) {
+				System.out.println("First non-repeating element: " + arr[i]);
+				break;
+			}
+		}
+	}
+
+}
+
+
+============================================================================
+18. Program_18_Rotate_Array_To_Left.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.Arrays;
+
+public class Program_18_Rotate_Array_To_Left {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 20, 30, 40, 50 };
+
+		int first = arr[0];
+
+		for (int i = 0; i < arr.length - 1; i++) {
+			arr[i] = arr[i + 1];
+		}
+
+		arr[arr.length - 1] = first;
+
+		System.out.println(Arrays.toString(arr));
+	}
+}
+
+============================================================================
+19. Program_19_RotateArray_To_Right.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.Arrays;
+
+public class Program_19_RotateArray_To_Right {
+	
+	public static void main(String[] args) {
+
+
+			int[] arr = { 10, 20, 30, 40, 50 };
+
+			int last = arr[arr.length - 1];
+
+			for (int i = arr.length - 1; i > 0; i--) {
+				arr[i] = arr[i - 1];
+			}
+
+			arr[0] = last;
+
+			System.out.println(Arrays.toString(arr));
+
+}
+}
+
+============================================================================
+20. Program_20_InterSection.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_20_InterSection {
+
+	public static void main(String[] args) {
+
+		int[] first = { 10, 20, 30, 40, 50 };
+		int[] second = { 20, 40, 60, 80 };
+
+		System.out.println("Intersection elements:");
+
+		for (int i = 0; i < first.length; i++) {
+
+			for (int j = 0; j < second.length; j++) {
+
+				if (first[i] == second[j]) {
+					System.out.print(first[i] + " ");
+					break;
+				}
+			}
+		}
+	}
+
+}
+
+
+============================================================================
+21. Program_21_UnionOfArrays.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_21_UnionOfArrays {
+
+	public static void main(String[] args) {
+
+		int[] first = { 10, 20, 30, 40 };
+		int[] second = { 30, 40, 50, 60 };
+
+		int[] union = new int[first.length + second.length];
+		int index = 0;
+
+		for (int i = 0; i < first.length; i++) {
+
+			boolean duplicate = false;
+
+			for (int j = 0; j < index; j++) {
+				if (first[i] == union[j]) {
+					duplicate = true;
+					break;
+				}
+			}
+
+			if (!duplicate) {
+				union[index] = first[i];
+				index++;
+			}
+		}
+
+		for (int i = 0; i < second.length; i++) {
+
+			boolean duplicate = false;
+
+			for (int j = 0; j < index; j++) {
+				if (second[i] == union[j]) {
+					duplicate = true;
+					break;
+				}
+			}
+
+			if (!duplicate) {
+				union[index] = second[i];
+				index++;
+			}
+		}
+
+		System.out.println("Union of two arrays:");
+
+		for (int i = 0; i < index; i++) {
+			System.out.print(union[i] + " ");
+		}
+	}
+
+}
+
+
+============================================================================
+22. Program_22_string_into_an_integer_array_IMP.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.Arrays;
+
+public class Program_22_string_into_an_integer_array_IMP {
+
+	public static void main(String[] args) {
+
+		String str = "10 20 30 40";
+
+		String[] values = str.split(" ");
+
+		int[] numbers = new int[values.length];
+
+		for (int i = 0; i < values.length; i++) {
+			numbers[i] = Integer.parseInt(values[i]);
+		}
+
+		System.out.println(Arrays.toString(numbers));
+	}
+
+}
+
+
+============================================================================
+23. Program_23_CountEvenOdd.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_23_CountEvenOdd {
+	
+
+		public static void main(String[] args) {
+
+			int[] arr = { 10, 15, 20, 25, 30, 35 };
+
+			int evenCount = 0;
+			int oddCount = 0;
+
+			for (int number : arr) {
+
+				if (number % 2 == 0) {
+					evenCount++;
+				} else {
+					oddCount++;
+				}
+			}
+
+			System.out.println("Even numbers count: " + evenCount);
+			System.out.println("Odd numbers count: " + oddCount);
+		}
+	}
+
+
+
+============================================================================
+24. Program_24_CheckSortedArray.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_24_CheckSortedArray {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 20, 30, 40, 50 };
+
+		boolean sorted = true;
+
+		for (int i = 0; i < arr.length - 1; i++) {
+
+			if (arr[i] > arr[i + 1]) {
+				sorted = false;
+				break;
+			}
+		}
+
+		if (sorted) {
+			System.out.println("Array is sorted");
+		} else {
+			System.out.println("Array is not sorted");
+		}
+	}
+
+}
+
+
+============================================================================
+25. Program_25_DifferenceLargestSmallest.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_25_DifferenceLargestSmallest {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 50, 20, 5, 40 };
+
+		int largest = arr[0];
+		int smallest = arr[0];
+
+		for (int i = 1; i < arr.length; i++) {
+
+			if (arr[i] > largest) {
+				largest = arr[i];
+			}
+			
+			if (arr[i] < smallest) {
+				smallest = arr[i];
+			}
+		}
+
+		int difference = largest - smallest;
+
+		System.out.println("Largest element: " + largest);
+		System.out.println("Smallest element: " + smallest);
+		System.out.println("Difference: " + difference);
+	}
+}
+
+
+============================================================================
+26. Program_26_SwapFirstLast.java
+============================================================================
+
+package Arrays_Programs;
+
+import java.util.Arrays;
+
+public class Program_26_SwapFirstLast {
+	
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 20, 30, 40, 50 };
+
+		int temp = arr[0];
+		arr[0] = arr[arr.length - 1];
+		arr[arr.length - 1] = temp;
+
+		System.out.println(Arrays.toString(arr));
+	}
+
+}
+
+
+============================================================================
+27. Program_27_EvenIndexElements.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_27_EvenIndexElements {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 20, 30, 40, 50, 60 };
+
+		System.out.println("Elements present at even indexes:");
+
+		for (int i = 0; i < arr.length; i++) {
+
+			if (i % 2 == 0) {
+				System.out.println("Index " + i + " = " + arr[i]);
+			}
+		}
+	}
+
+}
+
+
+============================================================================
+28. Program_27_OddIndexElements.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_27_OddIndexElements {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 20, 30, 40, 50, 60 };
+
+		System.out.println("Elements present at odd indexes:");
+
+		for (int i = 1; i < arr.length; i = i + 2) {
+			System.out.println("Index " + i + " = " + arr[i]);
+		}
+	}
+
+}
+
+
+============================================================================
+29. Program_28_ElementsGreaterThanNumber.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_28_ElementsGreaterThanNumber {
+
+	public static void main(String[] args) {
+
+		int[] arr = { 10, 25, 5, 40, 30, 15 };
+
+		int givenNumber = 20;
+
+		System.out.println("Elements greater than " + givenNumber + ":");
+
+		for (int i = 0; i < arr.length; i++) {
+
+			if (arr[i] > givenNumber) {
+				System.out.print(arr[i] + " ");
+			}
+		}
+	}
+
+}
+
+
+============================================================================
+30. Program_29_FindMissingValue.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_29_FindMissingValue {
+
+	public static void main(String[] args) {
+
+		int arr[] = { 1, 2, 3, 4, 5, 7 };
+
+		for (int number = 1; number <= 7; number++) {
+
+			boolean found = false;
+
+			for (int i = 0; i < arr.length; i++) {
+
+				if (number == arr[i]) {
+					found = true;
+					break;
+				}
+			}
+
+			if (found == false) {
+				System.out.println("Missing number: " + number);
+			}
+		}
+	}
+}
+
+
+============================================================================
+31. Program_30_FindMissingValue2.java
+============================================================================
+
+package Arrays_Programs;
+
+public class Program_30_FindMissingValue2 {
+
+	public static void main(String[] args) {
+
+		int arr[] = { 10, 20, 30, 40, 50, 70 };
+
+		for (int number = 10; number <= 70; number = number + 10) {
+
+			boolean found = false;
+
+			for (int i = 0; i < arr.length; i++) {
+
+				if (number == arr[i]) {
+					found = true;
+					break;
+				}
+			}
+
+			if (found == false) {
+				System.out.println("Missing number: " + number);
+			}
+		}
+	}
+}

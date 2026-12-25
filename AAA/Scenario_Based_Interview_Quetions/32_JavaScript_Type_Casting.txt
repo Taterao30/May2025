@@ -1,0 +1,102 @@
+TYPE CASTING IN JAVASCRIPT
+=========================
+
+Type casting is the process of converting a value from one data type
+to another data type.
+
+There are two types of conversion in JavaScript:
+
+1. Explicit conversion (Type Casting): Manually performed by the developer.
+2. Implicit conversion (Type Coercion): Automatically performed by JavaScript.
+
+
+1. EXPLICIT TYPE CASTING
+-----------------------
+
+A. String to Number
+
+let value = "100";
+let result = Number(value);
+
+console.log(result);        // 100
+console.log(typeof result); // number
+
+
+B. Number to String
+
+let value = 100;
+let result = String(value);
+
+console.log(result);        // "100"
+console.log(typeof result); // string
+
+
+C. String to Integer
+
+let value = "10.50";
+let result = parseInt(value);
+
+console.log(result); // 10
+
+
+D. String to Float
+
+let value = "10.50";
+let result = parseFloat(value);
+
+console.log(result); // 10.5
+
+
+E. Number to Boolean
+
+console.log(Boolean(1)); // true
+console.log(Boolean(0)); // false
+
+
+2. IMPLICIT TYPE CONVERSION (TYPE COERCION)
+------------------------------------------
+
+JavaScript automatically converts the data type.
+
+console.log("10" + 5); // "105"
+console.log("10" - 5); // 5
+console.log("10" * 5); // 50
+
+
+3. REAL-TIME PLAYWRIGHT EXAMPLE
+------------------------------
+
+Suppose you retrieve a product price from the UI as a string and want
+to validate its numeric value.
+
+const price = await page.locator("#price").innerText();
+
+const amount = Number(price);
+
+expect(amount).toBeGreaterThan(500);
+
+Here, Number() converts the string into a number.
+
+
+COMMON TYPE CASTING METHODS
+---------------------------
+
+Method       | Purpose                 | Example            | Output
+-------------|-------------------------|--------------------|-------
+Number()     | Convert to number       | Number("100")      | 100
+String()     | Convert to string       | String(100)        | "100"
+parseInt()   | Parse an integer        | parseInt("10.5")   | 10
+parseFloat() | Parse a decimal number  | parseFloat("10.5") | 10.5
+Boolean()    | Convert to boolean      | Boolean(1)         | true
+toString()   | Convert to string       | (100).toString()   | "100"
+
+
+HOW TO EXPLAIN IN AN INTERVIEW
+------------------------------
+
+Type casting in JavaScript is the process of explicitly converting a
+value from one data type to another using built-in functions such as
+Number(), String(), Boolean(), parseInt() and parseFloat().
+
+In automation testing, we commonly use type casting to convert string
+values retrieved from the UI into numbers for numerical validations.

@@ -1,0 +1,14 @@
+A literal type in TypeScript allows only specific values in a variable.
+
+let status: "PASS" | "FAIL";
+
+status = "PASS"; // Allowed
+status = "FAIL"; // Allowed
+
+// status = "SKIP"; // Error: Not an allowed value
+
+
+let statusCode: 200 | 400 | 500;
+
+statusCode = 200; // Allowed
+// statusCode = 404; // Error

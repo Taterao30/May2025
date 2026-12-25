@@ -1,0 +1,219 @@
+1)How to handle the drop down in playwright?
+
+“First, I inspect the dropdown to identify whether it is a native HTML dropdown or a custom dropdown.
+
+If it uses a <select> tag, I use Playwright’s selectOption() method. I can select an option by its visible label, value, or index.
+
+If it is a custom dropdown built using elements like div or li, I click the dropdown and then click the required option.
+
+After selecting, I validate that the expected option is selected.”
+
+1. Native dropdown — uses a <select> tag
+
+const country = page.getByLabel('Country');
+
+// Select by visible text.
+await country.selectOption({ label: 'India' });
+
+// Select by HTML option value.
+await country.selectOption({ value: 'IN' });
+
+// Select by index — starts from 0.
+await country.selectOption({ index: 2 });
+
+// Validate the selected value.
+await expect(country).toHaveValue('IN');
+
+To validate the selected option’s visible text:
+
+await expect(
+  country.locator('option:checked')
+).toHaveText('India');
+
+2. Custom dropdown — does not use a <select> tag
+
+await page.getByRole('combobox', { name: 'Country' }).click();
+
+await page.getByRole('option', {
+  name: 'India',
+  exact: true
+}).click();
+
+
+The locators depend on how the application implements the dropdown.
+
+3. Native multiselect dropdown
+
+const skills = page.getByLabel('Skills');
+
+await skills.selectOption(['java', 'typescript']);
+
+await expect(skills).toHaveValues(['java', 'typescript']);
+
+Remember: Native dropdown → selectOption(); custom dropdown → click() dropdown, then click() option.
+
+================================================================================================================
+2)How to upload file in playwright
+
+If the application has an HTML file input, I locate that element and use setInputFiles() to upload the file. If clicking an upload button opens a file chooser, I capture the filechooser event before clicking and then use setFiles(). After uploading, I validate the filename or success message.”
+
+1. Upload a single file
+
+<input type="file" id="resume">
+
+import { test, expect } from '@playwright/test';
+import path from 'node:path';
+
+test('Upload a file', async ({ page }) => {
+  await page.goto('https://example.com/upload');
+
+const filePath = path.resolve('test-data', 'resume.pdf');
+
+await page.locator('input[type="file"]').setInputFiles(filePath);
+
+  // Click Submit if the application requires it.
+  await page.getByRole('button', { name: 'Submit' }).click();
+
+  // Validate the application's result.
+  await expect(page.getByText('Upload successful', {
+    exact: true
+  })).toBeVisible();
+});
+
+Part	Meaning
+test-data	Folder name
+resume.pdf	File name
+path.resolve(...)	Builds the absolute path
+
+In Node.js, path.resolve() converts a file or folder path into an absolute path (full path).
+
+2. Upload multiple files
+
+await page.locator('input[type="file"]').setInputFiles([
+  path.resolve('test-data', 'Resume.pdf'),
+  path.resolve('test-data', 'Photo.png'),
+]);
+
+3. Handle a file chooser opened by a button:
+
+const [fileChooser] = await Promise.all([
+  page.waitForEvent('filechooser'),
+  page.getByRole('button', { name: 'Upload file' }).click(),
+]);
+
+await fileChooser.setFiles(
+  path.resolve('test-data', 'Resume.pdf')
+);
+
+4. Remove selected files
+
+await page.locator('input[type="file"]').setInputFiles([]);
+
+
+
+================================================================================================================
+3)How to download the file
+
+“I start listening for the download event before clicking the download button. Once the download starts, I capture the Download object and use saveAs() to save the file to the required location. I then validate the filename and check whether the download completed successfully.”
+
+Example:
+
+import { test, expect } from '@playwright/test';
+import path from 'node:path';
+
+test('Download a file', async ({ page }) => {
+  await page.goto('https://example.com/reports');
+
+  // Start listening before clicking the download button.
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download report' }).click(),
+  ]);
+
+  // Validate the filename suggested by the server.
+  expect(download.suggestedFilename()).toBe('report.pdf');
+
+  // Save the file. saveAs() waits for the download to complete.
+  await download.saveAs(
+    path.resolve('downloads', download.suggestedFilename())
+  );
+
+  // null means no download failure.
+  expect(await download.failure()).toBeNull();
+});
+
+path.resolve() creates an absolute file path using your project’s current working directory.
+
+Suppose:
+- Your project is running from C:\Master_Program\Playwright_Project
+- download.suggestedFilename() returns report.pdf
+
+
+--How to check whether file is present or not 
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { expect } from '@playwright/test';
+
+const filePath = path.resolve(
+  'downloads',
+  download.suggestedFilename()
+);
+
+// Save the downloaded file.
+await download.saveAs(filePath);
+
+// Validate that the file exists.
+expect(fs.existsSync(filePath)).toBe(true);
+
+================================================================================================================
+4)How to handle the alert in playwright
+
+1. Simple alert → click OK
+
+page.once('dialog', async dialog => {
+  console.log('Message:', dialog.message());
+  await dialog.accept();
+});
+
+await page.getByRole('button', { name: 'Show Alert' }).click();
+
+2. Confirmation → click OK or Cancel
+
+page.once('dialog', async dialog => {
+  await dialog.dismiss(); // Click Cancel
+  // await dialog.accept(); // Click OK
+});
+
+await page.getByRole('button', { name: 'Show Confirm' }).click();
+
+3. Prompt → enter text and click OK
+
+page.once('dialog', async dialog => {
+  await dialog.accept('Suraj');
+});
+
+await page.getByRole('button', { name: 'Show Prompt' }).click();
+
+
+Method	Purpose
+dialog.accept()		Click OK
+dialog.dismiss()	Dismiss the dialog; click Cancel where available
+dialog.accept('Suraj')	Enter text into a prompt and click OK
+dialog.message()	Get the message
+dialog.type()		Get the type: alert, confirm, prompt, or beforeunload
+dialog.defaultValue()	Get a prompt’s default input value
+
+Remember:
+- page.once() handles the next dialog only.
+- page.on() handles every subsequent dialog until the listener is removed.
+- Playwright automatically dismisses dialogs when no dialog listener is registered.
+- Once you register a listener, you must accept or dismiss the dialog so the action can continue.
+- An HTML popup is handled using normal locators, such as getByRole('dialog').
+
+================================================================================================================
+
+
+
+
+

@@ -1,0 +1,263 @@
+=================================================================================================
+#.Layers of the AI agent stack
+=================================================================================================
+
+
+1)What is the MCP?
+
+
+WHAT IS MCP?
+
+MCP stands for Model Context Protocol.
+
+It is a standard way for an AI application to connect
+to tools and data sources like Jira, GitHub, or a browser.
+
+
+WHAT DO THE THREE WORDS MEAN?
+
+1. Model
+   The AI that understands your request and gives an answer.
+   Example: The AI writes test cases.
+
+2. Context
+   The information the AI uses to answer your request.
+   Example: A Jira story and its acceptance criteria.
+
+3. Protocol
+   The shared rules that let the AI application and the
+   MCP server communicate.
+
+
+HOW DOES MCP WORK? (JIRA EXAMPLE)
+
+Step 1: You ask the AI application:
+        "Read Jira story QA-123 and give me test cases."
+
+Step 2: The AI application calls a tool provided by
+        the Jira MCP server.
+
+Step 3: The MCP server fetches the story from Jira
+        and returns its description and acceptance criteria.
+
+Step 4: The AI uses that information to draft positive,
+        negative, and boundary test cases for your review.
+
+
+SDET INTERVIEW ANSWER
+
+"MCP stands for Model Context Protocol. It gives AI
+applications a standard way to connect to external tools.
+For example, I can use MCP to fetch the acceptance criteria
+from a Jira story and draft test cases based on them."
+
+==============================================================================================
+2)what is the  AI Agent?
+
+WHAT IS AN AI AGENT?
+
+An AI agent is a system that uses AI to work toward a goal.
+It can decide what to do next, use tools, and adjust its
+steps based on the results it gets.
+
+
+HOW DOES IT WORK? (QA EXAMPLE)
+
+Step 1: You give it a goal.
+        "Investigate why the Playwright login test failed."
+
+Step 2: The agent chooses a first step.
+        It reads the test failure in the CI logs.
+
+Step 3: It uses what it finds to decide what to check next.
+        If the log shows a timeout, it opens the Playwright
+        trace to see what was on the page.
+
+Step 4: It reports what it found.
+        "The test waited for the Login button, but the trace
+        shows that the page displayed a maintenance message."
+
+
+HOW IS MCP RELATED?
+
+The agent decides which tool to use and when.
+MCP is one standard way for the agent's application to
+connect to tools such as Jira or a CI system.
+
+
+SDET INTERVIEW ANSWER
+
+"An AI agent is a system that takes a goal, decides what
+steps to take, and uses tools to complete the task. For
+example, a QA agent can read CI logs, inspect a Playwright
+trace, and report the likely cause of a test failure."
+
+==============================================================================================
+3)WHAT IS A HOOK IN AN AI AGENT?
+
+A hook is custom code that runs automatically at a specific
+point in an agent's workflow, such as before or after a tool call.
+
+
+QA EXAMPLE
+
+1. The agent fetches Playwright CI logs.
+2. An after-tool hook checks the logs for sensitive information,
+   such as API tokens, and masks it.
+3. The agent uses the cleaned logs to investigate the failure.
+
+
+HOW IS IT LIKE A CUCUMBER HOOK?
+
+Cucumber: An @After hook can take a screenshot after a scenario.
+AI agent: An after-tool hook can clean up the output after a tool call.
+
+Both run automatically when a specific event happens. The events
+available in an AI agent depend on the framework you use.
+
+
+SDET INTERVIEW ANSWER
+
+"A hook lets me run custom logic at a specific point in an
+agent's workflow. For example, I can use an after-tool hook
+to mask sensitive data in CI logs before the agent reads them."
+
+==============================================================================================
+4)What is the workflow in AI?
+
+A workflow is a series of steps followed to complete a task. In AI, a workflow defines what happens first,
+what happens next, and what result to produce.
+
+AI WORKFLOW EXAMPLE IN QA
+
+Goal: Generate test cases from a Jira story.
+
+1. You provide the Jira story ID, such as QA-123.
+2. The AI application uses MCP to fetch the Jira story.
+3. The AI reads the acceptance criteria.
+4. The AI drafts positive, negative, and boundary test cases.
+5. You review and approve the test cases.
+
+==============================================================================================
+5)AI Agents
+
+WHAT IS AN AI AGENT TEAM?
+
+An AI agent team is a group of AI agents that work together
+toward a common goal. Each agent can handle a different part
+of the task and pass its output to another agent.
+
+QA EXAMPLE
+
+Goal: Prepare test cases for a Jira story.
+
+1. Requirements agent reads the story and acceptance criteria.
+2. Test design agent drafts positive, negative, and boundary cases.
+3. Review agent checks for missing scenarios and duplicate cases.
+4. A QA engineer reviews the final test cases.
+
+HOW IT RELATES TO A WORKFLOW
+
+The workflow defines the steps and how work moves between them.
+The agent team is the group of AI agents that carry out those steps.
+
+INTERVIEW ANSWER
+
+"An AI agent team is a group of AI agents that collaborate on
+a shared goal. In QA, one agent can analyze a Jira story, another
+can generate test cases, and a third can review test coverage."
+
+==============================================================================================
+6)WHAT IS A SKILL IN AI?
+
+A skill is a reusable set of instructions that teaches an AI
+agent how to perform a specific task.
+
+QA EXAMPLE
+
+A "Jira Test Case Design" skill tells the agent to:
+
+1. Read the story and its acceptance criteria.
+2. Identify positive, negative, and boundary scenarios.
+3. Write each test case with steps and expected results.
+4. Flag unclear requirements for the QA engineer to review.
+
+You can reuse the same skill for different Jira stories so
+the agent follows a consistent process and format.
+
+HOW DOES IT RELATE TO MCP?
+
+MCP lets the agent fetch the Jira story through a tool.
+The skill guides the agent on how to turn the story into test cases.
+
+INTERVIEW ANSWER
+
+"A skill is a reusable set of instructions that guides an AI
+agent through a specific task. For example, in QA, a test case
+design skill tells the agent how to read acceptance criteria
+and write test cases in a consistent format."
+
+==============================================================================================
+
+#Prompting and model selection
+
+1)WHAT IS AN LLM?
+
+LLM stands for Large Language Model.
+
+It is an AI model trained on large amounts of text. It learns
+patterns in language and uses them to generate responses.
+It can answer questions, summarize documents, and write code.
+
+QA EXAMPLE
+
+You give an LLM the acceptance criteria for a login feature.
+It can suggest test cases for valid credentials, an incorrect
+password, and empty fields. You review the test cases to check
+that they match the requirements.
+
+HOW DOES IT RELATE TO MCP?
+
+MCP lets the AI application fetch a Jira story through a tool.
+The LLM uses the story to draft test cases.
+
+INTERVIEW ANSWER
+
+"LLM stands for Large Language Model. It is an AI model trained
+on large amounts of text to process and generate language.
+In QA, I can use an LLM to turn acceptance criteria into draft
+test cases for review."
+
+2)WHAT IS PROMPT ENGINEERING?
+
+Prompt engineering is the process of writing and refining
+instructions for an AI model so it gives you a more useful answer.
+
+QA EXAMPLE
+
+Basic prompt
+"Write test cases for login."
+
+Improved prompt
+"Use the acceptance criteria below to write positive, negative,
+and boundary test cases for login. For each test case, include
+the title, test data, steps, and expected result. Flag any
+missing requirements, such as an unspecified password limit.
+
+Acceptance criteria
+[Paste the login requirements here]"
+
+The improved prompt gives the AI the task, the requirements to
+use, and the format you expect.
+
+INTERVIEW ANSWER
+
+"Prompt engineering means writing and refining instructions to
+get the output I need from an AI model. In QA, I provide the
+acceptance criteria, specify the types of tests I want, and define
+the output format. I review the results and refine the prompt
+if the model misses important scenarios."
+
+3)
+
+==============================================================================================

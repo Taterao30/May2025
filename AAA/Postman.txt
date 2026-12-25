@@ -1,0 +1,26 @@
+Top 20 Postman interview questions for QA and SDET
+These questions recur across public LinkedIn interview experiences and Postman prep lists. LinkedIn
+Requests, collections, and variables
+1. How do you create a POST request in Postman with headers, query parameters, and a JSON body?
+2. What is the difference between path parameters, query parameters, and request body fields? Where do you set each in Postman?
+3. How would you organize 50+ API requests using collections and folders?
+4. How do you use environments to run the same collection against QA, UAT, and Production?
+5. What are the variable scopes in Postman? Which value is used when the same variable name exists in multiple scopes?
+Scripts, authentication, and response validation
+6. What is the difference between a pre-request script and a post-response script, and when does each run?
+7. How do you generate unique test data, such as an email address, before sending a request?
+8. How do you configure Basic Auth, API Key, Bearer Token, and OAuth 2.0 in Postman?
+9. How would you obtain an access token in a pre-request script and renew it when it expires?
+10. How do you use pm.test() and pm.expect() to validate the status code, headers, response body, and response time?
+11. How do you validate a response against a JSON Schema, including required fields and data types?
+12. How would you test negative scenarios such as a missing required field, an invalid token, or insufficient permissions?
+API chaining, execution, and troubleshooting
+13. How do you extract an id from a POST response and reuse it in subsequent GET, PUT, and DELETE requests?
+14. How do you use the Collection Runner to execute a full collection or a specific folder?
+15. How do you run the same requests with multiple datasets from a CSV or JSON file?
+16. How do you control which request runs next or stop a collection run when a prerequisite fails?
+17. What is Newman, and how do you run a collection with a specific environment from the command line?
+18. How do you run Postman tests in Jenkins and publish the test results?
+19. A request passes when sent individually but fails in the Collection Runner. How would you debug it using the Postman Console?
+20. How would you use a Postman mock server to test when a dependent API is unavailable?
+Sources for scripting, data-driven testing, and CI questions. LinkedIn

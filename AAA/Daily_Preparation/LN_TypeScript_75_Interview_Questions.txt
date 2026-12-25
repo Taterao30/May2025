@@ -1,0 +1,112 @@
+TYPESCRIPT INTERVIEW QUESTIONS
+QA Automation | SDET | Senior SDET
+75 Unique Questions
+======================================================================
+Pure TypeScript only. No Playwright, framework or general testing questions.
+Based on earlier LinkedIn research, with relevant additional follow-ups.
+
+1. TYPESCRIPT FUNDAMENTALS - VERY HIGH PRIORITY
+----------------------------------------------------------------------
+1. What is TypeScript?
+2. What is the difference between TypeScript and JavaScript?
+3. What are the advantages and limitations of TypeScript?
+4. What data types are available in TypeScript?
+5. What is static typing?
+6. What is type inference?
+7. What is type annotation?
+8. What is type safety?
+9. What is the difference between any and unknown?
+10. What is the difference between never and void?
+11. What is the difference between any and undefined?
+12. What is the difference between compile-time and runtime type checking?
+13. What is type assertion?
+14. What is the difference between type assertion and type conversion?
+15. What is the non-null assertion operator (!)?
+
+2. ARRAYS, TUPLES AND ENUMS - HIGH PRIORITY
+----------------------------------------------------------------------
+16. How do you declare strongly typed arrays in TypeScript?
+17. What is the difference between an array and a tuple?
+18. Can a tuple contain optional and rest elements?
+19. What is an enum in TypeScript?
+20. What is the difference between numeric and string enums?
+21. What is the difference between an enum and a const enum?
+22. What is the difference between a readonly array and a normal array?
+
+3. INTERFACES AND TYPE ALIASES - VERY HIGH PRIORITY
+----------------------------------------------------------------------
+23. What is an interface in TypeScript?
+24. What is a type alias?
+25. What is the difference between an interface and a type alias?
+26. What is declaration merging?
+27. Can an interface extend multiple interfaces?
+28. Can a class implement multiple interfaces?
+29. How do you define optional and readonly properties in an interface?
+30. How do you define a function signature using an interface?
+31. What is the difference between extends and implements?
+32. What is structural typing in TypeScript?
+
+4. FUNCTIONS IN TYPESCRIPT - VERY HIGH PRIORITY
+----------------------------------------------------------------------
+33. How do you define parameter and return types in a function?
+34. What is the difference between optional and default parameters?
+35. Can an optional parameter appear before a required parameter?
+36. How do you define typed rest parameters?
+37. How does function overloading work in TypeScript?
+38. Can TypeScript have multiple function implementations with the same name?
+39. What is the difference between void and Promise<void>?
+40. How do you define a function type?
+
+5. OBJECT-ORIENTED PROGRAMMING - VERY HIGH PRIORITY
+----------------------------------------------------------------------
+41. What are the OOP concepts supported by TypeScript?
+42. What is the difference between an abstract class and an interface?
+43. What are the access modifiers in TypeScript?
+44. What is the difference between private, protected and public?
+45. What is the difference between TypeScript's private modifier and JavaScript's #private field?
+46. What are constructor parameter properties?
+47. What is the difference between method overloading and method overriding?
+48. Does TypeScript support multiple class inheritance?
+49. What is the difference between readonly and const?
+50. What is the difference between an abstract method and a concrete method?
+
+6. GENERICS - VERY HIGH PRIORITY
+----------------------------------------------------------------------
+51. What are generics in TypeScript?
+52. How do generics maintain type safety?
+53. What is the difference between generics and any?
+54. How do you create a generic function?
+55. How do you create a generic class?
+56. How do you create a generic interface?
+57. Can a generic function accept multiple type parameters?
+58. What are generic constraints?
+59. What are default generic type parameters?
+
+7. TYPE GUARDS AND ADVANCED TYPES - VERY HIGH PRIORITY
+----------------------------------------------------------------------
+60. What is a type guard?
+61. What are the different types of type guards in TypeScript?
+62. What is a user-defined type guard?
+63. What is type narrowing?
+64. What is the difference between generics and type guards?
+65. What is the difference between union and intersection types?
+66. What are literal types?
+67. What is a discriminated union?
+68. What is the difference between keyof and typeof in TypeScript's type system?
+
+8. UTILITY TYPES - HIGH PRIORITY
+----------------------------------------------------------------------
+69. What are utility types in TypeScript?
+70. What is the difference between Partial<T> and Required<T>?
+71. What is the difference between Pick<T, K> and Omit<T, K>?
+72. What is the purpose of Record<K, T>?
+73. What is the difference between Exclude<T, U> and Extract<T, U>?
+
+9. TYPESCRIPT COMPILER - MEDIUM PRIORITY
+----------------------------------------------------------------------
+74. What is tsconfig.json?
+75. What is strict mode in TypeScript, including strictNullChecks and noImplicitAny?
+
+======================================================================
+TOTAL: 75 QUESTIONS
+======================================================================

@@ -1,0 +1,167 @@
+#.Basic API Code
+
+
+
+// Step 1: Import the test runner, API request factory, and assertion function.
+import { test, request, expect } from '@playwright/test';
+
+// Step 2: Create a test case for the GET employees endpoint.
+test('GET employees returns JSON in under 2 seconds', async () => {
+  // Step 3: Create an API request context to send HTTP requests.
+  const apiContext = await request.newContext();
+
+  // Step 4: Use try/finally so the context is cleaned up even if an assertion fails.
+  try {
+    // Step 5: Define the local employees API URL.
+    const url = 'http://localhost:9191/api/employees';
+
+    // Step 6: Capture the start time in milliseconds before sending the request.
+    const startTime = Date.now();
+
+    // Step 7: Send the GET request and wait for it to complete.
+    const response = await apiContext.get(url);
+
+    // Step 8: Capture the end time immediately after the request completes.
+    const endTime = Date.now();
+
+    // Step 9: Calculate how long the request took in milliseconds.
+    const responseTime = endTime - startTime;
+
+    // Step 10: Read the HTTP status code, for example 200.
+    const statusCode = response.status();
+
+    // Step 11: Read the HTTP status text, for example "OK".
+    const statusText = response.statusText();
+
+    // Step 12: Print the status code and status text.
+    console.log(`Status: ${statusCode} ${statusText}`);
+
+    // Step 13: Print the measured response time.
+    console.log(`Response time: ${responseTime} ms`);
+
+    // Step 14: Verify that the status code is 200.
+    expect(statusCode).toBe(200);
+
+    // Step 15: Verify that the response time is strictly below 2,000 ms.
+    expect(responseTime, `GET /api/employees took ${responseTime} ms`)
+      .toBeLessThan(2000);
+
+    // Step 16: Capture the response headers.
+    const responseHeaders = response.headers();
+
+    // Step 17: Print the response headers.
+    console.log('Response headers:', responseHeaders);
+
+    // Step 18: Verify that the Content-Type header contains application/json.
+    expect(responseHeaders['content-type']).toContain('application/json');
+
+    // Step 19: Parse the JSON response body.
+    const responsePayload = await response.json();
+
+    // Step 20: Print the parsed response body.
+    console.log('Response body:', responsePayload);
+
+    // Step 21: Verify that the response body is an array of employees.
+    expect(Array.isArray(responsePayload)).toBe(true);
+  } finally {
+    // Step 22: Dispose of the API context whether the test passes or fails.
+    await apiContext.dispose();
+  }
+});
+
+-----------------------------------------------------------------------------------------------------
+
+import { test, expect } from '@playwright/test';
+
+test('GET employees responds within 2 seconds', async ({ request }) => {
+  const startTime = Date.now();
+
+  const response = await request.get('/employees');
+
+  const endTime = Date.now();
+  const responseTime = endTime - startTime;
+
+  console.log(`Response time: ${responseTime} ms`);
+
+  expect(response.status()).toBe(200);
+  expect(responseTime).toBeLessThan(2000);
+});
+
+======================================================================================================
+#.JDBC Connection
+
+How to connect to backend database using Playwright javaScript language
+
+		step 1: install mysql module
+
+				npm install mysql2
+
+		step 2: import mysql module
+
+				const mysql = require('mysql2/promise');
+
+
+		step 3: connect to Mysql Database using createConnection() method by passing host, port, user, password, database
+	
+				const connection = await mysql.createConnection({
+							host : 'localhost',
+							port : 3306,
+							user : 'root',
+							password : 'root',
+							database : 'tcsemployeeManagement'
+
+					});
+
+		step 4: execute SQL Query using execute() method by passing SQL Query
+
+			const [rows] = connection.execute("select / update / insert/ delete / drop / truncate / alert / join / dense rank  etc..");
+
+		step 5: capture first name column values
+
+				const fname = rows[0].firstName;
+
+				const lname = rows[0].lastName;
+============================================================================================================
+
+// Step 2: Import Playwright's test and assertion functions.
+import { test, expect } from '@playwright/test';
+
+// Step 3: Import MySQL's promise-based connection function.
+import { createConnection } from 'mysql2/promise';
+
+// Step 4: Create the Playwright test.
+test('Verify employee name in MySQL', async () => {
+  // Step 5: Connect to the local MySQL database.
+  const connection = await createConnection({
+    host: 'localhost',
+    port: 3306,
+    user: 'root',
+    password: process.env.DB_PASSWORD,
+    database: 'tcsemployeeManagement',
+  });
+
+  try {
+    // Step 6: Set the employee ID to look up.
+    const employeeId = 101;
+
+    // Step 7: Execute the SELECT query and capture the matching rows.
+    // The employee ID is passed as the value for the ? placeholder.
+    const [rows] = await connection.execute(
+      'SELECT firstName, lastName FROM employees WHERE id = ?',
+      [employeeId]
+    );
+
+    // Step 8: Verify that exactly one employee was found.
+    expect(rows).toHaveLength(1);
+
+    // Step 9: Read and verify the first and last names.
+    const firstName = rows[0].firstName;
+    const lastName = rows[0].lastName;
+
+    expect(firstName).toBe('Suraj');
+    expect(lastName).toBe('Gaikwad');
+  } finally {
+    // Step 10: Close the database connection even if an assertion fails.
+    await connection.end();
+  }
+});

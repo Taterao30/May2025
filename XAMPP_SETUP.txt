@@ -1,0 +1,188 @@
+========================================================
+             OPENCART + XAMPP QUICK REFERENCE
+========================================================
+
+
+1. XAMPP CONTROL PANEL
+----------------------
+
+Start XAMPP Control Panel from:
+
+Windows Start Menu
+    ↓
+Search: XAMPP
+    ↓
+Open: XAMPP Control Panel
+
+
+2. START XAMPP
+--------------
+
+In XAMPP Control Panel:
+
+    Apache  →  Click START
+    MySQL   →  Click START
+
+You should see both services running.
+
+Apache = Web Server
+MySQL  = Database Server
+
+
+3. OPEN OPENCART FRONTEND
+-------------------------
+
+http://localhost/opencart/upload/
+
+
+This is the customer/user-facing OpenCart application.
+
+
+4. OPEN OPENCART ADMIN
+----------------------
+
+http://localhost/opencart/upload/admin/
+
+
+This is the OpenCart Admin / Backend application.
+
+
+5. OPEN DATABASE
+----------------
+
+http://localhost/phpmyadmin/
+
+
+This opens phpMyAdmin.
+
+Database mentioned in the setup:
+
+openshop
+
+
+6. OPENCART INSTALLATION URL
+----------------------------
+
+http://localhost/opencart/upload/install/index.php
+
+Use this URL during the initial OpenCart installation.
+
+
+7. OPENCART PROJECT LOCATION
+-----------------------------
+
+C:\xampp\htdocs\opencart
+
+
+The OpenCart folder is placed inside:
+
+C:\xampp\htdocs
+
+
+8. IMPORTANT FILES
+------------------
+
+Frontend configuration:
+
+C:\xampp\htdocs\opencart\upload\config.php
+
+
+Admin configuration:
+
+C:\xampp\htdocs\opencart\upload\admin\config.php
+
+
+9. FUTURE USE - HOW TO START
+----------------------------
+
+Every time you want to work with your local OpenCart:
+
+Step 1:
+Open XAMPP Control Panel.
+
+Step 2:
+Click START for Apache.
+
+Step 3:
+Click START for MySQL.
+
+Step 4:
+Open browser.
+
+Step 5:
+Open:
+
+http://localhost/opencart/upload/
+
+
+For Admin:
+
+http://localhost/opencart/upload/admin/
+
+
+For Database:
+
+http://localhost/phpmyadmin/
+
+
+10. IF OPENCART DOES NOT OPEN
+----------------------------
+
+First check XAMPP.
+
+Apache = Running
+MySQL  = Running
+
+Then try:
+
+http://localhost/opencart/upload/
+
+
+If database-related functionality fails:
+
+http://localhost/phpmyadmin/
+
+
+11. WHEN FINISHED WORKING
+-------------------------
+
+Close/stop OpenCart services from XAMPP.
+
+In XAMPP Control Panel:
+
+Apache → STOP
+MySQL  → STOP
+
+
+========================================================
+                    QUICK URL LIST
+========================================================
+
+OpenCart Frontend:
+http://localhost/opencart/upload/
+
+OpenCart Admin:
+http://localhost/opencart/upload/admin/
+
+phpMyAdmin:
+http://localhost/phpmyadmin/
+
+OpenCart Installation:
+http://localhost/opencart/upload/install/index.php
+
+
+========================================================
+                    REMEMBER
+========================================================
+
+Apache → Website / OpenCart
+MySQL  → Database
+phpMyAdmin → Manage MySQL database
+localhost → Your own computer
+
+Start:
+Apache + MySQL
+
+Then open:
+OpenCart Frontend URL
+========================================================

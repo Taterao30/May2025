@@ -1,0 +1,49 @@
+QA / SDET AUTOMATION TESTING INTERVIEW QUESTIONS
+Total Questions: 25
+============================================================
+
+1. API TESTING & REST ASSURED
+------------------------------------------------------------
+1. What is the core difference between PUT and PATCH?
+2. How do you handle authentication in REST Assured?
+3. How do you write happy path, negative, and edge test cases for API testing scenarios?
+4. Write a JSONPath expression to extract a particular node from a structured JSON response.
+5. How do you extract a particular node from an XML response?
+6. Write a REST Assured code snippet to send a basic API request and validate the response.
+7. What are the different HTTP status codes used in API testing?
+8. What is data deduplication, and how do you validate it during testing?
+9. How do you extract a specific key or value from a JSON payload inside a Cucumber step definition?
+
+2. AUTOMATION FRAMEWORK
+------------------------------------------------------------
+10. Have you created an automation framework from scratch? Explain its architecture.
+11. Where and how have you implemented OOP concepts in your automation framework?
+12. If your application requires XML validation, UI validation, API validation, and database validation, how would you design the automation framework? Explain its architecture.
+13. Screenshots are getting overwritten during regression suite execution. What could be the possible reasons, and how would you resolve this issue?
+
+3. JAVA PROGRAMMING
+------------------------------------------------------------
+14. Write a Java program to find repetitive occurrences of digits, alphabets, and special characters in a given string.
+
+4. SQL & DATABASE TESTING
+------------------------------------------------------------
+15. What are the different types of joins in SQL? Explain them with examples.
+
+5. MANUAL TESTING & AGILE
+------------------------------------------------------------
+16. How do you handle challenging manual testing scenarios in an Agile environment?
+17. What would you do if you discovered a major defect just before the production release?
+18. What was the major challenge you faced during a production release, and how did you handle it?
+19. What is the difference between defect analysis and root cause analysis?
+20. What are the test exit criteria?
+21. Give an example of a low-severity defect with a high business impact.
+22. How do you deal with ambiguous business requirements?
+23. What steps do you follow before creating test cases after receiving business requirements?
+
+6. SCENARIO-BASED TESTING
+------------------------------------------------------------
+24. Suppose you have 15 different statuses in your test steps. How would you validate all the statuses? Write the test cases.
+25. Suppose you closed a customer's account in the primary application, but the account closure is not reflected in the downstream application. What exactly would you validate, and how would you investigate the issue?
+
+============================================================
+END OF QUESTIONS

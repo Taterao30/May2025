@@ -1,0 +1,57 @@
+1. Feature file — login.feature
+
+Feature: User login
+
+  Scenario Outline: Login with different credentials
+    Given the user is on the login page
+    When the user logs in with username "<username>" and password "<password>"
+    Then the login result should be "<result>"
+
+    Examples:
+      | username | password | result  |
+      | Admin    | admin123 | success |
+      | Admin    | wrong123 | failure |
+      | Wrong    | admin123 | failure |
+
+================================================================================
+
+@When("the user logs in with username {string} and password {string}")
+public void enterLoginDetails(String username, String password) {
+    loginPage.login(username, password);
+}
+
+@Then("the login result should be {string}")
+public void verifyLoginResult(String expectedResult) {
+
+    if ("success".equalsIgnoreCase(expectedResult)) {
+
+        By dashboard = By.xpath(
+            "//h6[normalize-space()='Dashboard']"
+        );
+
+        String actualText = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(dashboard)
+        ).getText();
+
+        Assert.assertEquals(actualText, "Dashboard");
+
+    } else if ("failure".equalsIgnoreCase(expectedResult)) {
+
+        By errorMessage = By.cssSelector(
+            ".oxd-alert-content-text"
+        );
+
+        String actualText = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(errorMessage)
+        ).getText();
+
+        Assert.assertEquals(actualText, "Invalid credentials");
+
+    } else {
+        throw new IllegalArgumentException(
+            "Unsupported login result: " + expectedResult
+        );
+    }
+}
+
+================================================================================
